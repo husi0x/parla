@@ -92,11 +92,11 @@ export default function SettingsPage() {
     <AppShell userName={name} language={language}>
       <div className="max-w-2xl space-y-8">
         <div className="border-b border-[#171717] pb-5">
-          <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
-            // SYSTEM PREFERENCES
+          <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
+            Профиль и приглашения
           </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
-            Настройки и <span className="italic">доступ</span>
+          <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+            Настройки
           </h1>
         </div>
 

@@ -65,11 +65,11 @@ export default function ProgressPage() {
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171717] pb-5">
           <div>
-            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
-              // TELEMETRY · 6-SKILL MATRIX
+            <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
+              Оценка по 6 навыкам
             </div>
-            <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
-              Прогресс и <span className="italic">навыки</span>
+            <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+              Прогресс
             </h1>
           </div>
           <Link

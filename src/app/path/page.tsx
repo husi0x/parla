@@ -94,10 +94,10 @@ export default function LearningPathPage() {
           <div className="flex-1 p-5 flex flex-col justify-between gap-3 min-w-0">
             <div>
               <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
-                // ПРОГРАММА {language === "ES" ? "ESPAÑOL" : "ENGLISH"} · СТАРТ {overallCefr} · ПРОЙДЕНО {completedTotal}/{lessons.length}
+                {language === "ES" ? "Испанский" : "Английский"} · уровень {overallCefr} · пройдено {completedTotal} из {lessons.length}
               </div>
               <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
-                Учебная лента <span className="italic">A0–C1</span>
+                Программа <span className="italic">A0–C1</span>
               </h1>
             </div>
             <div className="flex flex-wrap gap-1">

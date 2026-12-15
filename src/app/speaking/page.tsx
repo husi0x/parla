@@ -206,11 +206,11 @@ export default function SpeakingPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171717] pb-5">
           <div>
-            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#80254A] font-semibold">
-              // VOICE STUDIO · {language === "ES" ? "ESPAÑOL" : "ENGLISH"}
+            <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#80254A] font-semibold">
+              {language === "ES" ? "Испанский" : "Английский"} · устная практика
             </div>
-            <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
-              Разговор и <span className="italic">Shadowing</span>
+            <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+              Разговор и <span className="italic">shadowing</span>
             </h1>
           </div>
           <div className="inline-flex border border-[#171717] bg-white self-start">

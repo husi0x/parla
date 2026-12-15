@@ -112,9 +112,8 @@ export default function DashboardPage() {
       <div className="space-y-5">
         {/* Compact Header + Daily Progress Indicator */}
         <PageHeader
-          eyebrow={`// ${profile.language === "ES" ? "ESPAÑOL" : "ENGLISH"} · CEFR ${profile.overallCefr}`}
-          title="Сегодня,"
-          accentWord={user.name}
+          eyebrow={`${profile.language === "ES" ? "Испанский" : "Английский"} · уровень ${profile.overallCefr}`}
+          title="Сегодня"
           right={
             <div className="flex flex-wrap items-center gap-2">
               {!profile.placementCompleted && (

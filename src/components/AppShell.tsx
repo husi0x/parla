@@ -14,14 +14,12 @@ import {
   IconVocab,
 } from "./icons/ParlaIcons";
 
-const NAV_ITEMS = [
-  { href: "/dashboard", code: "01", label: "Сегодня", icon: IconToday },
-  { href: "/path", code: "02", label: "Программа", icon: IconPath },
-  { href: "/speaking", code: "03", label: "Разговор", icon: IconMic },
-  { href: "/listening", code: "04", label: "Аудирование", icon: IconHeadphones },
-  { href: "/vocabulary", code: "05", label: "Словарь", icon: IconVocab },
-  { href: "/progress", code: "06", label: "Прогресс", icon: IconProgress },
-  { href: "/settings", code: "07", label: "Настройки", icon: IconSettings },
+const PRIMARY_NAV = [
+  { href: "/dashboard", label: "Сегодня", icon: IconToday },
+  { href: "/path", label: "Программа", icon: IconPath },
+  { href: "/speaking", label: "Разговор", icon: IconMic },
+  { href: "/listening", label: "Аудирование", icon: IconHeadphones },
+  { href: "/vocabulary", label: "Словарь", icon: IconVocab },
 ];
 
 export function AppShell({
@@ -51,130 +49,92 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#F1EFE9] text-[#171717]">
-      {/* Compact 192px Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-48 md:flex-col md:fixed md:inset-y-0 border-r border-[#171717] bg-[#F1EFE9]">
-        {/* Brand Masthead */}
-        <div className="border-b border-[#171717] px-4 py-4 bg-[#1937E8] text-[#F1EFE9]">
-          <Link href="/dashboard" className="block">
-            <div className="flex items-baseline justify-between">
-              <span className="font-editorial italic text-3xl leading-none tracking-tight">
-                Parla
+    <div className="min-h-screen flex flex-col bg-[#F1EFE9] text-[#171717]">
+      {/* Centered Editorial Top Navigation Bar (NO left sidebar) */}
+      <header className="sticky top-0 z-30 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717]">
+        <div className="max-w-[820px] mx-auto px-4 h-13 flex items-center justify-between gap-3">
+          {/* Brand + Language Pill */}
+          <Link href="/dashboard" className="flex items-center gap-2 shrink-0">
+            <span className="font-editorial italic text-2xl sm:text-[26px] leading-none text-[#1937E8]">
+              Parla
+            </span>
+            {language && (
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#171717] text-[#E5EB3C] font-semibold">
+                {language}·{cefr || "A1"}
               </span>
-              <span className="font-mono-tech text-[9px] uppercase tracking-widest border border-[#F1EFE9]/60 px-1 py-0.5 tabular-nums">
-                2.0
-              </span>
-            </div>
-            <div className="mt-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#E5EB3C] truncate">
-              {language
-                ? `${language} // CEFR ${cefr || "A1"}`
-                : "LANGUAGE OS"}
-            </div>
+            )}
           </Link>
-        </div>
 
-        {/* Dense Indexed Navigation */}
-        <nav className="flex-1 divide-y divide-[#171717]/15 overflow-y-auto">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active =
-              pathname === item.href ||
-              (item.href === "/path" && pathname.startsWith("/lessons"));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center justify-between px-4 py-2.5 text-[13px] font-medium transition-colors ${
-                  active
-                    ? "bg-[#E5EB3C] text-[#171717] font-semibold"
-                    : "text-[#171717] hover:bg-white"
-                }`}
-              >
-                <span className="flex items-center gap-2.5 min-w-0">
-                  <span className="font-mono-tech text-[10px] opacity-55 tabular-nums">
-                    {item.code}
-                  </span>
-                  <span className="truncate">{item.label}</span>
-                </span>
-                <Icon size={14} />
-              </Link>
-            );
-          })}
-        </nav>
+          {/* Desktop Centered Nav */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Основная навигация">
+            {PRIMARY_NAV.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href === "/path" && pathname.startsWith("/lessons"));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-2.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
+                    active
+                      ? "bg-[#E5EB3C] text-[#171717] border border-[#171717] font-semibold"
+                      : "text-[#171717] border border-transparent hover:border-[#171717]/30 hover:bg-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        {/* Bottom Utility Block */}
-        <div className="border-t border-[#171717] bg-white">
-          <Link
-            href="/placement"
-            className="flex items-center justify-between px-4 py-2.5 border-b border-[#171717]/15 font-mono-tech text-[10px] uppercase tracking-wider text-[#1937E8] hover:bg-[#1937E8] hover:text-[#F1EFE9] transition-colors"
-          >
-            <span>Диагностика</span>
-            <span>→</span>
-          </Link>
-          <div className="flex items-center justify-between gap-2 px-4 py-2.5">
-            <div className="min-w-0">
-              <div className="text-xs font-semibold truncate">
-                {userName || "Аккаунт"}
-              </div>
-            </div>
+          {/* Compact Utility Icons */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Link
+              href="/progress"
+              title="Прогресс и навыки"
+              aria-label="Прогресс"
+              className={`p-1.5 border transition-colors ${
+                pathname === "/progress"
+                  ? "border-[#171717] bg-[#1937E8] text-[#F1EFE9]"
+                  : "border-[#171717]/30 bg-white text-[#171717] hover:border-[#171717]"
+              }`}
+            >
+              <IconProgress size={14} />
+            </Link>
+            <Link
+              href="/settings"
+              title={userName ? `Настройки (${userName})` : "Настройки"}
+              aria-label="Настройки"
+              className={`p-1.5 border transition-colors ${
+                pathname === "/settings"
+                  ? "border-[#171717] bg-[#1937E8] text-[#F1EFE9]"
+                  : "border-[#171717]/30 bg-white text-[#171717] hover:border-[#171717]"
+              }`}
+            >
+              <IconSettings size={14} />
+            </Link>
             <button
               onClick={handleLogout}
               title="Выйти"
-              className="p-1.5 border border-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] transition-colors cursor-pointer shrink-0"
+              aria-label="Выйти"
+              className="p-1.5 border border-[#171717]/30 bg-white text-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] hover:border-[#171717] transition-colors cursor-pointer"
             >
-              <IconLogout size={13} />
+              <IconLogout size={14} />
             </button>
           </div>
         </div>
-      </aside>
-
-      {/* Mobile Header */}
-      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-2.5 bg-[#1937E8] text-[#F1EFE9] border-b border-[#171717]">
-        <Link href="/dashboard" className="flex items-baseline gap-2 min-w-0">
-          <span className="font-editorial italic text-2xl leading-none">
-            Parla
-          </span>
-          {language && (
-            <span className="font-mono-tech text-[10px] uppercase tracking-widest bg-[#E5EB3C] text-[#171717] px-1.5 py-0.5 font-semibold shrink-0">
-              {language}·{cefr || "A1"}
-            </span>
-          )}
-        </Link>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <Link
-            href="/progress"
-            className="p-1.5 border border-[#F1EFE9]/50 text-[#F1EFE9]"
-            aria-label="Прогресс"
-          >
-            <IconProgress size={15} />
-          </Link>
-          <Link
-            href="/settings"
-            className="p-1.5 border border-[#F1EFE9]/50 text-[#F1EFE9]"
-            aria-label="Настройки"
-          >
-            <IconSettings size={15} />
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="p-1.5 border border-[#F1EFE9]/50 text-[#F1EFE9]"
-            aria-label="Выйти"
-          >
-            <IconLogout size={15} />
-          </button>
-        </div>
       </header>
 
-      {/* Main Content: Centered 840px container (760-960px sweet spot) */}
-      <main className="flex-1 md:pl-48 pb-20 md:pb-10 min-w-0">
-        <div className="max-w-[840px] mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      {/* Single Centered Editorial Column */}
+      <main className="flex-1 pb-20 md:pb-12 min-w-0">
+        <div className="max-w-[820px] mx-auto px-4 py-6 sm:py-8">
           {children}
         </div>
       </main>
 
       {/* Mobile Bottom Tab Bar */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#F1EFE9] border-t border-[#171717] grid grid-cols-5 divide-x divide-[#171717]/20 pb-[env(safe-area-inset-bottom)]">
-        {NAV_ITEMS.slice(0, 5).map((item) => {
+        {PRIMARY_NAV.map((item) => {
           const Icon = item.icon;
           const active =
             pathname === item.href ||

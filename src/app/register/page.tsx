@@ -86,7 +86,7 @@ export default function RegisterPage() {
       {/* Right Form + Expressive Language Selection */}
       <div className="lg:col-span-7 flex items-center justify-center p-5 sm:p-10">
         <div className="w-full max-w-lg">
-          <RetroWindow title="NEW_LEARNER // ONBOARDING" tag="STEP 01" accent="cobalt">
+          <RetroWindow title="Регистрация" tag="Шаг 1" accent="cobalt">
             <form onSubmit={onSubmit} className="p-6 sm:p-8 space-y-5 bg-white">
               <div>
                 <h1 className="font-editorial text-4xl leading-none text-[#171717]">

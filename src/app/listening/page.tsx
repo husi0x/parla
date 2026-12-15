@@ -89,11 +89,11 @@ export default function ListeningPage() {
     <AppShell language={language} cefr={cefr}>
       <div className="space-y-6">
         <div className="border-b border-[#171717] pb-5">
-          <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
-            // AUDIO LAB · {language === "ES" ? "ESPAÑOL" : "ENGLISH"} · CEFR {cefr}
+          <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
+            {language === "ES" ? "Испанский" : "Английский"} · уровень {cefr}
           </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
-            Тренировка <span className="italic">аудирования</span>
+          <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+            Аудирование
           </h1>
           <p className="text-sm text-[#52504B] mt-2">
             Слушайте естественную речь без субтитров, проверяйте понимание и разбирайте редукцию и связки носителей.

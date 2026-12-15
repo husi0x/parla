@@ -77,11 +77,11 @@ export default function LoginPage() {
             </span>
           </div>
 
-          <RetroWindow title="PARLA_LOGIN.EXE" tag="SECURE" accent="acid">
+          <RetroWindow title="Вход в Parla" accent="acid">
             <div className="p-6 sm:p-8 space-y-6 bg-white">
               <div>
                 <h1 className="font-editorial text-4xl leading-none text-[#171717]">
-                  С возвращением
+                  Вход
                 </h1>
                 <p className="text-sm text-[#52504B] mt-2">
                   Войдите, чтобы продолжить программу и повторение FSRS.

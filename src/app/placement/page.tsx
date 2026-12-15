@@ -170,11 +170,11 @@ export default function PlacementPage() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex items-end justify-between border-b border-[#171717] pb-4">
           <div>
-            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
-              // ADAPTIVE DIAGNOSTIC · {language === "ES" ? "ESPAÑOL" : "ENGLISH"}
+            <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
+              {language === "ES" ? "Испанский" : "Английский"} · адаптивный тест
             </div>
-            <h1 className="font-editorial text-4xl leading-none text-[#171717] mt-1">
-              Диагностика 6 навыков
+            <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+              Диагностика уровня
             </h1>
           </div>
           {result && (

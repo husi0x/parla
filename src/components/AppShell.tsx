@@ -15,11 +15,11 @@ import {
 } from "./icons/ParlaIcons";
 
 const PRIMARY_NAV = [
-  { href: "/dashboard", label: "Сегодня", icon: IconToday },
-  { href: "/path", label: "Программа", icon: IconPath },
-  { href: "/speaking", label: "Разговор", icon: IconMic },
-  { href: "/listening", label: "Аудирование", icon: IconHeadphones },
-  { href: "/vocabulary", label: "Словарь", icon: IconVocab },
+  { href: "/dashboard", label: "Сегодня", shortLabel: "Сегодня", icon: IconToday },
+  { href: "/path", label: "Программа", shortLabel: "Курс", icon: IconPath },
+  { href: "/speaking", label: "Разговор", shortLabel: "Речь", icon: IconMic },
+  { href: "/listening", label: "Аудирование", shortLabel: "Слух", icon: IconHeadphones },
+  { href: "/vocabulary", label: "Словарь", shortLabel: "Слова", icon: IconVocab },
 ];
 
 export function AppShell({
@@ -49,17 +49,17 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1EFE9] text-[#171717]">
-      {/* Centered Editorial Top Navigation Bar (NO left sidebar) */}
-      <header className="sticky top-0 z-30 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717]">
-        <div className="max-w-[820px] mx-auto px-4 h-13 flex items-center justify-between gap-3">
+    <div className="min-h-screen flex flex-col bg-[#F1EFE9] text-[#171717] w-full max-w-full">
+      {/* Centered Editorial Top Navigation Bar */}
+      <header className="sticky top-0 z-40 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717] w-full">
+        <div className="max-w-[820px] mx-auto px-3 sm:px-4 h-12 flex items-center justify-between gap-2 min-w-0">
           {/* Brand + Language Pill */}
-          <Link href="/dashboard" className="flex items-center gap-2 shrink-0">
+          <Link href="/dashboard" className="flex items-center gap-2 shrink-0 min-w-0">
             <span className="font-editorial italic text-2xl sm:text-[26px] leading-none text-[#1937E8]">
               Parla
             </span>
             {language && (
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#171717] text-[#E5EB3C] font-semibold">
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#171717] text-[#E5EB3C] font-semibold shrink-0">
                 {language}·{cefr || "A1"}
               </span>
             )}
@@ -126,14 +126,17 @@ export function AppShell({
       </header>
 
       {/* Single Centered Editorial Column */}
-      <main className="flex-1 pb-20 md:pb-12 min-w-0">
-        <div className="max-w-[820px] mx-auto px-4 py-6 sm:py-8">
+      <main className="flex-1 pb-20 md:pb-12 w-full min-w-0">
+        <div className="max-w-[820px] mx-auto px-3 sm:px-4 py-5 sm:py-7 min-w-0">
           {children}
         </div>
       </main>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#F1EFE9] border-t border-[#171717] grid grid-cols-5 divide-x divide-[#171717]/20 pb-[env(safe-area-inset-bottom)]">
+      <nav
+        aria-label="Мобильная навигация"
+        className="md:hidden fixed bottom-0 left-0 right-0 w-full z-40 bg-[#F1EFE9] border-t border-[#171717] grid grid-cols-5 divide-x divide-[#171717]/20 pb-[env(safe-area-inset-bottom)]"
+      >
         {PRIMARY_NAV.map((item) => {
           const Icon = item.icon;
           const active =
@@ -150,7 +153,7 @@ export function AppShell({
               }`}
             >
               <Icon size={15} />
-              <span className="truncate max-w-full px-1">{item.label}</span>
+              <span className="truncate max-w-full px-0.5">{item.shortLabel}</span>
             </Link>
           );
         })}

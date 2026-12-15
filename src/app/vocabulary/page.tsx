@@ -205,7 +205,7 @@ export default function VocabularyPage() {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {(
                         [
                           { key: "again", label: "Снова", cls: "bg-[#E7A8C6]/50 text-[#80254A]" },
@@ -245,21 +245,21 @@ export default function VocabularyPage() {
           <div className="space-y-4">
             <form
               onSubmit={addWord}
-              className="border border-[#171717] bg-white p-4 flex flex-col sm:flex-row gap-2.5"
+              className="border border-[#171717] bg-white p-3.5 sm:p-4 flex flex-col sm:flex-row gap-2 min-w-0"
             >
               <input
                 type="text"
                 value={newTerm}
                 onChange={(e) => setNewTerm(e.target.value)}
                 placeholder="Слово или выражение..."
-                className="flex-1 border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm"
+                className="flex-1 min-w-0 w-full border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm"
               />
               <input
                 type="text"
                 value={newTrans}
                 onChange={(e) => setNewTrans(e.target.value)}
                 placeholder="Перевод на русский..."
-                className="flex-1 border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm"
+                className="flex-1 min-w-0 w-full border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm"
               />
               <button
                 type="submit"

@@ -140,7 +140,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
                 Дневная цель (мин)

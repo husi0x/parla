@@ -101,13 +101,13 @@ export default function ListeningPage() {
         </div>
 
         {/* AI Generator Bar */}
-        <div className="border border-[#171717] bg-white p-4 flex flex-col sm:flex-row gap-2.5">
+        <div className="border border-[#171717] bg-white p-3.5 sm:p-4 flex flex-col sm:flex-row gap-2 min-w-0">
           <input
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="Тема нового аудио-отрывка (подкаст про кино, стартапы, путешествия)..."
-            className="flex-1 border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
+            placeholder="Тема аудио-отрывка (кино, стартапы, путешествия)..."
+            className="flex-1 min-w-0 w-full border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
           />
           <button
             type="button"
@@ -120,13 +120,13 @@ export default function ListeningPage() {
         </div>
 
         {/* Drill Selector */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {drills.map((d) => (
             <button
               key={d.id}
               type="button"
               onClick={() => selectDrill(d)}
-              className={`px-3.5 py-2 border border-[#171717] font-mono-tech text-xs cursor-pointer ${
+              className={`px-3 py-1.5 border border-[#171717] font-mono-tech text-[11px] text-left break-words cursor-pointer ${
                 activeDrill?.id === d.id
                   ? "bg-[#171717] text-[#E5EB3C] font-semibold"
                   : "bg-white text-[#171717] hover:bg-[#E5EB3C]/40"

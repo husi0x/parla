@@ -21,7 +21,7 @@ export function RetroWindow({
   }[accent];
 
   return (
-    <div className={`border border-[#171717] bg-white hard-offset ${className}`}>
+    <div className={`border border-[#171717] bg-white hard-offset-sm sm:hard-offset min-w-0 max-w-full overflow-hidden ${className}`}>
       <div
         className={`flex items-center justify-between border-b border-[#171717] px-3 py-1.5 ${barStyles}`}
       >

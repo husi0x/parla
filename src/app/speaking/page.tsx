@@ -240,13 +240,13 @@ export default function SpeakingPage() {
         </div>
 
         {/* Scenario Selector */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {scenarios.map((sc) => (
             <button
               key={sc.id}
               type="button"
               onClick={() => selectScenario(sc)}
-              className={`px-3.5 py-2 border border-[#171717] font-mono-tech text-xs transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 border border-[#171717] font-mono-tech text-[11px] text-left break-words transition-colors cursor-pointer ${
                 selected?.id === sc.id
                   ? "bg-[#171717] text-[#E5EB3C] font-semibold"
                   : "bg-white text-[#171717] hover:bg-[#E5EB3C]/40"
@@ -273,7 +273,7 @@ export default function SpeakingPage() {
                       }`}
                     >
                       <div
-                        className={`max-w-[85%] border border-[#171717] px-4 py-3 text-sm leading-relaxed ${
+                        className={`max-w-[92%] sm:max-w-[85%] min-w-0 break-words border border-[#171717] px-3.5 py-2.5 text-sm leading-relaxed ${
                           m.role === "user"
                             ? "bg-[#1937E8] text-[#F1EFE9]"
                             : "bg-[#F1EFE9] text-[#171717]"
@@ -336,23 +336,24 @@ export default function SpeakingPage() {
                 ))}
               </div>
 
-              <div className="border-t border-[#171717] p-4 bg-[#F1EFE9] space-y-2.5">
-                <div className="flex items-center gap-2">
+              <div className="border-t border-[#171717] p-3 sm:p-4 bg-[#F1EFE9] space-y-2.5">
+                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   {isSpeechRecognitionSupported() && (
                     <button
                       type="button"
                       onClick={toggleVoiceInput}
-                      className={`inline-flex items-center justify-center h-11 w-11 border border-[#171717] shrink-0 cursor-pointer ${
+                      className={`inline-flex items-center justify-center h-10 w-10 border border-[#171717] shrink-0 cursor-pointer ${
                         recordingStt
                           ? "bg-[#80254A] text-[#F1EFE9]"
                           : "bg-[#E5EB3C] text-[#171717] hover:bg-[#1937E8] hover:text-[#F1EFE9]"
                       }`}
                       title="Голосовой ввод"
+                      aria-label="Голосовой ввод"
                     >
                       {recordingStt ? (
-                        <IconMicOff size={16} />
+                        <IconMicOff size={15} />
                       ) : (
-                        <IconMic size={16} />
+                        <IconMic size={15} />
                       )}
                     </button>
                   )}
@@ -363,30 +364,33 @@ export default function SpeakingPage() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter") sendTurn();
                     }}
-                    placeholder="Нажмите микрофон и говорите (или напишите реплику)..."
-                    className="flex-1 border border-[#171717] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
+                    placeholder="Говорите или напишите реплику..."
+                    className="flex-1 min-w-0 w-full border border-[#171717] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
                   />
                   <button
                     type="button"
                     disabled={!input.trim() || sending}
                     onClick={sendTurn}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer"
+                    aria-label="Отправить"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-4 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer shrink-0"
                   >
                     <IconSend size={14} />
-                    {sending ? "..." : "Отправить"}
+                    <span className="hidden sm:inline">
+                      {sending ? "..." : "Отправить"}
+                    </span>
                   </button>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-[#52504B]">
-                  <span>
-                    Оцениваем грамматику, лексику и естественность (без фейковой оценки акцента по тексту).
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-[#52504B]">
+                  <span className="min-w-0">
+                    Разбираем грамматику и лексику без фейковой оценки акцента.
                   </span>
                   {messages.length >= 3 && (
                     <button
                       type="button"
                       onClick={saveDialogueSession}
-                      className="font-mono-tech text-[11px] uppercase tracking-wider text-[#1937E8] font-semibold hover:underline cursor-pointer shrink-0 ml-2"
+                      className="font-mono-tech text-[11px] uppercase tracking-wider text-[#1937E8] font-semibold hover:underline cursor-pointer shrink-0 self-start sm:self-auto"
                     >
-                      Сохранить
+                      Сохранить диалог
                     </button>
                   )}
                 </div>

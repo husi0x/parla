@@ -185,14 +185,14 @@ export function GrammarBreakdown({
               ))}
             </div>
           ) : legacy && legacy.cards.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-3">
               {legacy.cards.map((card, idx) => (
                 <div
                   key={idx}
-                  className="border border-[#171717] bg-[#F1EFE9]/50 p-4 space-y-2.5"
+                  className="border border-[#171717] bg-[#F1EFE9]/50 p-4 space-y-2"
                 >
-                  <div className="flex items-center gap-2 border-b border-[#171717]/15 pb-2">
-                    <span className="font-mono-tech text-[11px] font-semibold px-1.5 py-0.5 bg-[#1937E8] text-[#F1EFE9]">
+                  <div className="flex items-center gap-2 border-b border-[#171717]/15 pb-1.5">
+                    <span className="font-mono-tech text-[10px] font-semibold px-1.5 py-0.5 bg-[#1937E8] text-[#F1EFE9]">
                       0{idx + 1}
                     </span>
                     <span className="text-sm font-semibold text-[#171717]">

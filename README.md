@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icon.svg" alt="Parla" width="72" height="72" />
+<img src="public/pbanner.png" alt="Parla" width="1600" height="600" />
 
 # Parla
 

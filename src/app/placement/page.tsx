@@ -394,12 +394,12 @@ export default function PlacementPage() {
                   />
                 )}
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#171717]/15">
+                <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-[#171717]/15">
                   <button
                     type="button"
                     disabled={submitting}
                     onClick={() => submitAnswer(true)}
-                    className="font-mono-tech text-xs uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 cursor-pointer"
+                    className="font-mono-tech text-xs uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 self-center sm:self-auto cursor-pointer"
                   >
                     {question.skill === "SPEAKING"
                       ? "Пропустить Speaking"
@@ -414,10 +414,10 @@ export default function PlacementPage() {
                         : !answer.trim())
                     }
                     onClick={() => submitAnswer(false)}
-                    className="inline-flex items-center gap-2 px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer transition-colors"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-6 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer transition-colors w-full sm:w-auto"
                   >
-                    {submitting ? "ПРОВЕРЯЕМ..." : "ДАЛЕЕ"}
-                    <IconArrowRight size={15} />
+                    <span>{submitting ? "Проверяем..." : "Далее"}</span>
+                    <IconArrowRight size={14} />
                   </button>
                 </div>
               </div>

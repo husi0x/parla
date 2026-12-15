@@ -108,7 +108,7 @@ export default function LearningPathPage() {
                     key={lvl}
                     type="button"
                     onClick={() => toggleLevel(lvl)}
-                    className={`px-2.5 py-1 border border-[#171717] font-mono-tech text-[11px] font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center justify-center h-8 w-10 border border-[#171717] font-mono-tech text-[11px] leading-none font-semibold cursor-pointer transition-colors ${
                       open
                         ? "bg-[#171717] text-[#E5EB3C]"
                         : lvl === overallCefr
@@ -122,11 +122,11 @@ export default function LearningPathPage() {
               })}
             </div>
           </div>
-          <div className="hidden sm:block w-36 md:w-44 shrink-0 border-l border-[#171717] bg-[#E7A8C6]/35">
+          <div className="hidden sm:block w-36 md:w-44 shrink-0 border-l border-[#171717] bg-[#E7A8C6]/35 overflow-hidden">
             <img
               src="/art/sculpture-dialogue-pink.webp"
               alt="Sculpture print"
-              className="w-full h-full object-cover block"
+              className="w-full h-full object-cover scale-[1.35] block"
             />
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function LearningPathPage() {
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span
-                        className={`font-mono-tech text-xs font-semibold px-2.5 py-1 shrink-0 ${
+                        className={`inline-flex items-center justify-center h-7 w-10 font-mono-tech text-xs leading-none font-semibold shrink-0 ${
                           hasActive
                             ? "bg-[#1937E8] text-[#F1EFE9]"
                             : "bg-[#171717] text-[#E5EB3C]"
@@ -222,18 +222,18 @@ export default function LearningPathPage() {
                             }`}
                           >
                             <div className="min-w-0 space-y-1.5 flex-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono-tech text-[10px] text-[#52504B]">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="inline-flex items-center h-5 font-mono-tech text-[10px] leading-none text-[#52504B] mr-1">
                                   {lesson.code}
                                 </span>
                                 {isCurrent && (
-                                  <span className="font-mono-tech text-[10px] uppercase tracking-widest px-1.5 py-0.5 bg-[#1937E8] text-[#F1EFE9] font-semibold">
-                                    СЕЙЧАС
+                                  <span className="inline-flex items-center h-5 px-2 border border-[#1937E8] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-[10px] leading-none uppercase tracking-wider font-semibold">
+                                    Сейчас
                                   </span>
                                 )}
                                 {isNext && !isCurrent && (
-                                  <span className="font-mono-tech text-[10px] uppercase tracking-widest px-1.5 py-0.5 bg-[#E5EB3C] text-[#171717] border border-[#171717]/40 font-semibold">
-                                    ДАЛЕЕ
+                                  <span className="inline-flex items-center h-5 px-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-[10px] leading-none uppercase tracking-wider font-semibold">
+                                    Далее
                                   </span>
                                 )}
                                 <StatusPill
@@ -250,30 +250,33 @@ export default function LearningPathPage() {
                               </div>
                             </div>
 
-                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                              <span className="font-mono-tech text-xs text-[#52504B] tabular-nums">
+                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#171717]/10">
+                              <span className="font-mono-tech text-xs text-[#52504B] tabular-nums whitespace-nowrap">
                                 ~{lesson.estimatedMinutes} мин
                               </span>
 
                               {locked ? (
-                                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase text-[#52504B] px-3 py-2 border border-[#171717]/25">
-                                  <IconLock size={12} /> Закрыт
+                                <span className="inline-flex items-center justify-center gap-1.5 h-9 sm:w-[136px] px-3.5 border border-[#171717]/25 font-mono-tech text-[11px] leading-none uppercase text-[#52504B] whitespace-nowrap">
+                                  <IconLock size={12} />
+                                  <span>Закрыт</span>
                                 </span>
                               ) : (
                                 <Link
                                   href={`/lessons/${lesson.code}`}
-                                  className={`inline-flex items-center gap-1.5 px-4 py-2 border border-[#171717] font-mono-tech text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                                  className={`inline-flex items-center justify-center gap-1.5 h-9 sm:w-[136px] px-3.5 border border-[#171717] font-mono-tech text-[11px] leading-none font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
                                     isCurrent
                                       ? "bg-[#1937E8] text-[#F1EFE9] hover:bg-[#E5EB3C] hover:text-[#171717]"
                                       : "bg-white text-[#171717] hover:bg-[#E5EB3C]"
                                   }`}
                                 >
                                   <IconPlay size={11} />
-                                  {lesson.status === "COMPLETED"
-                                    ? "Повторить"
-                                    : lesson.status === "IN_PROGRESS"
-                                    ? "Продолжить"
-                                    : "Начать"}
+                                  <span>
+                                    {lesson.status === "COMPLETED"
+                                      ? "Повторить"
+                                      : lesson.status === "IN_PROGRESS"
+                                      ? "Продолжить"
+                                      : "Начать"}
+                                  </span>
                                 </Link>
                               )}
                             </div>
@@ -301,23 +304,23 @@ function StatusPill({
 }) {
   if (status === "COMPLETED") {
     return (
-      <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-semibold px-1.5 py-0.5 bg-[#171717] text-[#E5EB3C] tabular-nums">
+      <span className="inline-flex items-center gap-1 h-5 px-2 border border-[#171717] bg-[#171717] text-[#E5EB3C] font-mono-tech text-[10px] leading-none font-semibold tabular-nums">
         <IconCheck size={11} />
-        {Math.round(bestScore * 100)}%
+        <span>{Math.round(bestScore * 100)}%</span>
       </span>
     );
   }
   if (status === "SKIPPED") {
     return (
-      <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] px-1.5 py-0.5 bg-[#F1EFE9] text-[#52504B] border border-[#171717]/25">
+      <span className="inline-flex items-center gap-1 h-5 px-2 border border-[#171717]/30 bg-[#F1EFE9] text-[#52504B] font-mono-tech text-[10px] leading-none">
         <IconSkip size={11} />
-        Пропущен
+        <span>Пропущен</span>
       </span>
     );
   }
   if (status === "IN_PROGRESS") {
     return (
-      <span className="font-mono-tech text-[10px] font-semibold px-1.5 py-0.5 bg-[#E5EB3C] text-[#171717] border border-[#171717]">
+      <span className="inline-flex items-center h-5 px-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-[10px] leading-none font-semibold">
         В процессе
       </span>
     );

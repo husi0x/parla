@@ -113,9 +113,9 @@ export default function ListeningPage() {
             type="button"
             disabled={generating}
             onClick={generateNewClip}
-            className="px-5 py-2.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] disabled:opacity-50 cursor-pointer shrink-0 transition-colors"
+            className="inline-flex items-center justify-center h-10 px-5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] disabled:opacity-50 cursor-pointer shrink-0 transition-colors whitespace-nowrap"
           >
-            {generating ? "ГЕНЕРИРУЕМ..." : "+ СОЗДАТЬ КЛИП"}
+            {generating ? "Генерируем..." : "+ Создать клип"}
           </button>
         </div>
 
@@ -168,26 +168,28 @@ export default function ListeningPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => speakText(activeDrill.transcript, language, rate)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
-                >
-                  <IconAudio size={15} />
-                  Слушать фрагмент
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stopSpeaking()}
-                  className="px-4 py-2.5 border border-[#171717] bg-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
-                >
-                  Стоп
-                </button>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => speakText(activeDrill.transcript, language, rate)}
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer whitespace-nowrap"
+                  >
+                    <IconAudio size={14} />
+                    <span>Слушать</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stopSpeaking()}
+                    className="inline-flex items-center justify-center h-10 px-4 border border-[#171717] bg-[#F1EFE9] font-mono-tech text-xs leading-none uppercase tracking-wider cursor-pointer whitespace-nowrap"
+                  >
+                    Стоп
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={() => setShowTranscript((v) => !v)}
-                  className="font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 ml-auto cursor-pointer"
+                  className="font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 self-start sm:self-auto cursor-pointer"
                 >
                   {showTranscript ? "Скрыть транскрипт" : "Показать транскрипт"}
                 </button>

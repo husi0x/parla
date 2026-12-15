@@ -147,14 +147,14 @@ export default function DashboardPage() {
           <div className="border border-[#171717] bg-[#1937E8] text-[#F1EFE9] hard-offset-sm flex overflow-hidden">
             <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
               <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[10px] uppercase tracking-widest">
-                  <span className="bg-[#E5EB3C] text-[#171717] px-1.5 py-0.5 font-semibold">
+                <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[10px] leading-none uppercase tracking-widest">
+                  <span className="inline-flex items-center h-5 px-2 bg-[#E5EB3C] text-[#171717] border border-[#171717] font-semibold">
                     {nextLesson.cefrLevel}
                   </span>
-                  <span className="border border-[#F1EFE9]/40 px-1.5 py-0.5">
+                  <span className="inline-flex items-center h-5 px-2 border border-[#F1EFE9]/45">
                     {nextLesson.code}
                   </span>
-                  <span className="opacity-80 truncate">
+                  <span className="opacity-85 truncate">
                     {nextLesson.unitTitle} · ~{nextLesson.estimatedMinutes} мин
                   </span>
                 </div>
@@ -166,17 +166,17 @@ export default function DashboardPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                 <Link
                   href={`/lessons/${nextLesson.code}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#F1EFE9] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#F1EFE9] transition-colors whitespace-nowrap"
                 >
-                  Начать урок
+                  <span>Начать урок</span>
                   <IconArrowRight size={14} />
                 </Link>
                 <Link
                   href="/path"
-                  className="px-3.5 py-2.5 border border-[#F1EFE9]/45 font-mono-tech text-[11px] uppercase tracking-wider hover:bg-[#F1EFE9] hover:text-[#171717] transition-colors"
+                  className="inline-flex items-center justify-center h-10 px-4 border border-[#F1EFE9]/50 font-mono-tech text-[11px] leading-none uppercase tracking-wider hover:bg-[#F1EFE9] hover:text-[#171717] transition-colors whitespace-nowrap"
                 >
                   Программа →
                 </Link>

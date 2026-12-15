@@ -204,7 +204,7 @@ export default function SettingsPage() {
 
           <button
             type="submit"
-            className="px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer transition-colors"
+            className="inline-flex items-center justify-center h-10 px-6 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer transition-colors w-full sm:w-auto"
           >
             Сохранить настройки
           </button>
@@ -219,9 +219,9 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={createInvite}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-[11px] font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-8 px-3 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-[11px] leading-none font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer whitespace-nowrap"
             >
-              <IconPlus size={14} /> Новый код
+              <IconPlus size={13} /> <span>Новый код</span>
             </button>
           </div>
 

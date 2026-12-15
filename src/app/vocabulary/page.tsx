@@ -120,7 +120,7 @@ export default function VocabularyPage() {
           </h1>
         </div>
 
-        {/* Sharp Editorial Tabs */}
+        {/* Sharp Editorial Tabs — uniform h-9 height */}
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: "review", label: `Повторение (${dueItems.length})` },
@@ -133,7 +133,7 @@ export default function VocabularyPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
-              className={`px-3.5 py-2 border border-[#171717] font-mono-tech text-xs uppercase tracking-wider cursor-pointer ${
+              className={`inline-flex items-center justify-center h-9 px-3.5 border border-[#171717] font-mono-tech text-[11px] leading-none uppercase tracking-wider cursor-pointer whitespace-nowrap ${
                 tab === t.id
                   ? "bg-[#171717] text-[#E5EB3C] font-semibold"
                   : "bg-white text-[#171717] hover:bg-[#E5EB3C]/40"
@@ -263,9 +263,9 @@ export default function VocabularyPage() {
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <IconPlus size={14} /> Добавить
+                <IconPlus size={14} /> <span>Добавить</span>
               </button>
             </form>
 

@@ -54,19 +54,19 @@ export function AppShell({
       <header className="sticky top-0 z-40 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717] w-full">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 min-w-0">
           {/* Brand + Language Pill */}
-          <Link href="/dashboard" className="flex items-center gap-2 shrink-0 min-w-0">
-            <span className="font-editorial italic text-2xl sm:text-[26px] leading-none text-[#1937E8]">
+          <Link href="/dashboard" className="inline-flex items-center gap-2.5 shrink-0 min-w-0">
+            <span className="font-editorial italic text-[28px] leading-none text-[#1937E8]">
               Parla
             </span>
             {language && (
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#171717] text-[#E5EB3C] font-semibold shrink-0">
+              <span className="inline-flex items-center h-5 px-2 bg-[#171717] text-[#E5EB3C] font-mono-tech text-[10px] leading-none uppercase tracking-wider font-semibold shrink-0">
                 {language}·{cefr || "A1"}
               </span>
             )}
           </Link>
 
-          {/* Desktop Centered Nav */}
-          <nav className="hidden md:flex items-center gap-1.5" aria-label="Основная навигация">
+          {/* Desktop Centered Nav — uniform h-8 items */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Основная навигация">
             {PRIMARY_NAV.map((item) => {
               const active =
                 pathname === item.href ||
@@ -75,10 +75,10 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
+                  className={`inline-flex items-center justify-center h-8 px-3 font-mono-tech text-[11px] leading-none uppercase tracking-wider border transition-colors whitespace-nowrap ${
                     active
-                      ? "bg-[#E5EB3C] text-[#171717] border border-[#171717] font-semibold"
-                      : "text-[#171717] border border-transparent hover:border-[#171717]/30 hover:bg-white"
+                      ? "bg-[#E5EB3C] text-[#171717] border-[#171717] font-semibold"
+                      : "text-[#171717] border-transparent hover:border-[#171717]/30 hover:bg-white"
                   }`}
                 >
                   {item.label}
@@ -87,16 +87,16 @@ export function AppShell({
             })}
           </nav>
 
-          {/* Compact Utility Icons */}
+          {/* Compact Utility Icons — uniform h-8 w-8 squares */}
           <div className="flex items-center gap-1.5 shrink-0">
             <Link
               href="/progress"
               title="Прогресс и навыки"
               aria-label="Прогресс"
-              className={`p-1.5 border transition-colors ${
+              className={`inline-flex items-center justify-center h-8 w-8 border transition-colors ${
                 pathname === "/progress"
                   ? "border-[#171717] bg-[#1937E8] text-[#F1EFE9]"
-                  : "border-[#171717]/30 bg-white text-[#171717] hover:border-[#171717]"
+                  : "border-[#171717]/40 bg-white text-[#171717] hover:border-[#171717]"
               }`}
             >
               <IconProgress size={14} />
@@ -105,10 +105,10 @@ export function AppShell({
               href="/settings"
               title={userName ? `Настройки (${userName})` : "Настройки"}
               aria-label="Настройки"
-              className={`p-1.5 border transition-colors ${
+              className={`inline-flex items-center justify-center h-8 w-8 border transition-colors ${
                 pathname === "/settings"
                   ? "border-[#171717] bg-[#1937E8] text-[#F1EFE9]"
-                  : "border-[#171717]/30 bg-white text-[#171717] hover:border-[#171717]"
+                  : "border-[#171717]/40 bg-white text-[#171717] hover:border-[#171717]"
               }`}
             >
               <IconSettings size={14} />
@@ -117,7 +117,7 @@ export function AppShell({
               onClick={handleLogout}
               title="Выйти"
               aria-label="Выйти"
-              className="p-1.5 border border-[#171717]/30 bg-white text-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] hover:border-[#171717] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center h-8 w-8 border border-[#171717]/40 bg-white text-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] hover:border-[#171717] transition-colors cursor-pointer"
             >
               <IconLogout size={14} />
             </button>
@@ -146,14 +146,14 @@ export function AppShell({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-mono-tech uppercase tracking-tight min-w-0 ${
+              className={`flex flex-col items-center justify-center gap-1 h-14 text-[10px] font-mono-tech leading-none uppercase tracking-tight min-w-0 ${
                 active
                   ? "bg-[#E5EB3C] text-[#171717] font-semibold"
                   : "text-[#52504B]"
               }`}
             >
               <Icon size={15} />
-              <span className="truncate max-w-full px-0.5">{item.shortLabel}</span>
+              <span className="truncate max-w-full px-1">{item.shortLabel}</span>
             </Link>
           );
         })}

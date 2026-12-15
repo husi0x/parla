@@ -74,7 +74,7 @@ export default function ProgressPage() {
           </div>
           <Link
             href="/placement"
-            className="px-4 py-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] self-start"
+            className="inline-flex items-center justify-center h-9 px-4 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] self-start whitespace-nowrap"
           >
             Обновить диагностику →
           </Link>

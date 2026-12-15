@@ -213,11 +213,11 @@ export default function SpeakingPage() {
               Разговор и <span className="italic">shadowing</span>
             </h1>
           </div>
-          <div className="inline-flex border border-[#171717] bg-white self-start">
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto border border-[#171717] bg-white divide-x divide-[#171717] shrink-0">
             <button
               type="button"
               onClick={() => setMode("dialogue")}
-              className={`px-4 py-2 font-mono-tech text-xs uppercase tracking-wider cursor-pointer ${
+              className={`inline-flex items-center justify-center h-9 px-4 font-mono-tech text-xs leading-none uppercase tracking-wider cursor-pointer whitespace-nowrap ${
                 mode === "dialogue"
                   ? "bg-[#1937E8] text-[#F1EFE9] font-semibold"
                   : "text-[#171717] hover:bg-[#F1EFE9]"
@@ -228,7 +228,7 @@ export default function SpeakingPage() {
             <button
               type="button"
               onClick={() => setMode("shadowing")}
-              className={`px-4 py-2 border-l border-[#171717] font-mono-tech text-xs uppercase tracking-wider cursor-pointer ${
+              className={`inline-flex items-center justify-center h-9 px-4 font-mono-tech text-xs leading-none uppercase tracking-wider cursor-pointer whitespace-nowrap ${
                 mode === "shadowing"
                   ? "bg-[#E5EB3C] text-[#171717] font-semibold"
                   : "text-[#171717] hover:bg-[#F1EFE9]"
@@ -430,20 +430,20 @@ export default function SpeakingPage() {
                 {currentShadowPhrase}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row gap-2.5">
                 <button
                   type="button"
                   onClick={() => speakText(currentShadowPhrase, language, shadowRate)}
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer whitespace-nowrap"
                 >
-                  <IconPlay size={14} />
-                  1. Слушать эталон
+                  <IconPlay size={13} />
+                  <span>1. Слушать эталон</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={toggleShadowRecord}
-                  className={`inline-flex items-center gap-2 px-5 py-3 border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-2 h-10 px-5 border border-[#171717] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider cursor-pointer whitespace-nowrap ${
                     recordingAudio
                       ? "bg-[#80254A] text-[#F1EFE9]"
                       : "bg-[#E5EB3C] text-[#171717] hover:bg-white"
@@ -451,11 +451,11 @@ export default function SpeakingPage() {
                 >
                   {recordingAudio ? (
                     <>
-                      <IconStop size={14} /> Остановить запись
+                      <IconStop size={13} /> <span>Остановить запись</span>
                     </>
                   ) : (
                     <>
-                      <IconMic size={14} /> 2. Записать голос
+                      <IconMic size={13} /> <span>2. Записать голос</span>
                     </>
                   )}
                 </button>

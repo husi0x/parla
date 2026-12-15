@@ -3,16 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  BookOpen,
-  Headphones,
-  Library,
-  Mic,
-  AlertCircle,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Headphones, Library, Mic } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { RetroWindow } from "@/components/RetroWindow";
 
 interface DashboardData {
   user: { name: string; email: string };
@@ -90,8 +83,8 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <AppShell>
-        <div className="py-12 text-center text-sm text-slate-500">
-          Загружаем план на сегодня...
+        <div className="py-16 text-center font-mono-tech text-xs uppercase tracking-widest text-[#52504B]">
+          ЗАГРУЖАЕМ ПЛАН НА СЕГОДНЯ...
         </div>
       </AppShell>
     );
@@ -107,218 +100,238 @@ export default function DashboardPage() {
       language={profile.language}
       cefr={profile.overallCefr}
     >
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+      <div className="space-y-8">
+        {/* Editorial Masthead */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171717] pb-5">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-500">
-              {profile.language === "ES" ? "Español" : "English"} · CEFR {profile.overallCefr}
-            </p>
-            <h1 className="text-2xl font-semibold text-slate-900 mt-0.5">
-              План на сегодня, {user.name}
+            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
+              // {profile.language === "ES" ? "ESPAÑOL" : "ENGLISH"} · CEFR {profile.overallCefr} · ЦЕЛЬ {profile.dailyGoalMinutes} МИН/ДЕНЬ
+            </div>
+            <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1.5">
+              План на сегодня, <span className="italic">{user.name}</span>
             </h1>
           </div>
           {!profile.placementCompleted && (
             <Link
               href="/placement"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium hover:bg-amber-100"
+              className="inline-flex items-center gap-2 px-4 py-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset-sm"
             >
-              Пройти диагностику уровня
-              <ArrowRight className="w-3.5 h-3.5" />
+              Пройти диагностику →
             </Link>
           )}
         </div>
 
-        {/* Primary CTA: Today's Lesson */}
+        {/* Expressive Primary Hero: Today's Lesson */}
         {nextLesson && (
-          <div className="bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-xs text-slate-300">
-                <span className="px-2 py-0.5 rounded-full bg-white/10 font-medium">
-                  {nextLesson.cefrLevel}
-                </span>
-                <span>{nextLesson.unitTitle}</span>
-                <span>·</span>
-                <span>~{nextLesson.estimatedMinutes} мин</span>
+          <div className="border border-[#171717] bg-[#1937E8] text-[#F1EFE9] hard-offset grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+            <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest">
+                  <span className="bg-[#E5EB3C] text-[#171717] px-2 py-0.5 font-semibold">
+                    {nextLesson.cefrLevel}
+                  </span>
+                  <span className="border border-[#F1EFE9]/40 px-2 py-0.5">
+                    {nextLesson.code}
+                  </span>
+                  <span className="opacity-80">~{nextLesson.estimatedMinutes} МИН</span>
+                </div>
+
+                <div className="font-mono-tech text-xs uppercase tracking-wider text-[#E5EB3C]">
+                  {nextLesson.unitTitle}
+                </div>
+
+                <h2 className="font-editorial text-3xl sm:text-4xl leading-[1.05]">
+                  {nextLesson.title}
+                </h2>
+                <p className="text-sm text-[#F1EFE9]/85 leading-relaxed max-w-xl">
+                  {nextLesson.objective}
+                </p>
               </div>
-              <h2 className="text-xl font-semibold">{nextLesson.title}</h2>
-              <p className="text-sm text-slate-300 max-w-2xl">
-                {nextLesson.objective}
-              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/lessons/${nextLesson.code}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset-sm hover:bg-[#F1EFE9] transition-colors"
+                >
+                  Начать урок
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/path"
+                  className="px-4 py-3 border border-[#F1EFE9]/50 font-mono-tech text-xs uppercase tracking-wider hover:bg-[#F1EFE9] hover:text-[#171717] transition-colors"
+                >
+                  Вся программа ({stats.completedLessons}/{stats.totalLessons})
+                </Link>
+              </div>
             </div>
-            <Link
-              href={`/lessons/${nextLesson.code}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-900 text-sm font-semibold hover:bg-stone-100 shrink-0 transition-colors"
-            >
-              Начать урок
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+
+            <div className="hidden lg:block lg:col-span-4 border-l border-[#171717] bg-[#F1EFE9] relative">
+              <img
+                src="/art/archive-fragment-yellow.webp"
+                alt="Editorial sculpture artwork"
+                className="w-full h-full object-cover block"
+              />
+            </div>
           </div>
         )}
 
-        {/* Today's Action Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* Swiss 3-Column Daily Practice Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#171717] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#171717]">
           <Link
             href="/vocabulary"
-            className="bg-white border border-stone-200 rounded-2xl p-5 hover:border-slate-400 transition-colors flex flex-col justify-between"
+            className="p-5 sm:p-6 hover:bg-[#E5EB3C]/35 transition-colors flex flex-col justify-between gap-4 group"
           >
-            <div className="flex items-center justify-between mb-3">
-              <Library className="w-5 h-5 text-slate-700" />
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#52504B]">
+                [01 · FSRS]
+              </span>
               <span
-                className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+                className={`font-mono-tech text-[11px] px-2 py-0.5 font-semibold border border-[#171717] ${
                   stats.dueVocabCount > 0
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-stone-100 text-slate-600"
+                    ? "bg-[#E5EB3C] text-[#171717]"
+                    : "bg-[#F1EFE9] text-[#52504B]"
                 }`}
               >
-                {stats.dueVocabCount} к повторению
+                {stats.dueVocabCount} КАРТ.
               </span>
             </div>
             <div>
-              <div className="font-medium text-slate-900 text-sm">
-                Повторение FSRS
+              <div className="flex items-center gap-2 font-editorial text-2xl text-[#171717]">
+                <Library className="w-4 h-4 text-[#1937E8]" />
+                <span>Повторение</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
-                Всего в словаре: {stats.totalVocabCount} слов и выражений
+              <p className="text-xs text-[#52504B] mt-1">
+                В личном словаре: {stats.totalVocabCount} слов и выражений
               </p>
             </div>
           </Link>
 
           <Link
             href="/speaking"
-            className="bg-white border border-stone-200 rounded-2xl p-5 hover:border-slate-400 transition-colors flex flex-col justify-between"
+            className="p-5 sm:p-6 hover:bg-[#E7A8C6]/35 transition-colors flex flex-col justify-between gap-4 group"
           >
-            <div className="flex items-center justify-between mb-3">
-              <Mic className="w-5 h-5 text-slate-700" />
-              <span className="text-xs font-medium text-slate-500">
-                {stats.recentSpeakingCount} за 7 дн.
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#52504B]">
+                [02 · VOICE]
+              </span>
+              <span className="font-mono-tech text-[11px] text-[#80254A]">
+                {stats.recentSpeakingCount} ЗА 7 ДН.
               </span>
             </div>
             <div>
-              <div className="font-medium text-slate-900 text-sm">
-                Разговор и Shadowing
+              <div className="flex items-center gap-2 font-editorial text-2xl text-[#171717]">
+                <Mic className="w-4 h-4 text-[#80254A]" />
+                <span>Разговор и Shadowing</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
-                Живой диалог с ИИ и отработка естественной речи
+              <p className="text-xs text-[#52504B] mt-1">
+                Диалог с ИИ и запись собственного голоса
               </p>
             </div>
           </Link>
 
           <Link
             href="/listening"
-            className="bg-white border border-stone-200 rounded-2xl p-5 hover:border-slate-400 transition-colors flex flex-col justify-between"
+            className="p-5 sm:p-6 hover:bg-[#1937E8]/10 transition-colors flex flex-col justify-between gap-4 group"
           >
-            <div className="flex items-center justify-between mb-3">
-              <Headphones className="w-5 h-5 text-slate-700" />
-              <span className="text-xs font-medium text-slate-500">
-                Подкасты и речь
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#52504B]">
+                [03 · AUDIO]
+              </span>
+              <span className="font-mono-tech text-[11px] text-[#1937E8]">
+                0.75x–1.15x
               </span>
             </div>
             <div>
-              <div className="font-medium text-slate-900 text-sm">
-                Аудирование
+              <div className="flex items-center gap-2 font-editorial text-2xl text-[#171717]">
+                <Headphones className="w-4 h-4 text-[#1937E8]" />
+                <span>Аудирование</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
-                Понимание носителей, связная речь и разбор фраз
+              <p className="text-xs text-[#52504B] mt-1">
+                Подкасты, фильмы и разбор связной речи
               </p>
             </div>
           </Link>
         </div>
 
-        {/* 6-Skill Profile & Tutor Notes */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="lg:col-span-2 bg-white border border-stone-200 rounded-2xl p-5">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-semibold text-slate-900">
-                Профиль по 6 навыкам
-              </h3>
+        {/* Bottom Asymmetric Grid: 6-Skill Matrix + Tutor Memory RetroWindow */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 border border-[#171717] bg-white">
+            <div className="border-b border-[#171717] px-5 py-3 flex items-center justify-between bg-[#F1EFE9]">
+              <span className="font-mono-tech text-xs uppercase tracking-widest font-semibold">
+                ПРОФИЛЬ ПО 6 НАВЫКАМ
+              </span>
               <Link
                 href="/progress"
-                className="text-xs text-slate-500 hover:text-slate-900"
+                className="font-mono-tech text-[11px] uppercase tracking-wider text-[#1937E8] hover:underline"
               >
-                Подробнее →
+                ПОДРОБНЕЕ →
               </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#171717]/20">
               {skills.map((s) => (
-                <div
-                  key={s.skill}
-                  className="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5"
-                >
-                  <div className="text-xs text-slate-500">
+                <div key={s.skill} className="p-4 space-y-1">
+                  <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#52504B]">
                     {SKILL_NAMES[s.skill] || s.skill}
                   </div>
-                  <div className="mt-1 flex items-baseline justify-between">
-                    <span className="text-lg font-semibold text-slate-900">
+                  <div className="flex items-baseline justify-between pt-1">
+                    <span className="font-editorial text-3xl leading-none text-[#171717]">
                       {s.status === "ASSESSED" ? s.cefrLevel : "—"}
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="font-mono-tech text-[10px] text-[#52504B]">
                       {s.status === "ASSESSED"
                         ? `${Math.round(s.score * 100)}%`
-                        : "не оценён"}
+                        : "НЕ ОЦЕНЁН"}
                     </span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-slate-500">
-              <span>
-                Пройдено уроков: {stats.completedLessons} из {stats.totalLessons}
-              </span>
-              <Link href="/path" className="text-slate-900 font-medium hover:underline">
-                Открыть всю программу A0–C1
-              </Link>
-            </div>
           </div>
 
-          <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-4">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-slate-700" />
-              <h3 className="text-sm font-semibold text-slate-900">
-                Память преподавателя
-              </h3>
-            </div>
-            {memories.length === 0 ? (
-              <p className="text-xs text-slate-500 leading-relaxed">
-                После диагностики и первых уроков здесь появятся персональные наблюдения, слабые темы и рекомендации.
-              </p>
-            ) : (
-              <ul className="space-y-2.5">
-                {memories.map((m) => (
-                  <li
-                    key={m.id}
-                    className="text-xs text-slate-700 bg-stone-50 border border-stone-200 rounded-lg p-3 leading-relaxed"
-                  >
-                    {m.content}
-                  </li>
-                ))}
-              </ul>
-            )}
+          <div className="lg:col-span-5">
+            <RetroWindow title="TUTOR_MEMORY.LOG" tag="PERSONAL" accent="pink">
+              <div className="p-5 space-y-4 bg-white">
+                {memories.length === 0 ? (
+                  <p className="text-xs text-[#52504B] leading-relaxed">
+                    После диагностики и первых уроков здесь появятся персональные
+                    наблюдения, разрыв между пассивным и активным словарём и
+                    приоритеты.
+                  </p>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {memories.map((m) => (
+                      <li
+                        key={m.id}
+                        className="text-xs text-[#171717] border-l-2 border-[#1937E8] pl-3 py-0.5 leading-relaxed"
+                      >
+                        {m.content}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-            {recentErrors.length > 0 && (
-              <div className="pt-2 border-t border-stone-100">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-700 mb-2">
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
-                  Последние ошибки для отработки
-                </div>
-                <div className="space-y-1.5">
-                  {recentErrors.slice(0, 2).map((e) => (
-                    <div key={e.id} className="text-xs text-slate-600">
-                      <span className="line-through text-red-500">{e.userInput}</span>{" "}
-                      → <span className="text-emerald-700 font-medium">{e.expectedInput}</span>
+                {recentErrors.length > 0 && (
+                  <div className="pt-3 border-t border-[#171717]/15 space-y-2">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#80254A] font-semibold">
+                      ПОСЛЕДНИЕ ОШИБКИ
                     </div>
-                  ))}
-                </div>
+                    {recentErrors.slice(0, 2).map((e) => (
+                      <div key={e.id} className="text-xs space-y-0.5">
+                        <div>
+                          <span className="line-through text-[#80254A]">
+                            {e.userInput}
+                          </span>{" "}
+                          →{" "}
+                          <span className="font-semibold text-[#1937E8]">
+                            {e.expectedInput}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-
-            <Link
-              href="/path"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-900 hover:underline pt-1"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              К карте уроков
-            </Link>
+            </RetroWindow>
           </div>
         </div>
       </div>

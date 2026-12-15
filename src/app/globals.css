@@ -1,16 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --border: #e7e5e4;
+  --cobalt: #1937E8;
+  --acid: #E5EB3C;
+  --paper: #F1EFE9;
+  --paper-pure: #FFFFFF;
+  --ink: #171717;
+  --ink-muted: #52504B;
+  --pink: #E7A8C6;
+  --burgundy: #80254A;
+  --rule: #171717;
+  --rule-soft: #CFCBC2;
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--acid);
+    color: var(--ink);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Expressive-only risograph halftone & archival grain textures.
+   NEVER apply directly behind long-form exercise or lesson text. */
+.bg-halftone-cobalt {
+  background-color: var(--cobalt);
+  background-image: radial-gradient(rgba(241, 239, 233, 0.22) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.bg-halftone-paper {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-acid {
+  background-color: var(--acid);
+  background-image: radial-gradient(rgba(23, 23, 23, 0.14) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.bg-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(23, 23, 23, 0.045) 3px,
+    rgba(23, 23, 23, 0.045) 4px
+  );
+}
+
+/* Swiss editorial hairline borders & retro-OS hard offset */
+.border-ink {
+  border-color: var(--ink);
+}
+
+.hard-offset {
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.hard-offset-cobalt {
+  box-shadow: 4px 4px 0 0 var(--cobalt);
+}
+
+.hard-offset-sm {
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

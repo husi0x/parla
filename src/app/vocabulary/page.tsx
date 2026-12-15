@@ -47,7 +47,6 @@ export default function VocabularyPage() {
   const [revealed, setRevealed] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // Add word form
   const [newTerm, setNewTerm] = useState("");
   const [newTrans, setNewTrans] = useState("");
   const [newCollocation, setNewCollocation] = useState(false);
@@ -112,32 +111,32 @@ export default function VocabularyPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">
-            Словарь, FSRS и память преподавателя
+        <div className="border-b border-[#171717] pb-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
+            // MEMORY ENGINE · TS-FSRS
+          </div>
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
+            Словарь и <span className="italic">память</span>
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Интервальное повторение на алгоритме FSRS, устойчивые выражения и журнал ошибок.
-          </p>
         </div>
 
-        {/* Tabs */}
-        <div className="flex flex-wrap gap-1.5 border-b border-stone-200 pb-3">
+        {/* Sharp Editorial Tabs */}
+        <div className="flex flex-wrap gap-1.5">
           {[
             { id: "review", label: `Повторение (${dueItems.length})` },
-            { id: "all", label: `Все слова (${allItems.length})` },
+            { id: "all", label: `Словарь (${allItems.length})` },
             { id: "collocations", label: `Выражения (${collocations.length})` },
             { id: "errors", label: `Ошибки (${errors.length})` },
-            { id: "memory", label: `Память преподавателя (${memories.length})` },
+            { id: "memory", label: `Память (${memories.length})` },
           ].map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
+              className={`px-3.5 py-2 border border-[#171717] font-mono-tech text-xs uppercase tracking-wider cursor-pointer ${
                 tab === t.id
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-stone-200 text-slate-600 hover:text-slate-900"
+                  ? "bg-[#171717] text-[#E5EB3C] font-semibold"
+                  : "bg-white text-[#171717] hover:bg-[#E5EB3C]/40"
               }`}
             >
               {t.label}
@@ -146,92 +145,98 @@ export default function VocabularyPage() {
         </div>
 
         {loading ? (
-          <div className="text-sm text-slate-500 py-8">Загружаем словарь...</div>
+          <div className="font-mono-tech text-xs uppercase tracking-widest text-[#52504B] py-8">
+            ЗАГРУЖАЕМ СЛОВАРЬ...
+          </div>
         ) : tab === "review" ? (
           currentCard ? (
-            <div className="max-w-xl mx-auto bg-white border border-stone-200 rounded-2xl p-8 space-y-6 text-center">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>Осталось сегодня: {dueItems.length}</span>
-                <span>Повторений: {currentCard.reps}</span>
+            /* Functional Clean Flashcard */
+            <div className="max-w-xl mx-auto border border-[#171717] bg-white hard-offset">
+              <div className="border-b border-[#171717] bg-[#F1EFE9] px-5 py-2.5 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-widest">
+                <span>ОСТАЛОСЬ: {dueItems.length}</span>
+                <span>REPS: {currentCard.reps}</span>
               </div>
 
-              <div className="py-4 space-y-3">
-                <div className="inline-flex items-center gap-2">
-                  <h2 className="text-3xl font-semibold text-slate-900">
-                    {currentCard.term}
-                  </h2>
+              <div className="p-8 sm:p-10 text-center space-y-6">
+                <div className="py-4 space-y-3">
+                  <div className="inline-flex items-center gap-3">
+                    <h2 className="font-editorial text-4xl sm:text-5xl text-[#171717]">
+                      {currentCard.term}
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => speakText(currentCard.term, "EN", 0.95)}
+                      className="p-2 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
+                      title="Озвучить"
+                    >
+                      <Volume2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {currentCard.isCollocation && (
+                    <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#80254A]">
+                      УСТОЙЧИВОЕ ВЫРАЖЕНИЕ
+                    </div>
+                  )}
+                </div>
+
+                {!revealed ? (
                   <button
                     type="button"
-                    onClick={() => speakText(currentCard.term, "EN", 0.95)}
-                    className="text-slate-400 hover:text-slate-900 cursor-pointer"
+                    onClick={() => setRevealed(true)}
+                    className="w-full py-3.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer transition-colors"
                   >
-                    <Volume2 className="w-5 h-5" />
+                    Показать перевод и пример
                   </button>
-                </div>
-                {currentCard.isCollocation && (
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                    Устойчивое выражение
+                ) : (
+                  <div className="space-y-6 pt-5 border-t border-[#171717]/20">
+                    <div className="space-y-2">
+                      <div className="text-xl font-semibold text-[#171717]">
+                        {currentCard.translationRu}
+                      </div>
+                      {currentCard.exampleSentence && (
+                        <p className="text-sm text-[#52504B] pt-1">
+                          {currentCard.exampleSentence}
+                        </p>
+                      )}
+                      {currentCard.exampleTranslationRu && (
+                        <p className="text-xs text-[#52504B]/80">
+                          {currentCard.exampleTranslationRu}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-4 gap-2">
+                      {(
+                        [
+                          { key: "again", label: "Снова", cls: "bg-[#E7A8C6]/50 text-[#80254A]" },
+                          { key: "hard", label: "Трудно", cls: "bg-[#F1EFE9] text-[#171717]" },
+                          { key: "good", label: "Хорошо", cls: "bg-[#E5EB3C] text-[#171717]" },
+                          { key: "easy", label: "Легко", cls: "bg-[#1937E8] text-[#F1EFE9]" },
+                        ] as const
+                      ).map((btn) => (
+                        <button
+                          key={btn.key}
+                          type="button"
+                          onClick={() => rateCard(btn.key)}
+                          className={`border border-[#171717] py-2.5 px-2 font-mono-tech text-xs font-semibold cursor-pointer hover:opacity-90 ${btn.cls}`}
+                        >
+                          <div>{btn.label}</div>
+                          <div className="text-[10px] opacity-80 mt-0.5">
+                            {currentCard.intervals[btn.key]}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
-
-              {!revealed ? (
-                <button
-                  type="button"
-                  onClick={() => setRevealed(true)}
-                  className="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
-                >
-                  Показать перевод и пример
-                </button>
-              ) : (
-                <div className="space-y-5 pt-4 border-t border-stone-200">
-                  <div className="space-y-1.5">
-                    <div className="text-xl font-medium text-slate-900">
-                      {currentCard.translationRu}
-                    </div>
-                    {currentCard.exampleSentence && (
-                      <p className="text-sm text-slate-600 pt-1">
-                        {currentCard.exampleSentence}
-                      </p>
-                    )}
-                    {currentCard.exampleTranslationRu && (
-                      <p className="text-xs text-slate-400">
-                        {currentCard.exampleTranslationRu}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-2">
-                    {(
-                      [
-                        { key: "again", label: "Снова", cls: "border-red-200 bg-red-50 text-red-800" },
-                        { key: "hard", label: "Трудно", cls: "border-amber-200 bg-amber-50 text-amber-800" },
-                        { key: "good", label: "Хорошо", cls: "border-emerald-200 bg-emerald-50 text-emerald-800" },
-                        { key: "easy", label: "Легко", cls: "border-sky-200 bg-sky-50 text-sky-800" },
-                      ] as const
-                    ).map((btn) => (
-                      <button
-                        key={btn.key}
-                        type="button"
-                        onClick={() => rateCard(btn.key)}
-                        className={`rounded-xl border py-2.5 px-2 text-xs font-medium cursor-pointer hover:opacity-90 ${btn.cls}`}
-                      >
-                        <div>{btn.label}</div>
-                        <div className="text-[10px] opacity-75 mt-0.5">
-                          {currentCard.intervals[btn.key]}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           ) : (
-            <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center space-y-2">
-              <div className="text-base font-medium text-slate-900">
-                На сегодня все карточки повторены!
+            <div className="border border-[#171717] bg-white p-10 text-center space-y-2">
+              <div className="font-editorial text-3xl text-[#171717]">
+                На сегодня все карточки повторены
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#52504B]">
                 Новые слова и устойчивые выражения автоматически добавляются из уроков и диалогов.
               </p>
             </div>
@@ -240,47 +245,47 @@ export default function VocabularyPage() {
           <div className="space-y-4">
             <form
               onSubmit={addWord}
-              className="bg-white border border-stone-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5"
+              className="border border-[#171717] bg-white p-4 flex flex-col sm:flex-row gap-2.5"
             >
               <input
                 type="text"
                 value={newTerm}
                 onChange={(e) => setNewTerm(e.target.value)}
                 placeholder="Слово или выражение..."
-                className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-sm"
+                className="flex-1 border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm"
               />
               <input
                 type="text"
                 value={newTrans}
                 onChange={(e) => setNewTrans(e.target.value)}
                 placeholder="Перевод на русский..."
-                className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-sm"
+                className="flex-1 border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Добавить
               </button>
             </form>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-[#171717] bg-white divide-y md:divide-y-0 divide-[#171717]/20">
               {(tab === "collocations" ? collocations : allItems).map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-stone-200 rounded-xl p-4 space-y-1"
+                  className="p-4 border-b border-r border-[#171717]/15 space-y-1"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-sm text-slate-900">
+                    <span className="font-semibold text-sm text-[#171717]">
                       {item.term}
                     </span>
-                    <span className="text-[11px] text-slate-400">
-                      повторений: {item.reps}
+                    <span className="font-mono-tech text-[10px] text-[#52504B]">
+                      REPS: {item.reps}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-600">{item.translationRu}</div>
+                  <div className="text-xs text-[#52504B]">{item.translationRu}</div>
                   {item.exampleSentence && (
-                    <div className="text-[11px] text-slate-400 pt-1">
+                    <div className="text-[11px] text-[#52504B]/80 pt-1">
                       {item.exampleSentence}
                     </div>
                   )}
@@ -289,44 +294,45 @@ export default function VocabularyPage() {
             </div>
           </div>
         ) : tab === "errors" ? (
-          <div className="space-y-3">
+          <div className="border border-[#171717] bg-white divide-y divide-[#171717]/20">
             {errors.length === 0 ? (
-              <div className="text-sm text-slate-500">История ошибок пока пуста.</div>
+              <div className="p-6 text-sm text-[#52504B]">
+                История ошибок пока пуста.
+              </div>
             ) : (
               errors.map((e) => (
-                <div
-                  key={e.id}
-                  className="bg-white border border-stone-200 rounded-xl p-4 space-y-1.5"
-                >
-                  <div className="flex items-center justify-between text-xs text-slate-400">
+                <div key={e.id} className="p-4 space-y-1.5">
+                  <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest text-[#52504B]">
                     <span>{e.grammarTopic}</span>
-                    <span>{e.category}</span>
+                    <span className="text-[#80254A]">{e.category}</span>
                   </div>
                   <div className="text-sm">
-                    <span className="line-through text-red-600">{e.userInput}</span>{" "}
-                    → <span className="text-emerald-700 font-medium">{e.expectedInput}</span>
+                    <span className="line-through text-[#80254A]">{e.userInput}</span>{" "}
+                    →{" "}
+                    <span className="text-[#1937E8] font-semibold">
+                      {e.expectedInput}
+                    </span>
                   </div>
-                  <p className="text-xs text-slate-600">{e.explanationRu}</p>
+                  <p className="text-xs text-[#52504B]">{e.explanationRu}</p>
                 </div>
               ))
             )}
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="border border-[#171717] bg-white divide-y divide-[#171717]/20">
             {memories.length === 0 ? (
-              <div className="text-sm text-slate-500">
+              <div className="p-6 text-sm text-[#52504B]">
                 Заметки преподавателя появятся после диагностики и уроков.
               </div>
             ) : (
               memories.map((m) => (
-                <div
-                  key={m.id}
-                  className="bg-white border border-stone-200 rounded-xl p-4 space-y-1"
-                >
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400">
+                <div key={m.id} className="p-4 space-y-1">
+                  <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8]">
                     {m.category}
                   </div>
-                  <p className="text-sm text-slate-800 leading-relaxed">{m.content}</p>
+                  <p className="text-sm text-[#171717] leading-relaxed">
+                    {m.content}
+                  </p>
                 </div>
               ))
             )}

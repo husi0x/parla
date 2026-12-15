@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CheckCircle2, Sparkles, Volume2, XCircle } from "lucide-react";
+import { Check, Volume2, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { speakText, stopSpeaking } from "@/lib/speech-client";
 
@@ -88,32 +88,34 @@ export default function ListeningPage() {
   return (
     <AppShell language={language} cefr={cefr}>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">
-            Тренировка аудирования ({language === "ES" ? "Español" : "English"})
+        <div className="border-b border-[#171717] pb-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
+            // AUDIO LAB · {language === "ES" ? "ESPAÑOL" : "ENGLISH"} · CEFR {cefr}
+          </div>
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
+            Тренировка <span className="italic">аудирования</span>
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Слушайте живую речь без субтитров, отвечайте на вопросы и разбирайте особенности связной речи носителей.
+          <p className="text-sm text-[#52504B] mt-2">
+            Слушайте естественную речь без субтитров, проверяйте понимание и разбирайте редукцию и связки носителей.
           </p>
         </div>
 
         {/* AI Generator Bar */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5">
+        <div className="border border-[#171717] bg-white p-4 flex flex-col sm:flex-row gap-2.5">
           <input
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="Тема нового аудио-отрывка (например: подкаст про кино, путешествия, стартапы)..."
-            className="flex-1 rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+            placeholder="Тема нового аудио-отрывка (подкаст про кино, стартапы, путешествия)..."
+            className="flex-1 border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
           />
           <button
             type="button"
             disabled={generating}
             onClick={generateNewClip}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:opacity-50 cursor-pointer shrink-0"
+            className="px-5 py-2.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] disabled:opacity-50 cursor-pointer shrink-0 transition-colors"
           >
-            <Sparkles className="w-4 h-4" />
-            {generating ? "Генерируем..." : "Создать аудио-клип"}
+            {generating ? "ГЕНЕРИРУЕМ..." : "+ СОЗДАТЬ КЛИП"}
           </button>
         </div>
 
@@ -124,10 +126,10 @@ export default function ListeningPage() {
               key={d.id}
               type="button"
               onClick={() => selectDrill(d)}
-              className={`px-3.5 py-2 rounded-xl border text-xs font-medium cursor-pointer ${
+              className={`px-3.5 py-2 border border-[#171717] font-mono-tech text-xs cursor-pointer ${
                 activeDrill?.id === d.id
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-stone-200 bg-white text-slate-700 hover:border-slate-400"
+                  ? "bg-[#171717] text-[#E5EB3C] font-semibold"
+                  : "bg-white text-[#171717] hover:bg-[#E5EB3C]/40"
               }`}
             >
               {d.title} · {d.level}
@@ -136,27 +138,28 @@ export default function ListeningPage() {
         </div>
 
         {activeDrill && (
-          <div className="space-y-5">
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-6">
+            {/* Functional Audio Deck */}
+            <div className="border border-[#171717] bg-white p-6 space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900">
+                  <h2 className="font-editorial text-3xl text-[#171717]">
                     {activeDrill.title}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-[#52504B] mt-1">
                     {activeDrill.contextRu}
                   </p>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center border border-[#171717]">
                   {[0.75, 1.0, 1.15].map((r) => (
                     <button
                       key={r}
                       type="button"
                       onClick={() => setRate(r)}
-                      className={`px-2 py-1 rounded-md text-xs cursor-pointer ${
+                      className={`px-2.5 py-1 font-mono-tech text-xs cursor-pointer ${
                         rate === r
-                          ? "bg-slate-900 text-white"
-                          : "bg-stone-100 text-slate-600"
+                          ? "bg-[#171717] text-[#E5EB3C] font-semibold"
+                          : "bg-white text-[#171717]"
                       }`}
                     >
                       {r}x
@@ -169,7 +172,7 @@ export default function ListeningPage() {
                 <button
                   type="button"
                   onClick={() => speakText(activeDrill.transcript, language, rate)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
                 >
                   <Volume2 className="w-4 h-4" />
                   Слушать фрагмент
@@ -177,23 +180,25 @@ export default function ListeningPage() {
                 <button
                   type="button"
                   onClick={() => stopSpeaking()}
-                  className="px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs font-medium text-slate-700 hover:bg-stone-50 cursor-pointer"
+                  className="px-4 py-2.5 border border-[#171717] bg-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
                 >
                   Стоп
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowTranscript((v) => !v)}
-                  className="text-xs text-slate-500 hover:text-slate-900 ml-auto cursor-pointer"
+                  className="font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 ml-auto cursor-pointer"
                 >
-                  {showTranscript ? "Скрыть транскрипт" : "Показать транскрипт и перевод"}
+                  {showTranscript ? "Скрыть транскрипт" : "Показать транскрипт"}
                 </button>
               </div>
 
               {showTranscript && (
-                <div className="rounded-xl bg-stone-50 border border-stone-200 p-4 space-y-2.5 text-sm">
-                  <p className="text-slate-900 leading-relaxed">{activeDrill.transcript}</p>
-                  <p className="text-xs text-slate-500 border-t border-stone-200 pt-2">
+                <div className="border-l-4 border-[#1937E8] bg-[#F1EFE9]/70 p-4 space-y-2.5 text-sm">
+                  <p className="text-[#171717] leading-relaxed">
+                    {activeDrill.transcript}
+                  </p>
+                  <p className="text-xs text-[#52504B] border-t border-[#171717]/15 pt-2">
                     {activeDrill.transcriptTranslationRu}
                   </p>
                 </div>
@@ -201,33 +206,35 @@ export default function ListeningPage() {
             </div>
 
             {/* Comprehension Questions */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-5">
-              <h3 className="text-sm font-semibold text-slate-900">
-                Проверка понимания
-              </h3>
+            <div className="border border-[#171717] bg-white p-6 space-y-6">
+              <div className="font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#171717]">
+                ПРОВЕРКА ПОНИМАНИЯ
+              </div>
               {activeDrill.questions.map((q, qi) => (
-                <div key={q.id} className="space-y-2.5">
-                  <div className="text-sm font-medium text-slate-900">
+                <div key={q.id} className="space-y-3">
+                  <div className="text-base font-semibold text-[#171717]">
                     {qi + 1}. {q.prompt}
                   </div>
                   <div className="space-y-2">
                     {q.options.map((opt) => {
                       const selected = answers[q.id] === opt;
                       const isRight = opt === q.correctAnswer;
-                      let style = "border-stone-200 bg-white text-slate-800";
+                      let style = "bg-white text-[#171717] hover:bg-[#F1EFE9]";
                       if (checked) {
-                        if (isRight) style = "border-emerald-500 bg-emerald-50 text-emerald-950";
-                        else if (selected) style = "border-red-400 bg-red-50 text-red-900";
+                        if (isRight) style = "bg-[#E5EB3C] text-[#171717] font-semibold";
+                        else if (selected) style = "bg-[#E7A8C6]/50 text-[#80254A]";
                       } else if (selected) {
-                        style = "border-slate-900 bg-slate-900 text-white";
+                        style = "bg-[#1937E8] text-[#F1EFE9] font-medium";
                       }
                       return (
                         <button
                           key={opt}
                           type="button"
                           disabled={checked}
-                          onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                          className={`w-full text-left px-4 py-2.5 rounded-xl border text-sm transition-colors cursor-pointer ${style}`}
+                          onClick={() =>
+                            setAnswers((prev) => ({ ...prev, [q.id]: opt }))
+                          }
+                          className={`w-full text-left px-4 py-3 border border-[#171717] text-sm transition-colors cursor-pointer ${style}`}
                         >
                           {opt}
                         </button>
@@ -235,11 +242,11 @@ export default function ListeningPage() {
                     })}
                   </div>
                   {checked && (
-                    <div className="flex items-start gap-2 text-xs text-slate-600 pt-1">
+                    <div className="flex items-start gap-2 text-xs text-[#171717] bg-[#F1EFE9] p-3">
                       {answers[q.id] === q.correctAnswer ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Check className="w-4 h-4 text-[#1937E8] shrink-0" />
                       ) : (
-                        <XCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                        <X className="w-4 h-4 text-[#80254A] shrink-0" />
                       )}
                       <span>{q.explanationRu}</span>
                     </div>
@@ -254,7 +261,7 @@ export default function ListeningPage() {
                     setChecked(true);
                     setShowTranscript(true);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
+                  className="px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
                 >
                   Проверить ответы
                 </button>
@@ -262,29 +269,32 @@ export default function ListeningPage() {
             </div>
 
             {/* Connected Speech & Key Expressions */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-2.5">
-                <h3 className="text-sm font-semibold text-slate-900">
-                  Особенности живой речи
-                </h3>
-                <ul className="space-y-2 text-xs text-slate-600 list-disc pl-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-[#171717] bg-white divide-y md:divide-y-0 md:divide-x divide-[#171717]">
+              <div className="p-5 space-y-3">
+                <div className="font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#1937E8]">
+                  ОСОБЕННОСТИ ЖИВОЙ РЕЧИ
+                </div>
+                <ul className="space-y-2 text-xs text-[#171717] leading-relaxed">
                   {activeDrill.connectedSpeechNotesRu.map((n, i) => (
-                    <li key={i}>{n}</li>
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="font-mono-tech text-[#1937E8]">—</span>
+                      <span>{n}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-2.5">
-                <h3 className="text-sm font-semibold text-slate-900">
-                  Устойчивые выражения из отрывка
-                </h3>
+              <div className="p-5 space-y-3">
+                <div className="font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#80254A]">
+                  УСТОЙЧИВЫЕ ВЫРАЖЕНИЯ
+                </div>
                 <div className="space-y-2">
                   {activeDrill.keyExpressions.map((k, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between text-xs border-b border-stone-100 pb-1.5"
+                      className="flex items-center justify-between gap-2 text-xs border-b border-[#171717]/15 pb-1.5"
                     >
-                      <span className="font-medium text-slate-900">{k.term}</span>
-                      <span className="text-slate-500">{k.translationRu}</span>
+                      <span className="font-semibold text-[#171717]">{k.term}</span>
+                      <span className="text-[#52504B] text-right">{k.translationRu}</span>
                     </div>
                   ))}
                 </div>

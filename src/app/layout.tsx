@@ -1,8 +1,29 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const editorial = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Parla — Персональная система изучения языков",
+  title: "Parla — Personal Language Learning System",
   description:
     "Системное изучение английского и испанского: CEFR A0–C1, адаптивная диагностика, разговорный тренажёр и FSRS.",
   manifest: "/manifest.json",
@@ -10,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#1937E8",
   width: "device-width",
   initialScale: 1,
 };
@@ -21,8 +42,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru">
-      <body className="min-h-screen bg-[#fafaf9] text-slate-900 antialiased">
+    <html
+      lang="ru"
+      className={`${inter.variable} ${editorial.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#F1EFE9] text-[#171717] antialiased">
         {children}
       </body>
     </html>

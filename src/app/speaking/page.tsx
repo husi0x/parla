@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Play, Send, Square, Volume2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { RetroWindow } from "@/components/RetroWindow";
 import {
   isSpeechRecognitionSupported,
   speakText,
@@ -36,7 +37,6 @@ export default function SpeakingPage() {
   const [selected, setSelected] = useState<Scenario | null>(null);
   const [mode, setMode] = useState<"dialogue" | "shadowing">("dialogue");
 
-  // Dialogue state
   const [messages, setMessages] = useState<DialogueMsg[]>([]);
   const [input, setInput] = useState("");
   const [usedVoice, setUsedVoice] = useState(false);
@@ -44,7 +44,6 @@ export default function SpeakingPage() {
   const [sending, setSending] = useState(false);
   const stopSttRef = useRef<(() => void) | null>(null);
 
-  // Shadowing MediaRecorder state
   const [shadowIdx, setShadowIdx] = useState(0);
   const [shadowRate, setShadowRate] = useState(1.0);
   const [recordingAudio, setRecordingAudio] = useState(false);
@@ -198,21 +197,23 @@ export default function SpeakingPage() {
   return (
     <AppShell language={language}>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171717] pb-5">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">
-              Разговорный тренажёр ({language === "ES" ? "Español" : "English"})
+            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#80254A] font-semibold">
+              // VOICE STUDIO · {language === "ES" ? "ESPAÑOL" : "ENGLISH"}
+            </div>
+            <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
+              Разговор и <span className="italic">Shadowing</span>
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              Живые диалоги с ИИ и режим shadowing с записью собственного голоса для честного A/B сравнения.
-            </p>
           </div>
-          <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1 self-start">
+          <div className="inline-flex border border-[#171717] bg-white self-start">
             <button
               type="button"
               onClick={() => setMode("dialogue")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
-                mode === "dialogue" ? "bg-slate-900 text-white" : "text-slate-600"
+              className={`px-4 py-2 font-mono-tech text-xs uppercase tracking-wider cursor-pointer ${
+                mode === "dialogue"
+                  ? "bg-[#1937E8] text-[#F1EFE9] font-semibold"
+                  : "text-[#171717] hover:bg-[#F1EFE9]"
               }`}
             >
               Диалог с ИИ
@@ -220,8 +221,10 @@ export default function SpeakingPage() {
             <button
               type="button"
               onClick={() => setMode("shadowing")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
-                mode === "shadowing" ? "bg-slate-900 text-white" : "text-slate-600"
+              className={`px-4 py-2 border-l border-[#171717] font-mono-tech text-xs uppercase tracking-wider cursor-pointer ${
+                mode === "shadowing"
+                  ? "bg-[#E5EB3C] text-[#171717] font-semibold"
+                  : "text-[#171717] hover:bg-[#F1EFE9]"
               }`}
             >
               Shadowing
@@ -236,10 +239,10 @@ export default function SpeakingPage() {
               key={sc.id}
               type="button"
               onClick={() => selectScenario(sc)}
-              className={`px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 border border-[#171717] font-mono-tech text-xs transition-colors cursor-pointer ${
                 selected?.id === sc.id
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-stone-200 bg-white text-slate-700 hover:border-slate-400"
+                  ? "bg-[#171717] text-[#E5EB3C] font-semibold"
+                  : "bg-white text-[#171717] hover:bg-[#E5EB3C]/40"
               }`}
             >
               {sc.title} · {sc.level}
@@ -248,217 +251,240 @@ export default function SpeakingPage() {
         </div>
 
         {mode === "dialogue" ? (
-          <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col">
-            <div className="p-5 space-y-4 max-h-[55vh] overflow-y-auto">
-              {messages.map((m, idx) => (
-                <div key={idx} className="space-y-2">
-                  <div
-                    className={`flex ${
-                      m.role === "user" ? "justify-end" : "justify-start"
-                    }`}
-                  >
+          <RetroWindow
+            title={`DIALOGUE_SESSION // ${selected?.title || "READY"}`}
+            tag="LIVE"
+            accent="cobalt"
+          >
+            <div className="bg-white flex flex-col">
+              <div className="p-5 sm:p-6 space-y-4 max-h-[55vh] overflow-y-auto">
+                {messages.map((m, idx) => (
+                  <div key={idx} className="space-y-2.5">
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                        m.role === "user"
-                          ? "bg-slate-900 text-white"
-                          : "bg-stone-100 text-slate-900"
+                      className={`flex ${
+                        m.role === "user" ? "justify-end" : "justify-start"
                       }`}
                     >
-                      <div className="flex items-start gap-2">
-                        <span>{m.text}</span>
-                        {m.role === "assistant" && (
-                          <button
-                            type="button"
-                            onClick={() => speakText(m.text, language, 0.95)}
-                            className="text-slate-500 hover:text-slate-900 shrink-0 mt-0.5 cursor-pointer"
-                            title="Озвучить"
-                          >
-                            <Volume2 className="w-4 h-4" />
-                          </button>
+                      <div
+                        className={`max-w-[85%] border border-[#171717] px-4 py-3 text-sm leading-relaxed ${
+                          m.role === "user"
+                            ? "bg-[#1937E8] text-[#F1EFE9]"
+                            : "bg-[#F1EFE9] text-[#171717]"
+                        }`}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <span>{m.text}</span>
+                          {m.role === "assistant" && (
+                            <button
+                              type="button"
+                              onClick={() => speakText(m.text, language, 0.95)}
+                              className="p-1 border border-[#171717] bg-white text-[#171717] hover:bg-[#E5EB3C] shrink-0 cursor-pointer"
+                              title="Озвучить"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                        {m.translationRu && (
+                          <div className="text-xs text-[#52504B] mt-2 pt-2 border-t border-[#171717]/15">
+                            {m.translationRu}
+                          </div>
                         )}
                       </div>
-                      {m.translationRu && (
-                        <div className="text-xs text-slate-500 mt-1.5 pt-1.5 border-t border-stone-200">
-                          {m.translationRu}
+                    </div>
+
+                    {m.feedbackRu && (
+                      <div className="border-l-4 border-[#1937E8] bg-[#E5EB3C]/25 p-3.5 text-xs text-[#171717] space-y-1.5">
+                        <div className="font-mono-tech text-[10px] uppercase tracking-widest font-semibold text-[#1937E8]">
+                          РАЗБОР РЕПЛИКИ
                         </div>
-                      )}
-                    </div>
+                        <p>{m.feedbackRu}</p>
+                        {m.naturalAlternative && (
+                          <p>
+                            Естественнее:{" "}
+                            <strong className="font-semibold text-[#1937E8]">
+                              {m.naturalAlternative}
+                            </strong>
+                          </p>
+                        )}
+                        {m.errors && m.errors.length > 0 && (
+                          <ul className="space-y-1 pt-1">
+                            {m.errors.map((e, ei) => (
+                              <li key={ei}>
+                                <span className="line-through text-[#80254A]">
+                                  {e.userFragment}
+                                </span>{" "}
+                                →{" "}
+                                <strong className="text-[#1937E8]">
+                                  {e.correction}
+                                </strong>{" "}
+                                — {e.explanationRu}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
                   </div>
-
-                  {/* Coaching feedback for previous user turn */}
-                  {m.feedbackRu && (
-                    <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-950 space-y-1.5">
-                      <div className="font-semibold">Разбор вашей реплики:</div>
-                      <p>{m.feedbackRu}</p>
-                      {m.naturalAlternative && (
-                        <p>
-                          Естественнее сказать:{" "}
-                          <strong className="font-semibold">{m.naturalAlternative}</strong>
-                        </p>
-                      )}
-                      {m.errors && m.errors.length > 0 && (
-                        <ul className="space-y-1 pt-1">
-                          {m.errors.map((e, ei) => (
-                            <li key={ei}>
-                              <span className="line-through text-red-600">{e.userFragment}</span>{" "}
-                              → <strong className="text-emerald-800">{e.correction}</strong> —{" "}
-                              {e.explanationRu}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-stone-200 p-4 bg-stone-50/50 space-y-2.5">
-              <div className="flex items-center gap-2">
-                {isSpeechRecognitionSupported() && (
-                  <button
-                    type="button"
-                    onClick={toggleVoiceInput}
-                    className={`inline-flex items-center justify-center h-10 w-10 rounded-xl shrink-0 cursor-pointer ${
-                      recordingStt
-                        ? "bg-red-600 text-white"
-                        : "bg-slate-900 text-white hover:bg-slate-800"
-                    }`}
-                    title="Голосовой ввод"
-                  >
-                    {recordingStt ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-                  </button>
-                )}
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") sendTurn();
-                  }}
-                  placeholder="Нажмите микрофон и говорите (или напишите реплику)..."
-                  className="flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
-                />
-                <button
-                  type="button"
-                  disabled={!input.trim() || sending}
-                  onClick={sendTurn}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
-                >
-                  <Send className="w-4 h-4" />
-                  {sending ? "..." : "Отправить"}
-                </button>
-              </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
-                <span>
-                  ИИ разбирает грамматику, лексику и естественность формулировок (без фейковой оценки акцента по тексту).
-                </span>
-                {messages.length >= 3 && (
-                  <button
-                    type="button"
-                    onClick={saveDialogueSession}
-                    className="text-slate-800 font-medium hover:underline cursor-pointer shrink-0 ml-2"
-                  >
-                    Сохранить диалог
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">
-                Режим Shadowing · Фраза {shadowIdx + 1} из{" "}
-                {selected?.shadowingPhrases.length || 1}
-              </span>
-              <div className="flex items-center gap-1.5">
-                {[0.8, 1.0, 1.15].map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setShadowRate(r)}
-                    className={`px-2 py-1 rounded-md text-xs cursor-pointer ${
-                      shadowRate === r
-                        ? "bg-slate-900 text-white"
-                        : "bg-stone-100 text-slate-600"
-                    }`}
-                  >
-                    {r}x
-                  </button>
                 ))}
               </div>
-            </div>
 
-            <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 text-lg font-medium text-slate-900 leading-relaxed">
-              {currentShadowPhrase}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => speakText(currentShadowPhrase, language, shadowRate)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
-              >
-                <Play className="w-4 h-4" />
-                1. Слушать эталон
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleShadowRecord}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer ${
-                  recordingAudio
-                    ? "bg-red-600 text-white"
-                    : "border border-stone-300 bg-white text-slate-800 hover:bg-stone-50"
-                }`}
-              >
-                {recordingAudio ? (
-                  <>
-                    <Square className="w-4 h-4" /> Остановить запись
-                  </>
-                ) : (
-                  <>
-                    <Mic className="w-4 h-4" /> 2. Записать свой голос
-                  </>
-                )}
-              </button>
-            </div>
-
-            {recordedUrl && (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
-                <div className="text-xs font-medium text-emerald-900">
-                  3. Прослушайте свою запись и сравните ритм и интонацию с эталоном:
+              <div className="border-t border-[#171717] p-4 bg-[#F1EFE9] space-y-2.5">
+                <div className="flex items-center gap-2">
+                  {isSpeechRecognitionSupported() && (
+                    <button
+                      type="button"
+                      onClick={toggleVoiceInput}
+                      className={`inline-flex items-center justify-center h-11 w-11 border border-[#171717] shrink-0 cursor-pointer ${
+                        recordingStt
+                          ? "bg-[#80254A] text-[#F1EFE9]"
+                          : "bg-[#E5EB3C] text-[#171717] hover:bg-[#1937E8] hover:text-[#F1EFE9]"
+                      }`}
+                      title="Голосовой ввод"
+                    >
+                      {recordingStt ? (
+                        <MicOff className="w-4 h-4" />
+                      ) : (
+                        <Mic className="w-4 h-4" />
+                      )}
+                    </button>
+                  )}
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") sendTurn();
+                    }}
+                    placeholder="Нажмите микрофон и говорите (или напишите реплику)..."
+                    className="flex-1 border border-[#171717] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
+                  />
+                  <button
+                    type="button"
+                    disabled={!input.trim() || sending}
+                    onClick={sendTurn}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    {sending ? "..." : "Отправить"}
+                  </button>
                 </div>
-                <audio controls src={recordedUrl} className="w-full h-9" />
+                <div className="flex items-center justify-between text-[11px] text-[#52504B]">
+                  <span>
+                    Оцениваем грамматику, лексику и естественность (без фейковой оценки акцента по тексту).
+                  </span>
+                  {messages.length >= 3 && (
+                    <button
+                      type="button"
+                      onClick={saveDialogueSession}
+                      className="font-mono-tech text-[11px] uppercase tracking-wider text-[#1937E8] font-semibold hover:underline cursor-pointer shrink-0 ml-2"
+                    >
+                      Сохранить
+                    </button>
+                  )}
+                </div>
               </div>
-            )}
-
-            <div className="flex justify-between pt-2 border-t border-stone-100">
-              <button
-                type="button"
-                disabled={shadowIdx === 0}
-                onClick={() => {
-                  setShadowIdx((i) => Math.max(0, i - 1));
-                  setRecordedUrl(null);
-                }}
-                className="text-xs font-medium text-slate-600 disabled:opacity-30 cursor-pointer"
-              >
-                ← Предыдущая фраза
-              </button>
-              <button
-                type="button"
-                disabled={!selected || shadowIdx + 1 >= selected.shadowingPhrases.length}
-                onClick={() => {
-                  setShadowIdx((i) => i + 1);
-                  setRecordedUrl(null);
-                }}
-                className="text-xs font-medium text-slate-900 disabled:opacity-30 cursor-pointer"
-              >
-                Следующая фраза →
-              </button>
             </div>
-          </div>
+          </RetroWindow>
+        ) : (
+          <RetroWindow
+            title={`SHADOWING_DECK // ${shadowIdx + 1} OF ${selected?.shadowingPhrases.length || 1}`}
+            tag="A/B AUDIO"
+            accent="acid"
+          >
+            <div className="p-6 sm:p-8 bg-white space-y-6">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-tech text-xs uppercase tracking-widest text-[#52504B]">
+                  СКОРОСТЬ ЭТАЛОНА
+                </span>
+                <div className="flex items-center border border-[#171717]">
+                  {[0.8, 1.0, 1.15].map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setShadowRate(r)}
+                      className={`px-2.5 py-1 font-mono-tech text-xs cursor-pointer ${
+                        shadowRate === r
+                          ? "bg-[#171717] text-[#E5EB3C] font-semibold"
+                          : "bg-white text-[#171717] hover:bg-[#F1EFE9]"
+                      }`}
+                    >
+                      {r}x
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-l-4 border-[#1937E8] bg-[#F1EFE9]/60 p-5 text-xl font-medium text-[#171717] leading-relaxed">
+                {currentShadowPhrase}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => speakText(currentShadowPhrase, language, shadowRate)}
+                  className="inline-flex items-center gap-2 px-5 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
+                >
+                  <Play className="w-4 h-4" />
+                  1. Слушать эталон
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleShadowRecord}
+                  className={`inline-flex items-center gap-2 px-5 py-3 border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                    recordingAudio
+                      ? "bg-[#80254A] text-[#F1EFE9]"
+                      : "bg-[#E5EB3C] text-[#171717] hover:bg-white"
+                  }`}
+                >
+                  {recordingAudio ? (
+                    <>
+                      <Square className="w-4 h-4" /> Остановить запись
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="w-4 h-4" /> 2. Записать голос
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {recordedUrl && (
+                <div className="border border-[#171717] bg-[#E5EB3C]/30 p-4 space-y-2">
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider font-semibold text-[#171717]">
+                    3. Сравните ритм и интонацию с эталоном:
+                  </div>
+                  <audio controls src={recordedUrl} className="w-full h-9" />
+                </div>
+              )}
+
+              <div className="flex justify-between pt-4 border-t border-[#171717]/15 font-mono-tech text-xs uppercase tracking-wider">
+                <button
+                  type="button"
+                  disabled={shadowIdx === 0}
+                  onClick={() => {
+                    setShadowIdx((i) => Math.max(0, i - 1));
+                    setRecordedUrl(null);
+                  }}
+                  className="text-[#52504B] hover:text-[#171717] disabled:opacity-30 cursor-pointer"
+                >
+                  ← Предыдущая
+                </button>
+                <button
+                  type="button"
+                  disabled={!selected || shadowIdx + 1 >= selected.shadowingPhrases.length}
+                  onClick={() => {
+                    setShadowIdx((i) => i + 1);
+                    setRecordedUrl(null);
+                  }}
+                  className="text-[#1937E8] font-semibold disabled:opacity-30 cursor-pointer"
+                >
+                  Следующая →
+                </button>
+              </div>
+            </div>
+          </RetroWindow>
         )}
       </div>
     </AppShell>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import {
-  BookOpen,
   Compass,
   Headphones,
   LayoutDashboard,
@@ -16,13 +15,13 @@ import {
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "Сегодня", icon: LayoutDashboard },
-  { href: "/path", label: "Программа", icon: Compass },
-  { href: "/speaking", label: "Разговор", icon: Mic },
-  { href: "/listening", label: "Аудирование", icon: Headphones },
-  { href: "/vocabulary", label: "Словарь", icon: Library },
-  { href: "/progress", label: "Прогресс", icon: TrendingUp },
-  { href: "/settings", label: "Настройки", icon: Settings },
+  { href: "/dashboard", code: "01", label: "Сегодня", icon: LayoutDashboard },
+  { href: "/path", code: "02", label: "Программа", icon: Compass },
+  { href: "/speaking", code: "03", label: "Разговор", icon: Mic },
+  { href: "/listening", code: "04", label: "Аудирование", icon: Headphones },
+  { href: "/vocabulary", code: "05", label: "Словарь", icon: Library },
+  { href: "/progress", code: "06", label: "Прогресс", icon: TrendingUp },
+  { href: "/settings", code: "07", label: "Настройки", icon: Settings },
 ];
 
 export function AppShell({
@@ -52,26 +51,28 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#fafaf9]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 border-r border-stone-200 bg-white px-4 py-6">
-        <div className="flex items-center justify-between px-2 mb-8">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white font-bold text-sm">
-              P
-            </span>
-            <span className="font-semibold tracking-tight text-slate-900">
-              Parla
-            </span>
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#F1EFE9] text-[#171717]">
+      {/* Desktop Swiss Editorial Rail */}
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-[#171717] bg-[#F1EFE9]">
+        {/* Brand Masthead */}
+        <div className="border-b border-[#171717] px-5 py-5 bg-[#1937E8] text-[#F1EFE9]">
+          <Link href="/dashboard" className="block">
+            <div className="flex items-baseline justify-between">
+              <span className="font-editorial italic text-4xl leading-none tracking-tight">
+                Parla
+              </span>
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest border border-[#F1EFE9]/60 px-1.5 py-0.5">
+                v2.0
+              </span>
+            </div>
+            <div className="mt-2 font-mono-tech text-[10px] uppercase tracking-widest text-[#E5EB3C]">
+              {language ? `${language === "ES" ? "ESPAÑOL" : "ENGLISH"} // CEFR ${cefr || "A1"}` : "LANGUAGE SYSTEM"}
+            </div>
           </Link>
-          {language && (
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-stone-100 text-slate-700 border border-stone-200">
-              {language} · {cefr || "A1"}
-            </span>
-          )}
         </div>
 
-        <nav className="flex-1 space-y-1">
+        {/* Indexed Navigation */}
+        <nav className="flex-1 divide-y divide-[#171717]/15 overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active =
@@ -81,59 +82,76 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center justify-between px-5 py-3.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-slate-900 text-white"
-                    : "text-slate-600 hover:bg-stone-100 hover:text-slate-900"
+                    ? "bg-[#E5EB3C] text-[#171717] font-semibold"
+                    : "text-[#171717] hover:bg-white"
                 }`}
               >
+                <span className="flex items-center gap-3">
+                  <span className="font-mono-tech text-[11px] opacity-60">
+                    {item.code}
+                  </span>
+                  <span>{item.label}</span>
+                </span>
                 <Icon className="w-4 h-4 shrink-0" />
-                {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="pt-4 border-t border-stone-200 space-y-2">
+        {/* Bottom Utility Block */}
+        <div className="border-t border-[#171717] bg-white">
           <Link
             href="/placement"
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-stone-100"
+            className="flex items-center justify-between px-5 py-3 border-b border-[#171717]/20 font-mono-tech text-[11px] uppercase tracking-wider text-[#1937E8] hover:bg-[#1937E8] hover:text-[#F1EFE9] transition-colors"
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            Диагностика уровня
+            <span>Диагностика</span>
+            <span>→</span>
           </Link>
-          <div className="flex items-center justify-between px-3 py-2">
-            <span className="text-xs font-medium text-slate-700 truncate">
-              {userName || "Аккаунт"}
-            </span>
+          <div className="flex items-center justify-between px-5 py-3">
+            <div className="min-w-0">
+              <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#52504B]">
+                Участник
+              </div>
+              <div className="text-xs font-semibold truncate">
+                {userName || "Аккаунт"}
+              </div>
+            </div>
             <button
               onClick={handleLogout}
               title="Выйти"
-              className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+              className="p-2 border border-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] transition-colors cursor-pointer"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
       </aside>
 
       {/* Mobile Header */}
-      <header className="md:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur border-b border-stone-200">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 text-white font-bold text-xs">
-            P
+      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#1937E8] text-[#F1EFE9] border-b border-[#171717]">
+        <Link href="/dashboard" className="flex items-baseline gap-2">
+          <span className="font-editorial italic text-2xl leading-none">
+            Parla
           </span>
-          <span className="font-semibold text-sm text-slate-900">Parla</span>
-        </Link>
-        <div className="flex items-center gap-2">
           {language && (
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-stone-100 text-slate-700 border border-stone-200">
-              {language} · {cefr || "A1"}
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest bg-[#E5EB3C] text-[#171717] px-1.5 py-0.5 font-semibold">
+              {language}·{cefr || "A1"}
             </span>
           )}
+        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/settings"
+            className="p-1.5 border border-[#F1EFE9]/50 text-[#F1EFE9]"
+            aria-label="Настройки"
+          >
+            <Settings className="w-4 h-4" />
+          </Link>
           <button
             onClick={handleLogout}
-            className="p-1.5 text-slate-500 hover:text-slate-800"
+            className="p-1.5 border border-[#F1EFE9]/50 text-[#F1EFE9]"
             aria-label="Выйти"
           >
             <LogOut className="w-4 h-4" />
@@ -142,27 +160,31 @@ export function AppShell({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-60 pb-20 md:pb-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="flex-1 md:pl-64 pb-24 md:pb-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10">
           {children}
         </div>
       </main>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white border-t border-stone-200 flex justify-around py-1.5 px-1">
+      {/* Mobile Bottom Tab Bar */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#F1EFE9] border-t border-[#171717] grid grid-cols-5 divide-x divide-[#171717]/20">
         {NAV_ITEMS.slice(0, 5).map((item) => {
           const Icon = item.icon;
-          const active = pathname === item.href;
+          const active =
+            pathname === item.href ||
+            (item.href === "/path" && pathname.startsWith("/lessons"));
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-md text-[11px] font-medium ${
-                active ? "text-slate-900" : "text-slate-400"
+              className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-mono-tech uppercase tracking-tight ${
+                active
+                  ? "bg-[#E5EB3C] text-[#171717] font-semibold"
+                  : "text-[#52504B]"
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span>{item.label}</span>
+              <span className="truncate max-w-full px-1">{item.label}</span>
             </Link>
           );
         })}

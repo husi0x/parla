@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Mic, MicOff, Volume2, ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, Mic, MicOff, RotateCcw, Volume2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { RetroWindow } from "@/components/RetroWindow";
 import {
   isSpeechRecognitionSupported,
   speakText,
@@ -160,244 +161,259 @@ export default function PlacementPage() {
 
   return (
     <AppShell language={language} cefr={result?.overallCefr}>
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
+      <div className="max-w-2xl mx-auto space-y-6">
+        <div className="flex items-end justify-between border-b border-[#171717] pb-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">
-              Адаптивная диагностика ({language === "ES" ? "Español" : "English"})
+            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
+              // ADAPTIVE DIAGNOSTIC · {language === "ES" ? "ESPAÑOL" : "ENGLISH"}
+            </div>
+            <h1 className="font-editorial text-4xl leading-none text-[#171717] mt-1">
+              Диагностика 6 навыков
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              Раздельная оценка 6 навыков: Grammar, Vocabulary, Reading, Listening, Writing и Speaking.
-            </p>
           </div>
           {result && (
             <button
               onClick={() => loadPlacement(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#52504B] hover:text-[#1937E8] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Пройти заново
+              Заново
             </button>
           )}
         </div>
 
         {loading ? (
-          <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center text-sm text-slate-500">
-            Подготавливаем диагностику...
+          <div className="border border-[#171717] bg-white p-10 text-center font-mono-tech text-xs uppercase tracking-widest text-[#52504B]">
+            ПОДГОТАВЛИВАЕМ ДИАГНОСТИКУ...
           </div>
         ) : result ? (
+          /* Expressive Result Achievement Screen */
           <div className="space-y-6">
-            <div className="bg-white border border-stone-200 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <CheckCircle2 className="w-6 h-6 text-emerald-600" />
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-slate-500">
-                    Рекомендуемый стартовый уровень
+            <RetroWindow title="PLACEMENT_RESULT // CEFR PROFILE" tag="COMPLETE" accent="cobalt">
+              <div className="p-6 sm:p-8 bg-white space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#171717]/20 pb-4">
+                  <div>
+                    <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#52504B]">
+                      СТАРТОВЫЙ УРОВЕНЬ
+                    </div>
+                    <div className="font-editorial text-6xl leading-none text-[#1937E8] mt-1">
+                      CEFR {result.overallCefr}
+                    </div>
                   </div>
-                  <div className="text-2xl font-bold text-slate-900">
-                    CEFR {result.overallCefr}
-                  </div>
+                  <span className="font-mono-tech text-xs bg-[#E5EB3C] border border-[#171717] px-3 py-1 font-semibold">
+                    МАРШРУТ ПОСТРОЕН
+                  </span>
                 </div>
+                <p className="text-sm text-[#171717] leading-relaxed">
+                  {result.summaryRu}
+                </p>
               </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{result.summaryRu}</p>
-            </div>
+            </RetroWindow>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#171717] bg-white divide-y sm:divide-y-0 divide-[#171717]/20">
               {result.skills.map((s) => (
                 <div
                   key={s.skill}
-                  className="bg-white border border-stone-200 rounded-xl p-4"
+                  className="p-4 border-b border-r border-[#171717]/15 space-y-1.5"
                 >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-sm font-medium text-slate-900">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tech text-xs uppercase tracking-wider font-semibold">
                       {SKILL_LABELS[s.skill] || s.skill}
                     </span>
                     <span
-                      className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+                      className={`font-mono-tech text-xs font-semibold px-2 py-0.5 ${
                         s.status === "ASSESSED"
-                          ? "bg-slate-900 text-white"
-                          : "bg-amber-50 text-amber-800 border border-amber-200"
+                          ? "bg-[#171717] text-[#E5EB3C]"
+                          : "bg-[#E7A8C6] text-[#80254A]"
                       }`}
                     >
-                      {s.status === "ASSESSED" ? s.cefrLevel : "Не оценён"}
+                      {s.status === "ASSESSED" ? s.cefrLevel : "НЕ ОЦЕНЁН"}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">{s.notes}</p>
+                  <p className="text-xs text-[#52504B] leading-relaxed">{s.notes}</p>
                 </div>
               ))}
             </div>
 
             <button
               onClick={() => router.push("/dashboard")}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 text-white py-3 text-sm font-medium hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] py-4 font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-[#1937E8] hover:text-[#F1EFE9] transition-colors cursor-pointer"
             >
-              Перейти к персональному плану обучения
+              ПЕРЕЙТИ К ПЕРСОНАЛЬНОМУ ПЛАНУ
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         ) : question ? (
           <div className="space-y-4">
-            {/* Progress Bar */}
-            <div>
-              <div className="flex justify-between text-xs text-slate-500 mb-1.5">
+            {/* Progress */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B]">
                 <span>
-                  Блок: <strong className="text-slate-800">{SKILL_LABELS[question.skill] || question.skill}</strong>
+                  БЛОК: <strong className="text-[#171717]">{SKILL_LABELS[question.skill] || question.skill}</strong>
                 </span>
                 <span>
-                  Шаг {step} из {totalSteps}
+                  ШАГ {step} / {totalSteps}
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
+              <div className="h-2 w-full border border-[#171717] bg-white">
                 <div
-                  className="h-full bg-slate-900 transition-all duration-300"
+                  className="h-full bg-[#1937E8] transition-all"
                   style={{ width: `${Math.min(100, (step / totalSteps) * 100)}%` }}
                 />
               </div>
             </div>
 
             {lastFeedback && (
-              <div className="text-xs text-slate-600 bg-stone-100 border border-stone-200 rounded-xl px-4 py-2.5">
+              <div className="text-xs text-[#171717] bg-[#E5EB3C]/40 border border-[#171717] px-4 py-2.5">
                 Предыдущий шаг: {lastFeedback}
               </div>
             )}
 
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-stone-100 text-slate-700">
-                  {SKILL_LABELS[question.skill]} · уровень вопроса {question.level}
+            {/* Functional Test Card: Pure white paper */}
+            <div className="border border-[#171717] bg-white">
+              <div className="border-b border-[#171717] bg-[#F1EFE9] px-5 py-2.5 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider">
+                <span>{SKILL_LABELS[question.skill]}</span>
+                <span className="text-[#1937E8] font-semibold">
+                  СЛОЖНОСТЬ {question.level}
                 </span>
               </div>
 
-              <p className="text-sm text-slate-500">{question.instructionRu}</p>
+              <div className="p-6 sm:p-8 space-y-5">
+                <p className="text-sm text-[#52504B]">{question.instructionRu}</p>
 
-              {question.contextText && (
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
-                  {question.contextText}
-                </div>
-              )}
-
-              {question.audioText && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => speakText(question.audioText!, language, 1.0)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
-                  >
-                    <Volume2 className="w-4 h-4" />
-                    Прослушать (1.0x)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => speakText(question.audioText!, language, 0.8)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-stone-300 text-slate-700 text-sm hover:bg-stone-50 cursor-pointer"
-                  >
-                    Медленнее (0.8x)
-                  </button>
-                </div>
-              )}
-
-              <h2 className="text-lg font-medium text-slate-900 leading-snug">
-                {question.prompt}
-              </h2>
-
-              {/* Options MCQ */}
-              {question.options && question.options.length > 0 ? (
-                <div className="space-y-2.5">
-                  {question.options.map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => setAnswer(opt)}
-                      className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors cursor-pointer ${
-                        answer === opt
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-stone-200 bg-white text-slate-800 hover:border-slate-400"
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              ) : question.skill === "SPEAKING" ? (
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={toggleVoiceRecording}
-                      disabled={!isSpeechRecognitionSupported()}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                        isRecording
-                          ? "bg-red-600 text-white"
-                          : "bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40"
-                      }`}
-                    >
-                      {isRecording ? (
-                        <>
-                          <MicOff className="w-4 h-4" /> Остановить запись
-                        </>
-                      ) : (
-                        <>
-                          <Mic className="w-4 h-4" /> Ответить голосом
-                        </>
-                      )}
-                    </button>
-                    {!isSpeechRecognitionSupported() && (
-                      <span className="text-xs text-amber-700">
-                        Ваш браузер не поддерживает Web Speech API — пропустите шаг, чтобы не искажать оценку Speaking.
-                      </span>
-                    )}
+                {question.contextText && (
+                  <div className="border-l-4 border-[#171717] bg-[#F1EFE9]/60 p-4 text-[15px] text-[#171717] leading-relaxed">
+                    {question.contextText}
                   </div>
+                )}
 
-                  {voiceError && (
-                    <p className="text-xs text-red-600">{voiceError}</p>
-                  )}
+                {question.audioText && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => speakText(question.audioText!, language, 1.0)}
+                      className="inline-flex items-center gap-2 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
+                    >
+                      <Volume2 className="w-4 h-4" />
+                      Прослушать (1.0x)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => speakText(question.audioText!, language, 0.8)}
+                      className="px-3 py-2 border border-[#171717] bg-[#F1EFE9] font-mono-tech text-xs cursor-pointer"
+                    >
+                      0.8x
+                    </button>
+                  </div>
+                )}
 
-                  {answer && (
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-sm text-emerald-950">
-                      <div className="text-xs font-medium text-emerald-700 mb-1">
-                        Распознанная речь (голос):
-                      </div>
-                      {answer}
+                <h2 className="text-xl font-semibold text-[#171717] leading-snug">
+                  {question.prompt}
+                </h2>
+
+                {question.options && question.options.length > 0 ? (
+                  <div className="space-y-2.5">
+                    {question.options.map((opt, idx) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setAnswer(opt)}
+                        className={`w-full text-left px-4 py-3.5 border border-[#171717] text-sm transition-colors cursor-pointer flex items-baseline gap-3 ${
+                          answer === opt
+                            ? "bg-[#1937E8] text-[#F1EFE9] font-medium hard-offset-sm"
+                            : "bg-white text-[#171717] hover:bg-[#F1EFE9]"
+                        }`}
+                      >
+                        <span className="font-mono-tech text-xs opacity-70">
+                          {String.fromCharCode(65 + idx)}.
+                        </span>
+                        <span>{opt}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : question.skill === "SPEAKING" ? (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={toggleVoiceRecording}
+                        disabled={!isSpeechRecognitionSupported()}
+                        className={`inline-flex items-center gap-2 px-4 py-2.5 border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                          isRecording
+                            ? "bg-[#80254A] text-[#F1EFE9]"
+                            : "bg-[#E5EB3C] text-[#171717] hover:bg-[#1937E8] hover:text-[#F1EFE9] disabled:opacity-40"
+                        }`}
+                      >
+                        {isRecording ? (
+                          <>
+                            <MicOff className="w-4 h-4" /> Остановить запись
+                          </>
+                        ) : (
+                          <>
+                            <Mic className="w-4 h-4" /> Ответить голосом
+                          </>
+                        )}
+                      </button>
+                      {!isSpeechRecognitionSupported() && (
+                        <span className="text-xs text-[#80254A]">
+                          Браузер не поддерживает Web Speech API — пропустите шаг, чтобы не искажать оценку Speaking.
+                        </span>
+                      )}
                     </div>
-                  )}
 
-                  <p className="text-xs text-slate-500">
-                    Принцип LINGO 2.0: мы не оцениваем разговорную речь по письменному вводу. Если микрофон сейчас недоступен, нажмите «Пропустить блок Speaking».
-                  </p>
+                    {voiceError && (
+                      <p className="text-xs text-[#80254A]">{voiceError}</p>
+                    )}
+
+                    {answer && (
+                      <div className="border border-[#171717] bg-[#E5EB3C]/35 p-3.5 text-sm text-[#171717]">
+                        <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold mb-1">
+                          РАСПОЗНАННАЯ РЕЧЬ:
+                        </div>
+                        {answer}
+                      </div>
+                    )}
+
+                    <p className="text-xs text-[#52504B] border-l-2 border-[#80254A] pl-3">
+                      Принцип Parla: мы не оцениваем разговорную речь по письменному вводу. Если микрофона нет, пропустите шаг — навык останется с пометкой «Не оценён».
+                    </p>
+                  </div>
+                ) : (
+                  <textarea
+                    rows={4}
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    placeholder="Напишите ваш ответ здесь..."
+                    className="w-full border border-[#171717] bg-[#F1EFE9]/40 p-3.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
+                  />
+                )}
+
+                <div className="flex items-center justify-between pt-3 border-t border-[#171717]/15">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => submitAnswer(true)}
+                    className="font-mono-tech text-xs uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 cursor-pointer"
+                  >
+                    {question.skill === "SPEAKING"
+                      ? "Пропустить Speaking"
+                      : "Пропустить"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={
+                      submitting ||
+                      (question.skill === "SPEAKING"
+                        ? !usedVoice || !answer.trim()
+                        : !answer.trim())
+                    }
+                    onClick={() => submitAnswer(false)}
+                    className="inline-flex items-center gap-2 px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer transition-colors"
+                  >
+                    {submitting ? "ПРОВЕРЯЕМ..." : "ДАЛЕЕ"}
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
-              ) : (
-                <textarea
-                  rows={4}
-                  value={answer}
-                  onChange={(e) => setAnswer(e.target.value)}
-                  placeholder="Напишите ваш ответ здесь..."
-                  className="w-full rounded-xl border border-stone-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
-                />
-              )}
-
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => submitAnswer(true)}
-                  className="text-sm text-slate-500 hover:text-slate-800 cursor-pointer"
-                >
-                  {question.skill === "SPEAKING"
-                    ? "Пропустить блок Speaking"
-                    : "Не знаю / пропустить"}
-                </button>
-                <button
-                  type="button"
-                  disabled={
-                    submitting ||
-                    (question.skill === "SPEAKING" ? !usedVoice || !answer.trim() : !answer.trim())
-                  }
-                  onClick={() => submitAnswer(false)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
-                >
-                  {submitting ? "Проверяем..." : "Далее"}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
               </div>
             </div>
           </div>

@@ -3,16 +3,11 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  RefreshCw,
-  Volume2,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, RefreshCw, Volume2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { GrammarBreakdown } from "@/components/GrammarBreakdown";
 import { ExerciseRenderer } from "@/components/exercises/ExerciseRenderer";
+import { RetroWindow } from "@/components/RetroWindow";
 import type { AnswerEvaluation, GeneratedLessonPayload } from "@/lib/ai/schemas";
 import type { LessonSpec } from "@/lib/curriculum/types";
 import { speakText } from "@/lib/speech-client";
@@ -112,57 +107,59 @@ export default function LessonPage() {
   return (
     <AppShell language={language} cefr={spec?.cefrLevel}>
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-[#171717] pb-3">
           <Link
             href="/path"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#171717] hover:text-[#1937E8]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            К программе обучения
+            К программе
           </Link>
           {lesson && (
             <button
               type="button"
               disabled={regenerating}
               onClick={() => loadLesson(true)}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B] hover:text-[#1937E8] cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${regenerating ? "animate-spin" : ""}`} />
-              {regenerating ? "Обновляем урок..." : "Сгенерировать свежий вариант"}
+              {regenerating ? "ОБНОВЛЯЕМ..." : "СВЕЖИЙ ВАРИАНТ"}
             </button>
           )}
         </div>
 
         {loading || !lesson || !spec ? (
-          <div className="bg-white border border-stone-200 rounded-2xl p-10 text-center space-y-2">
-            <div className="text-sm font-medium text-slate-900">
-              Готовим персональный урок...
+          <div className="border border-[#171717] bg-white p-10 text-center space-y-2">
+            <div className="font-mono-tech text-xs uppercase tracking-widest text-[#1937E8] font-semibold">
+              ГОТОВИМ ПЕРСОНАЛЬНЫЙ УРОК...
             </div>
-            <p className="text-xs text-slate-500">
-              DeepSeek адаптирует примеры и упражнения под ваш уровень и историю ошибок.
+            <p className="text-xs text-[#52504B]">
+              Адаптируем формулы, примеры и упражнения под ваш профиль и историю ошибок.
             </p>
           </div>
         ) : phase === "theory" ? (
           <div className="space-y-6">
-            {/* Lesson Header Card */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-white font-semibold">
+            {/* Lesson Masthead */}
+            <div className="border border-[#171717] bg-white p-6 sm:p-8 space-y-3">
+              <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest">
+                <span className="px-2 py-0.5 bg-[#1937E8] text-[#F1EFE9] font-semibold">
                   {spec.cefrLevel}
                 </span>
-                <span className="text-slate-500 font-medium">{spec.unitTitle}</span>
-                <span className="text-stone-300">•</span>
-                <span className="text-slate-400">~{spec.estimatedMinutes} мин</span>
+                <span className="px-2 py-0.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-semibold">
+                  {spec.code}
+                </span>
+                <span className="text-[#52504B]">{spec.unitTitle}</span>
+                <span className="text-[#52504B]">· ~{spec.estimatedMinutes} МИН</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+              <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.02] text-[#171717]">
                 {lesson.title}
               </h1>
-              <p className="text-[15px] text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-[15px] text-[#52504B] leading-relaxed max-w-2xl">
                 {lesson.introRu}
               </p>
             </div>
 
-            {/* Structured Grammar Cards + Common Mistakes */}
+            {/* Structured Grammar Cards */}
             <GrammarBreakdown
               grammarTopic={spec.grammarTopic}
               grammarExplanationRu={lesson.grammarExplanationRu}
@@ -171,26 +168,24 @@ export default function LessonPage() {
               language={language}
             />
 
-            {/* Live Spoken Examples */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-3.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Живые примеры из речи
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Spoken Examples */}
+            <div className="border border-[#171717] bg-white">
+              <div className="border-b border-[#171717] px-5 py-3 bg-[#F1EFE9] font-mono-tech text-[11px] font-semibold uppercase tracking-widest">
+                02 // ЖИВЫЕ ПРИМЕРЫ ИЗ РЕЧИ
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#171717]/20">
                 {lesson.examples.map((ex, i) => (
                   <div
                     key={i}
-                    className="flex items-start justify-between gap-3 rounded-xl bg-stone-50/80 border border-stone-200 p-4"
+                    className="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-[#171717]/15 last:border-b-0"
                   >
                     <div className="space-y-1">
-                      <div className="text-[15px] font-medium text-slate-900 leading-snug">
+                      <div className="text-[15px] font-medium text-[#171717] leading-snug">
                         {ex.target}
                       </div>
-                      <div className="text-xs text-slate-500">
-                        {ex.translationRu}
-                      </div>
+                      <div className="text-xs text-[#52504B]">{ex.translationRu}</div>
                       {ex.noteRu && (
-                        <div className="text-[11px] text-slate-400 pt-0.5">
+                        <div className="text-[11px] text-[#1937E8] pt-0.5">
                           {ex.noteRu}
                         </div>
                       )}
@@ -198,48 +193,48 @@ export default function LessonPage() {
                     <button
                       type="button"
                       onClick={() => speakText(ex.target, language, 0.95)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-stone-200/60 cursor-pointer shrink-0"
+                      className="p-1.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0 transition-colors"
                       title="Прослушать"
                     >
-                      <Volume2 className="w-4 h-4" />
+                      <Volume2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Target Vocabulary */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Ключевая лексика урока
-                </h2>
-                <span className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                  Добавлена в FSRS-словарь
+            {/* Vocabulary */}
+            <div className="border border-[#171717] bg-white">
+              <div className="border-b border-[#171717] px-5 py-3 bg-[#F1EFE9] flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest">
+                  03 // КЛЮЧЕВАЯ ЛЕКСИКА УРОКА
+                </span>
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#E5EB3C] border border-[#171717] font-semibold">
+                  АВТО-ДОБАВЛЕНО В FSRS
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#171717]/20">
                 {lesson.vocabulary.map((v, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-1.5"
+                    className="p-4 sm:p-5 space-y-1.5 border-b border-[#171717]/15"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[15px] text-slate-900">
+                      <span className="font-semibold text-[15px] text-[#171717]">
                         {v.term}
                       </span>
                       <button
                         type="button"
                         onClick={() => speakText(v.term, language, 0.95)}
-                        className="p-1 rounded-md text-slate-400 hover:text-slate-900 hover:bg-stone-200/60 cursor-pointer"
+                        className="p-1.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
                         title="Озвучить"
                       >
                         <Volume2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <div className="text-sm text-slate-700">{v.translationRu}</div>
+                    <div className="text-sm text-[#52504B]">{v.translationRu}</div>
                     {v.exampleSentence && (
-                      <div className="text-xs text-slate-500 pt-1.5 border-t border-stone-200/70">
+                      <div className="text-xs text-[#52504B] pt-1.5 border-t border-[#171717]/10">
                         {v.exampleSentence}
                       </div>
                     )}
@@ -251,24 +246,24 @@ export default function LessonPage() {
             <button
               type="button"
               onClick={() => setPhase("practice")}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 text-white py-3.5 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] py-4 font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-[#E5EB3C] hover:text-[#171717] transition-colors cursor-pointer"
             >
-              Перейти к практике ({lesson.exercises.length} заданий)
+              ПЕРЕЙТИ К ПРАКТИКЕ ({lesson.exercises.length} ЗАДАНИЙ)
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         ) : phase === "practice" ? (
           <div className="space-y-4">
-            <div>
-              <div className="flex justify-between text-xs text-slate-500 mb-1.5">
+            <div className="space-y-2">
+              <div className="flex justify-between font-mono-tech text-xs uppercase tracking-wider text-[#52504B]">
                 <span>{lesson.title}</span>
-                <span>
-                  Задание {exIndex + 1} из {lesson.exercises.length}
+                <span className="text-[#171717] font-semibold">
+                  {exIndex + 1} / {lesson.exercises.length}
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
+              <div className="h-2 w-full border border-[#171717] bg-white">
                 <div
-                  className="h-full bg-slate-900 transition-all"
+                  className="h-full bg-[#1937E8] transition-all"
                   style={{
                     width: `${((exIndex + 1) / lesson.exercises.length) * 100}%`,
                   }}
@@ -284,55 +279,56 @@ export default function LessonPage() {
             />
           </div>
         ) : (
-          <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center space-y-5">
-            <CheckCircle2
-              className={`w-12 h-12 mx-auto ${
-                completionInfo?.passed ? "text-emerald-600" : "text-amber-500"
-              }`}
-            />
-            <div>
-              <h2 className="text-2xl font-semibold text-slate-900">
+          /* Expressive Achievement Surface */
+          <RetroWindow
+            title="LESSON_COMPLETE // REPORT"
+            tag={completionInfo?.passed ? "PASSED" : "REVIEW"}
+            accent={completionInfo?.passed ? "acid" : "pink"}
+          >
+            <div className="p-8 sm:p-10 text-center space-y-6 bg-white">
+              <div className="font-mono-tech text-xs uppercase tracking-widest text-[#1937E8] font-semibold">
+                {spec.code} · CEFR {spec.cefrLevel}
+              </div>
+              <div className="font-editorial text-6xl sm:text-7xl leading-none text-[#171717]">
+                {Math.round((completionInfo?.score ?? 0) * 100)}%
+              </div>
+              <h2 className="font-editorial text-3xl text-[#171717]">
                 {completionInfo?.passed
-                  ? "Урок успешно пройден!"
-                  : "Урок завершён — стоит закрепить тему"}
+                  ? "Урок успешно пройден"
+                  : "Стоит закрепить тему ещё раз"}
               </h2>
-              <p className="text-sm text-slate-500 mt-1">
-                Ваш результат:{" "}
-                <strong className="text-slate-900">
-                  {Math.round((completionInfo?.score ?? 0) * 100)}%
-                </strong>{" "}
-                (порог прохождения:{" "}
-                {Math.round((completionInfo?.masteryThreshold ?? 0.75) * 100)}%)
+              <p className="font-mono-tech text-xs text-[#52504B]">
+                ПОРОГ ПРОХОЖДЕНИЯ: {Math.round((completionInfo?.masteryThreshold ?? 0.75) * 100)}%
               </p>
-            </div>
 
-            {lesson.coachNoteRu && (
-              <p className="text-sm text-slate-600 bg-stone-50 border border-stone-200 rounded-xl p-4 max-w-lg mx-auto">
-                {lesson.coachNoteRu}
-              </p>
-            )}
+              {lesson.coachNoteRu && (
+                <p className="text-sm text-[#171717] border-l-4 border-[#1937E8] bg-[#F1EFE9] p-4 max-w-lg mx-auto text-left">
+                  {lesson.coachNoteRu}
+                </p>
+              )}
 
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Link
-                href="/dashboard"
-                className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"
-              >
-                На главную
-              </Link>
-              <Link
-                href="/path"
-                className="px-5 py-2.5 rounded-xl border border-stone-300 text-slate-800 text-sm font-medium hover:bg-stone-50"
-              >
-                К следующему уроку
-              </Link>
-              <Link
-                href="/vocabulary"
-                className="px-5 py-2.5 rounded-xl border border-stone-300 text-slate-800 text-sm font-medium hover:bg-stone-50"
-              >
-                Повторить слова (FSRS)
-              </Link>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <Link
+                  href="/dashboard"
+                  className="px-5 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717]"
+                >
+                  На главную
+                </Link>
+                <Link
+                  href="/path"
+                  className="px-5 py-3 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-white"
+                >
+                  К следующему уроку →
+                </Link>
+                <Link
+                  href="/vocabulary"
+                  className="px-5 py-3 border border-[#171717] bg-white text-[#171717] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#F1EFE9]"
+                >
+                  Повторить слова (FSRS)
+                </Link>
+              </div>
             </div>
-          </div>
+          </RetroWindow>
         )}
       </div>
     </AppShell>

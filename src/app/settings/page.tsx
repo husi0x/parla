@@ -90,44 +90,48 @@ export default function SettingsPage() {
 
   return (
     <AppShell userName={name} language={language}>
-      <div className="max-w-2xl space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Настройки</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Переключение языка, персональные цели и коды приглашений для второго пользователя.
-          </p>
+      <div className="max-w-2xl space-y-8">
+        <div className="border-b border-[#171717] pb-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
+            // SYSTEM PREFERENCES
+          </div>
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
+            Настройки и <span className="italic">доступ</span>
+          </h1>
         </div>
 
         <form
           onSubmit={saveProfile}
-          className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4"
+          className="border border-[#171717] bg-white p-6 space-y-5"
         >
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
               Имя
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm"
+              className="w-full border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              Активный язык обучения (прогресс по языкам хранится отдельно)
+            <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-2">
+              Активный язык (прогресс хранится раздельно)
             </label>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-3">
               {(["EN", "ES"] as const).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => setLanguage(lang)}
-                  className={`py-2.5 rounded-xl border text-sm font-medium cursor-pointer ${
+                  className={`py-3 border border-[#171717] font-editorial text-2xl cursor-pointer transition-colors ${
                     language === lang
-                      ? "border-slate-900 bg-slate-900 text-white"
-                      : "border-stone-300 bg-white text-slate-700"
+                      ? lang === "EN"
+                        ? "bg-[#1937E8] text-[#F1EFE9] hard-offset-sm"
+                        : "bg-[#80254A] text-[#F1EFE9] hard-offset-sm"
+                      : "bg-[#F1EFE9]/50 text-[#171717]"
                   }`}
                 >
                   {lang === "EN" ? "English" : "Español"}
@@ -138,7 +142,7 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
                 Дневная цель (мин)
               </label>
               <input
@@ -147,12 +151,12 @@ export default function SettingsPage() {
                 max={180}
                 value={dailyGoalMinutes}
                 onChange={(e) => setDailyGoalMinutes(Number(e.target.value))}
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm"
+                className="w-full border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 font-mono-tech text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                Скорость озвучивания ({preferredVoiceRate}x)
+              <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
+                Скорость речи ({preferredVoiceRate}x)
               </label>
               <input
                 type="range"
@@ -161,26 +165,26 @@ export default function SettingsPage() {
                 step={0.05}
                 value={preferredVoiceRate}
                 onChange={(e) => setPreferredVoiceRate(Number(e.target.value))}
-                className="w-full mt-2"
+                className="w-full mt-3 accent-[#1937E8]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Интересы (используются ИИ при подборе примеров и подкастов)
+            <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
+              Интересы (для примеров и подкастов)
             </label>
             <input
               type="text"
               value={interests}
               onChange={(e) => setInterests(e.target.value)}
               placeholder="Фильмы, технологии, путешествия, музыка..."
-              className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm"
+              className="w-full border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
               Учебные цели
             </label>
             <textarea
@@ -188,57 +192,54 @@ export default function SettingsPage() {
               value={learningGoals}
               onChange={(e) => setLearningGoals(e.target.value)}
               placeholder="Уверенно говорить с носителями, смотреть фильмы без субтитров..."
-              className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm"
+              className="w-full border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
             />
           </div>
 
           {savedMsg && (
-            <div className="text-xs text-emerald-700 font-medium">{savedMsg}</div>
+            <div className="font-mono-tech text-xs text-[#1937E8] font-semibold">
+              ✓ {savedMsg}
+            </div>
           )}
 
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
+            className="px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer transition-colors"
           >
             Сохранить настройки
           </button>
         </form>
 
         {/* Invite Codes */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-sm font-semibold text-slate-900">
-                Коды приглашений
-              </h2>
-              <p className="text-xs text-slate-500">
-                Поделитесь кодом со вторым пользователем для независимой регистрации.
-              </p>
-            </div>
+        <div className="border border-[#171717] bg-white">
+          <div className="border-b border-[#171717] bg-[#F1EFE9] px-5 py-3 flex items-center justify-between">
+            <span className="font-mono-tech text-[11px] uppercase tracking-widest font-semibold">
+              КОДЫ ПРИГЛАШЕНИЙ
+            </span>
             <button
               type="button"
               onClick={createInvite}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-[11px] font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Новый код
             </button>
           </div>
 
-          <div className="space-y-2">
+          <div className="divide-y divide-[#171717]/15">
             {invites.map((inv) => (
               <div
                 key={inv.id}
-                className="flex items-center justify-between rounded-xl border border-stone-200 px-4 py-2.5 text-xs"
+                className="flex items-center justify-between px-5 py-3 text-xs"
               >
                 <div>
-                  <span className="font-mono font-semibold text-slate-900">
+                  <span className="font-mono-tech font-semibold text-[#171717]">
                     {inv.code}
                   </span>
                   {inv.label && (
-                    <span className="text-slate-500 ml-2">{inv.label}</span>
+                    <span className="text-[#52504B] ml-2">{inv.label}</span>
                   )}
                 </div>
-                <span className="text-slate-500">
+                <span className="font-mono-tech text-[#52504B]">
                   {inv.usedCount} / {inv.maxUses}
                 </span>
               </div>

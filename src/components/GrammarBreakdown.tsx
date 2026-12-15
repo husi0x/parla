@@ -29,7 +29,6 @@ function parseLegacyGrammarText(raw: string): ParsedLegacyGrammar {
   const mistakes: CommonMistake[] = [];
   const notes: string[] = [];
 
-  // Extract "Типичные ошибки: ..." section if present
   let mainText = text;
   const mistakeSplit = mainText.split(/Типичные ошибки\s*:/i);
   if (mistakeSplit.length > 1) {
@@ -46,7 +45,6 @@ function parseLegacyGrammarText(raw: string): ParsedLegacyGrammar {
     }
   }
 
-  // Extract "Важно: ..." callout if present
   const importantSplit = mainText.split(/Важно\s*:/i);
   if (importantSplit.length > 1) {
     mainText = importantSplit[0].trim();
@@ -60,7 +58,6 @@ function parseLegacyGrammarText(raw: string): ParsedLegacyGrammar {
     }
   }
 
-  // Extract numbered schemes like "1) Утверждение: ... 2) Отрицание: ..."
   const numberedMatches = [...mainText.matchAll(/(?:^|\s)(\d+\))\s*([^:]+):\s*/g)];
   const cards: Array<{ title: string; body: string }> = [];
   let lead = mainText;
@@ -110,136 +107,140 @@ export function GrammarBreakdown({
       : legacy?.mistakes ?? [];
 
   return (
-    <div className="space-y-4">
-      {/* Section Header & Core Takeaway */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Грамматика и модели речи
+    <div className="space-y-6">
+      {/* Functional Surface: Pure white paper, zero texture behind text */}
+      <div className="border border-[#171717] bg-white">
+        <div className="border-b border-[#171717] px-5 py-3 flex flex-wrap items-center justify-between gap-2 bg-[#F1EFE9]">
+          <h2 className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#171717]">
+            01 // ГРАММАТИКА И МОДЕЛИ РЕЧИ
           </h2>
-          <span className="text-xs font-medium text-slate-600 bg-stone-100 px-2.5 py-1 rounded-full">
+          <span className="font-mono-tech text-[11px] text-[#1937E8] font-medium">
             {grammarTopic}
           </span>
         </div>
 
-        {(hasStructured ? grammarExplanationRu : legacy?.lead) && (
-          <p className="text-[15px] text-slate-800 leading-relaxed">
-            {hasStructured ? grammarExplanationRu : legacy?.lead}
-          </p>
-        )}
+        <div className="p-6 space-y-5">
+          {(hasStructured ? grammarExplanationRu : legacy?.lead) && (
+            <p className="text-[15px] text-[#171717] leading-relaxed max-w-2xl">
+              {hasStructured ? grammarExplanationRu : legacy?.lead}
+            </p>
+          )}
 
-        {/* Structured Formula Cards */}
-        {hasStructured ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-            {grammarBlocks!.map((block, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-2.5 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="text-sm font-semibold text-slate-900">
-                    {block.title}
+          {/* Structured Formula Cards */}
+          {hasStructured ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {grammarBlocks!.map((block, idx) => (
+                <div
+                  key={idx}
+                  className="border border-[#171717] bg-[#F1EFE9]/50 p-4 space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold text-[#171717]">
+                        {block.title}
+                      </span>
+                      <span className="font-mono-tech text-[10px] text-[#52504B]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    {block.pattern && (
+                      <div className="inline-block font-mono-tech text-xs bg-[#E5EB3C] border border-[#171717] text-[#171717] px-2.5 py-1 font-medium">
+                        {block.pattern}
+                      </div>
+                    )}
+                    <p className="text-xs text-[#52504B] leading-relaxed">
+                      {block.explanationRu}
+                    </p>
                   </div>
-                  {block.pattern && (
-                    <div className="inline-block font-mono text-xs bg-white border border-stone-200 text-slate-800 px-2.5 py-1 rounded-lg">
-                      {block.pattern}
+
+                  {block.example && (
+                    <div className="pt-3 border-t border-[#171717]/20 flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-medium text-[#171717]">
+                          {block.example}
+                        </div>
+                        {block.exampleRu && (
+                          <div className="text-xs text-[#52504B] mt-0.5">
+                            {block.exampleRu}
+                          </div>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakText(block.example!, language, 0.95)}
+                        className="p-1.5 border border-[#171717] bg-white hover:bg-[#1937E8] hover:text-[#F1EFE9] shrink-0 cursor-pointer transition-colors"
+                        title="Прослушать пример"
+                      >
+                        <Volume2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   )}
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {block.explanationRu}
+                </div>
+              ))}
+            </div>
+          ) : legacy && legacy.cards.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {legacy.cards.map((card, idx) => (
+                <div
+                  key={idx}
+                  className="border border-[#171717] bg-[#F1EFE9]/50 p-4 space-y-2.5"
+                >
+                  <div className="flex items-center gap-2 border-b border-[#171717]/15 pb-2">
+                    <span className="font-mono-tech text-[11px] font-semibold px-1.5 py-0.5 bg-[#1937E8] text-[#F1EFE9]">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-sm font-semibold text-[#171717]">
+                      {card.title}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#171717] leading-relaxed whitespace-pre-line">
+                    {card.body.replace(/\s+Например:\s*/g, "\nНапример: ")}
                   </p>
                 </div>
-
-                {block.example && (
-                  <div className="pt-2 border-t border-stone-200/80 flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-sm font-medium text-slate-900">
-                        {block.example}
-                      </div>
-                      {block.exampleRu && (
-                        <div className="text-xs text-slate-500 mt-0.5">
-                          {block.exampleRu}
-                        </div>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => speakText(block.example!, language, 0.95)}
-                      className="text-slate-400 hover:text-slate-900 shrink-0 mt-0.5 cursor-pointer"
-                      title="Прослушать пример"
-                    >
-                      <Volume2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : legacy && legacy.cards.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-            {legacy.cards.map((card, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-2"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-900 text-white text-[11px] font-semibold">
-                    {idx + 1}
-                  </span>
-                  <span className="text-sm font-semibold text-slate-900">
-                    {card.title}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line">
-                  {card.body.replace(/\s+Например:\s*/g, "\nНапример: ")}
-                </p>
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        {/* Important Notes / Rules Callout */}
-        {legacy && legacy.notes.length > 0 && (
-          <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-4 space-y-2 mt-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-900">
-              <Info className="w-4 h-4 text-sky-600 shrink-0" />
-              На что обратить внимание
-            </div>
-            <ul className="space-y-1.5 text-xs text-sky-950 leading-relaxed">
-              {legacy.notes.map((n, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-sky-500 mt-0.5">•</span>
-                  <span>{n}</span>
-                </li>
               ))}
-            </ul>
-          </div>
-        )}
+            </div>
+          ) : null}
+
+          {/* Important Notes */}
+          {legacy && legacy.notes.length > 0 && (
+            <div className="border-l-4 border-[#1937E8] bg-[#F1EFE9]/70 p-4 space-y-2">
+              <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider font-semibold text-[#1937E8]">
+                <Info className="w-3.5 h-3.5 shrink-0" />
+                НА ЧТО ОБРАТИТЬ ВНИМАНИЕ
+              </div>
+              <ul className="space-y-1.5 text-xs text-[#171717] leading-relaxed">
+                {legacy.notes.map((n, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="font-mono-tech text-[#1937E8]">—</span>
+                    <span>{n}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Common Mistakes Comparison */}
+      {/* Common Mistakes */}
       {mistakesList.length > 0 && (
-        <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
-            <AlertTriangle className="w-4 h-4" />
-            Типичные ошибки — как не путаться
+        <div className="border border-[#171717] bg-white">
+          <div className="border-b border-[#171717] px-5 py-2.5 bg-[#E7A8C6]/35 flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#80254A]">
+            <AlertTriangle className="w-3.5 h-3.5" />
+            ТИПИЧНЫЕ ОШИБКИ — КАК НЕ ПУТАТЬСЯ
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#171717]/20">
             {mistakesList.map((m, i) => (
-              <div
-                key={i}
-                className="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 space-y-1.5"
-              >
-                <div className="flex items-center gap-1.5 text-xs text-red-600 line-through">
+              <div key={i} className="p-4 space-y-1.5">
+                <div className="flex items-center gap-1.5 text-xs text-[#80254A] line-through">
                   <X className="w-3.5 h-3.5 shrink-0" />
                   <span>{m.wrong}</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-[#1937E8]">
                   <Check className="w-3.5 h-3.5 shrink-0" />
                   <span>{m.right}</span>
                 </div>
                 {m.noteRu && (
-                  <p className="text-[11px] text-slate-500 pt-0.5">{m.noteRu}</p>
+                  <p className="text-[11px] text-[#52504B] pt-0.5">{m.noteRu}</p>
                 )}
               </div>
             ))}

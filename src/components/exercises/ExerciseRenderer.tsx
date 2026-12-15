@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Mic, MicOff, Volume2, XCircle } from "lucide-react";
+import { Check, Mic, MicOff, Volume2, X } from "lucide-react";
 import type { AnswerEvaluation, ExerciseItem } from "@/lib/ai/schemas";
 import {
   isSpeechRecognitionSupported,
@@ -18,15 +18,15 @@ interface ExerciseRendererProps {
 }
 
 const TYPE_LABELS: Record<ExerciseItem["type"], string> = {
-  multiple_choice: "Выбор ответа",
-  fill_blank: "Заполнение пропуска",
-  sentence_build: "Сборка предложения",
-  translation: "Перевод",
-  listening: "Аудирование",
-  reading: "Чтение",
-  writing: "Письмо",
-  speaking: "Говорение",
-  dialogue: "Мини-диалог",
+  multiple_choice: "ВЫБОР ОТВЕТА",
+  fill_blank: "ПРОПУСК",
+  sentence_build: "СБОРКА ФРАЗЫ",
+  translation: "ПЕРЕВОД",
+  listening: "АУДИРОВАНИЕ",
+  reading: "ЧТЕНИЕ",
+  writing: "ПИСЬМО",
+  speaking: "ГОВОРЕНИЕ",
+  dialogue: "ДИАЛОГ",
 };
 
 export function ExerciseRenderer({
@@ -101,258 +101,262 @@ export function ExerciseRenderer({
   }
 
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-stone-100 text-slate-700">
-          {TYPE_LABELS[exercise.type]} · {exercise.skill}
+    /* Functional Surface: Pure white paper, high contrast, zero background textures */
+    <div className="border border-[#171717] bg-white">
+      <div className="border-b border-[#171717] bg-[#F1EFE9] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#171717]">
+          {TYPE_LABELS[exercise.type]} // {exercise.skill}
         </span>
         {exercise.hintRu && !evaluation && (
-          <span className="text-xs text-slate-400">Подсказка: {exercise.hintRu}</span>
+          <span className="text-xs text-[#52504B]">Подсказка: {exercise.hintRu}</span>
         )}
       </div>
 
-      <p className="text-sm text-slate-500">{exercise.instructionRu}</p>
+      <div className="p-6 sm:p-8 space-y-6">
+        <p className="text-sm text-[#52504B]">{exercise.instructionRu}</p>
 
-      {/* Reading Context */}
-      {exercise.contextText && (
-        <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
-          {exercise.contextText}
-        </div>
-      )}
+        {/* Reading Context */}
+        {exercise.contextText && (
+          <div className="border-l-4 border-[#171717] bg-[#F1EFE9]/60 p-4 sm:p-5 text-[15px] text-[#171717] leading-relaxed">
+            {exercise.contextText}
+          </div>
+        )}
 
-      {/* Dialogue Partner Lines */}
-      {exercise.type === "dialogue" && exercise.dialoguePartnerLines && (
-        <div className="space-y-2">
-          {exercise.dialoguePartnerLines.map((line, idx) => (
-            <div
-              key={idx}
-              className="flex items-start justify-between gap-3 bg-stone-50 border border-stone-200 rounded-xl p-3.5 text-sm text-slate-800"
-            >
-              <span>{line}</span>
+        {/* Dialogue Partner Lines */}
+        {exercise.type === "dialogue" && exercise.dialoguePartnerLines && (
+          <div className="space-y-2.5">
+            {exercise.dialoguePartnerLines.map((line, idx) => (
+              <div
+                key={idx}
+                className="flex items-start justify-between gap-3 border border-[#171717] bg-[#F1EFE9]/50 p-3.5 text-sm text-[#171717]"
+              >
+                <span>{line}</span>
+                <button
+                  type="button"
+                  onClick={() => speakText(line, language, 0.95)}
+                  className="p-1.5 border border-[#171717] bg-white hover:bg-[#1937E8] hover:text-[#F1EFE9] shrink-0 cursor-pointer"
+                  title="Прослушать реплику"
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Audio Player */}
+        {exercise.audioText && (
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => speakText(line, language, 0.95)}
-                className="text-slate-500 hover:text-slate-900 shrink-0 cursor-pointer"
-                title="Прослушать реплику"
+                onClick={() => speakText(exercise.audioText!, language, 1.0)}
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer transition-colors"
               >
                 <Volume2 className="w-4 h-4" />
+                Озвучить (1.0x)
+              </button>
+              <button
+                type="button"
+                onClick={() => speakText(exercise.audioText!, language, 0.78)}
+                className="px-3 py-2 border border-[#171717] bg-[#F1EFE9] font-mono-tech text-xs hover:bg-white cursor-pointer"
+              >
+                0.78x
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowTranscript((v) => !v)}
+                className="font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B] hover:text-[#171717] underline underline-offset-4 ml-auto cursor-pointer"
+              >
+                {showTranscript ? "Скрыть текст" : "Показать текст"}
               </button>
             </div>
-          ))}
-        </div>
-      )}
-
-      {/* Audio Player for Listening / Speaking */}
-      {exercise.audioText && (
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => speakText(exercise.audioText!, language, 1.0)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
-            >
-              <Volume2 className="w-4 h-4" />
-              Озвучить (1.0x)
-            </button>
-            <button
-              type="button"
-              onClick={() => speakText(exercise.audioText!, language, 0.78)}
-              className="px-3 py-2 rounded-lg border border-stone-300 text-slate-700 text-xs font-medium hover:bg-stone-50 cursor-pointer"
-            >
-              0.78x
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowTranscript((v) => !v)}
-              className="text-xs text-slate-500 hover:text-slate-800 ml-auto cursor-pointer"
-            >
-              {showTranscript ? "Скрыть текст" : "Показать текст"}
-            </button>
-          </div>
-          {showTranscript && (
-            <div className="text-xs text-slate-600 bg-stone-50 border border-stone-200 rounded-lg p-3">
-              {exercise.audioText}
-            </div>
-          )}
-        </div>
-      )}
-
-      <h3 className="text-lg font-medium text-slate-900 leading-snug">
-        {exercise.prompt}
-      </h3>
-
-      {/* Exercise Input Area */}
-      {exercise.options && exercise.options.length > 0 ? (
-        <div className="space-y-2.5">
-          {exercise.options.map((opt) => (
-            <button
-              key={opt}
-              type="button"
-              disabled={Boolean(evaluation)}
-              onClick={() => setAnswer(opt)}
-              className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors cursor-pointer ${
-                answer === opt
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-stone-200 bg-white text-slate-800 hover:border-slate-400"
-              }`}
-            >
-              {opt}
-            </button>
-          ))}
-        </div>
-      ) : exercise.type === "sentence_build" && tokens.length > 0 ? (
-        <div className="space-y-3">
-          <div className="min-h-14 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-3 flex flex-wrap gap-2">
-            {selectedTokens.length === 0 ? (
-              <span className="text-xs text-slate-400 self-center">
-                Нажимайте на слова ниже, чтобы собрать предложение
-              </span>
-            ) : (
-              selectedTokens.map((idx) => (
-                <button
-                  key={`sel-${idx}`}
-                  type="button"
-                  disabled={Boolean(evaluation)}
-                  onClick={() => toggleToken(idx)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm cursor-pointer"
-                >
-                  {tokens[idx]}
-                </button>
-              ))
+            {showTranscript && (
+              <div className="text-sm text-[#171717] bg-[#F1EFE9]/70 border border-[#171717]/30 p-3.5">
+                {exercise.audioText}
+              </div>
             )}
           </div>
-          <div className="flex flex-wrap gap-2">
-            {tokens.map((tok, idx) => {
-              const used = selectedTokens.includes(idx);
-              return (
-                <button
-                  key={`tok-${idx}`}
-                  type="button"
-                  disabled={used || Boolean(evaluation)}
-                  onClick={() => toggleToken(idx)}
-                  className={`px-3 py-1.5 rounded-lg border text-sm transition-colors cursor-pointer ${
-                    used
-                      ? "border-stone-200 text-stone-300 bg-stone-50"
-                      : "border-stone-300 bg-white text-slate-800 hover:border-slate-900"
-                  }`}
-                >
-                  {tok}
-                </button>
-              );
-            })}
+        )}
+
+        <h3 className="text-xl font-semibold text-[#171717] leading-snug">
+          {exercise.prompt}
+        </h3>
+
+        {/* Input Area */}
+        {exercise.options && exercise.options.length > 0 ? (
+          <div className="space-y-2.5">
+            {exercise.options.map((opt, idx) => (
+              <button
+                key={opt}
+                type="button"
+                disabled={Boolean(evaluation)}
+                onClick={() => setAnswer(opt)}
+                className={`w-full text-left px-4 py-3.5 border border-[#171717] text-sm transition-colors cursor-pointer flex items-baseline gap-3 ${
+                  answer === opt
+                    ? "bg-[#1937E8] text-[#F1EFE9] font-medium hard-offset-sm"
+                    : "bg-white text-[#171717] hover:bg-[#F1EFE9]"
+                }`}
+              >
+                <span className="font-mono-tech text-xs opacity-70">
+                  {String.fromCharCode(65 + idx)}.
+                </span>
+                <span>{opt}</span>
+              </button>
+            ))}
           </div>
-        </div>
-      ) : exercise.type === "speaking" || exercise.type === "dialogue" ? (
-        <div className="space-y-3">
-          {isSpeechRecognitionSupported() && (
-            <button
-              type="button"
-              disabled={Boolean(evaluation)}
-              onClick={handleVoiceToggle}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer ${
-                isRecording
-                  ? "bg-red-600 text-white"
-                  : "bg-slate-900 text-white hover:bg-slate-800"
-              }`}
-            >
-              {isRecording ? (
-                <>
-                  <MicOff className="w-4 h-4" /> Остановить запись
-                </>
+        ) : exercise.type === "sentence_build" && tokens.length > 0 ? (
+          <div className="space-y-4">
+            <div className="min-h-14 border border-dashed border-[#171717] bg-[#F1EFE9]/50 p-3 flex flex-wrap gap-2">
+              {selectedTokens.length === 0 ? (
+                <span className="font-mono-tech text-xs text-[#52504B] self-center">
+                  Нажимайте на слова ниже, чтобы собрать предложение
+                </span>
               ) : (
-                <>
-                  <Mic className="w-4 h-4" /> Произнести в микрофон
-                </>
+                selectedTokens.map((idx) => (
+                  <button
+                    key={`sel-${idx}`}
+                    type="button"
+                    disabled={Boolean(evaluation)}
+                    onClick={() => toggleToken(idx)}
+                    className="px-3 py-1.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] text-sm cursor-pointer"
+                  >
+                    {tokens[idx]}
+                  </button>
+                ))
               )}
-            </button>
-          )}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {tokens.map((tok, idx) => {
+                const used = selectedTokens.includes(idx);
+                return (
+                  <button
+                    key={`tok-${idx}`}
+                    type="button"
+                    disabled={used || Boolean(evaluation)}
+                    onClick={() => toggleToken(idx)}
+                    className={`px-3 py-1.5 border text-sm transition-colors cursor-pointer ${
+                      used
+                        ? "border-[#171717]/20 text-[#52504B]/40 bg-[#F1EFE9]/40"
+                        : "border-[#171717] bg-white text-[#171717] hover:bg-[#E5EB3C]"
+                    }`}
+                  >
+                    {tok}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : exercise.type === "speaking" || exercise.type === "dialogue" ? (
+          <div className="space-y-3">
+            {isSpeechRecognitionSupported() && (
+              <button
+                type="button"
+                disabled={Boolean(evaluation)}
+                onClick={handleVoiceToggle}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                  isRecording
+                    ? "bg-[#80254A] text-[#F1EFE9]"
+                    : "bg-[#E5EB3C] text-[#171717] hover:bg-[#1937E8] hover:text-[#F1EFE9]"
+                }`}
+              >
+                {isRecording ? (
+                  <>
+                    <MicOff className="w-4 h-4" /> Остановить запись
+                  </>
+                ) : (
+                  <>
+                    <Mic className="w-4 h-4" /> Произнести в микрофон
+                  </>
+                )}
+              </button>
+            )}
+            <textarea
+              rows={3}
+              disabled={Boolean(evaluation)}
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+              placeholder={
+                exercise.type === "speaking"
+                  ? "Нажмите микрофон и произнесите ответ..."
+                  : "Введите или продиктуйте вашу реплику..."
+              }
+              className="w-full border border-[#171717] bg-[#F1EFE9]/40 p-3.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
+            />
+          </div>
+        ) : exercise.type === "writing" || exercise.type === "translation" ? (
           <textarea
             rows={3}
             disabled={Boolean(evaluation)}
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
-            placeholder={
-              exercise.type === "speaking"
-                ? "Нажмите микрофон и произнесите ответ (или отредактируйте распознанный текст)..."
-                : "Введите или продиктуйте вашу реплику в диалоге..."
-            }
-            className="w-full rounded-xl border border-stone-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+            placeholder="Напишите ваш ответ..."
+            className="w-full border border-[#171717] bg-[#F1EFE9]/40 p-3.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
           />
-        </div>
-      ) : exercise.type === "writing" || exercise.type === "translation" ? (
-        <textarea
-          rows={3}
-          disabled={Boolean(evaluation)}
-          value={answer}
-          onChange={(e) => setAnswer(e.target.value)}
-          placeholder="Напишите ваш ответ..."
-          className="w-full rounded-xl border border-stone-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
-        />
-      ) : (
-        <input
-          type="text"
-          disabled={Boolean(evaluation)}
-          value={answer}
-          onChange={(e) => setAnswer(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !evaluation) handleCheck();
-          }}
-          placeholder="Введите пропущенное слово или фразу..."
-          className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
-        />
-      )}
+        ) : (
+          <input
+            type="text"
+            disabled={Boolean(evaluation)}
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !evaluation) handleCheck();
+            }}
+            placeholder="Введите пропущенное слово или фразу..."
+            className="w-full border border-[#171717] bg-[#F1EFE9]/40 px-3.5 py-3 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
+          />
+        )}
 
-      {/* Evaluation Feedback (Russian) */}
-      {evaluation && (
-        <div
-          className={`rounded-xl border p-4 space-y-2 ${
-            evaluation.isCorrect
-              ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-              : "bg-amber-50 border-amber-200 text-amber-950"
-          }`}
-        >
-          <div className="flex items-center gap-2 font-medium text-sm">
-            {evaluation.isCorrect ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            ) : (
-              <XCircle className="w-4 h-4 text-amber-700" />
-            )}
-            <span>
-              {evaluation.isCorrect
-                ? "Отлично!"
-                : "Разбор ошибки"}
-            </span>
-          </div>
-          <p className="text-sm leading-relaxed">{evaluation.feedbackRu}</p>
-          {evaluation.correctedAnswer && (
-            <div className="text-xs pt-1">
-              Естественный вариант:{" "}
-              <strong className="font-semibold">{evaluation.correctedAnswer}</strong>
+        {/* Evaluation Feedback */}
+        {evaluation && (
+          <div
+            className={`border border-[#171717] p-4 space-y-2 ${
+              evaluation.isCorrect
+                ? "bg-[#E5EB3C]/45 text-[#171717]"
+                : "bg-[#E7A8C6]/35 text-[#171717]"
+            }`}
+          >
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider">
+              {evaluation.isCorrect ? (
+                <Check className="w-4 h-4 text-[#1937E8]" />
+              ) : (
+                <X className="w-4 h-4 text-[#80254A]" />
+              )}
+              <span>{evaluation.isCorrect ? "ВЕРНО" : "РАЗБОР ОШИБКИ"}</span>
             </div>
+            <p className="text-sm leading-relaxed">{evaluation.feedbackRu}</p>
+            {evaluation.correctedAnswer && (
+              <div className="text-xs pt-1 border-t border-[#171717]/15">
+                Естественный вариант:{" "}
+                <strong className="font-semibold text-[#1937E8]">
+                  {evaluation.correctedAnswer}
+                </strong>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Action */}
+        <div className="flex justify-end pt-2 border-t border-[#171717]/15">
+          {!evaluation ? (
+            <button
+              type="button"
+              disabled={!answer.trim() || submitting}
+              onClick={handleCheck}
+              className="px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer transition-colors"
+            >
+              {submitting ? "ПРОВЕРЯЕМ..." : "ПРОВЕРИТЬ ОТВЕТ"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onNext}
+              className="px-6 py-3 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset-sm hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer transition-colors"
+            >
+              СЛЕДУЮЩЕЕ ЗАДАНИЕ →
+            </button>
           )}
         </div>
-      )}
-
-      {/* Action Button */}
-      <div className="flex justify-end pt-1">
-        {!evaluation ? (
-          <button
-            type="button"
-            disabled={!answer.trim() || submitting}
-            onClick={handleCheck}
-            className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
-          >
-            {submitting ? "Проверяем..." : "Проверить ответ"}
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onNext}
-            className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
-          >
-            Следующее задание →
-          </button>
-        )}
       </div>
     </div>
   );

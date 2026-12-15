@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { RetroWindow } from "@/components/RetroWindow";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -36,73 +37,113 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#fafaf9]">
-      <div className="w-full max-w-md bg-white border border-stone-200 rounded-2xl p-8 shadow-xs">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white font-bold">
-            P
+    <div className="min-h-screen bg-[#F1EFE9] grid grid-cols-1 lg:grid-cols-12">
+      {/* Left Expressive Editorial Poster */}
+      <div className="hidden lg:flex lg:col-span-6 bg-[#1937E8] text-[#F1EFE9] border-r border-[#171717] p-12 flex-col justify-between bg-halftone-cobalt">
+        <div className="flex items-center justify-between font-mono-tech text-xs uppercase tracking-widest">
+          <Link href="/" className="font-editorial italic text-3xl normal-case tracking-normal">
+            Parla
+          </Link>
+          <span className="bg-[#E5EB3C] text-[#171717] px-2 py-0.5 font-semibold">
+            AUTH // SESSION
           </span>
-          <div>
-            <h1 className="text-xl font-semibold text-slate-900">Parla</h1>
-            <p className="text-xs text-slate-500">
-              Персональная система изучения английского и испанского
-            </p>
+        </div>
+
+        <div className="max-w-md mx-auto w-full my-8">
+          <div className="border border-[#171717] bg-[#F1EFE9] hard-offset overflow-hidden">
+            <img
+              src="/art/archive-fragment-yellow.webp"
+              alt="Classical marble fragment with cobalt and acid yellow modernist geometry"
+              className="w-full h-auto block"
+            />
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
-            />
+        <div className="font-mono-tech text-[11px] uppercase tracking-widest opacity-80 flex justify-between">
+          <span>CEFR A0–C1 · EN / ES</span>
+          <span>FSRS MEMORY ENGINE</span>
+        </div>
+      </div>
+
+      {/* Right Login Window */}
+      <div className="lg:col-span-6 flex items-center justify-center p-5 sm:p-10">
+        <div className="w-full max-w-md space-y-6">
+          <div className="lg:hidden flex items-baseline justify-between border-b border-[#171717] pb-3">
+            <Link href="/" className="font-editorial italic text-3xl text-[#1937E8]">
+              Parla
+            </Link>
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#52504B]">
+              ВХОД В СИСТЕМУ
+            </span>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Пароль
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
-            />
-          </div>
+          <RetroWindow title="PARLA_LOGIN.EXE" tag="SECURE" accent="acid">
+            <div className="p-6 sm:p-8 space-y-6 bg-white">
+              <div>
+                <h1 className="font-editorial text-4xl leading-none text-[#171717]">
+                  С возвращением
+                </h1>
+                <p className="text-sm text-[#52504B] mt-2">
+                  Войдите, чтобы продолжить программу и повторение FSRS.
+                </p>
+              </div>
 
-          {error && (
-            <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5">
-              {error}
+              <form onSubmit={onSubmit} className="space-y-4">
+                <div>
+                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#171717] mb-1.5">
+                    Пароль
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full border border-[#171717] bg-[#F1EFE9]/50 px-3.5 py-2.5 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
+                  />
+                </div>
+
+                {error && (
+                  <div className="text-xs font-medium text-[#80254A] bg-[#E7A8C6]/35 border border-[#80254A] px-3.5 py-2.5">
+                    {error}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full border border-[#171717] bg-[#1937E8] text-[#F1EFE9] py-3 font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-50 transition-colors cursor-pointer"
+                >
+                  {loading ? "ВХОД..." : "ВОЙТИ В PARLA →"}
+                </button>
+              </form>
+
+              <p className="text-center text-xs text-[#52504B] pt-2 border-t border-[#171717]/15">
+                Есть код приглашения?{" "}
+                <Link
+                  href="/register"
+                  className="text-[#1937E8] font-semibold underline underline-offset-4"
+                >
+                  Создать аккаунт
+                </Link>
+              </p>
             </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-slate-900 text-white py-2.5 text-sm font-medium hover:bg-slate-800 disabled:opacity-50 transition-colors cursor-pointer"
-          >
-            {loading ? "Вход..." : "Войти"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Есть приглашение?{" "}
-          <Link
-            href="/register"
-            className="text-slate-900 font-medium hover:underline"
-          >
-            Создать аккаунт
-          </Link>
-        </p>
+          </RetroWindow>
+        </div>
       </div>
     </div>
   );

@@ -41,13 +41,6 @@ export default function ProgressPage() {
       totalVocabCount: number;
       recentSpeakingCount: number;
     };
-    recentErrors: Array<{
-      id: string;
-      grammarTopic: string;
-      userInput: string;
-      expectedInput: string;
-      explanationRu: string;
-    }>;
   } | null>(null);
 
   useEffect(() => {
@@ -69,62 +62,71 @@ export default function ProgressPage() {
       language={data?.profile.language}
       cefr={data?.profile.overallCefr}
     >
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171717] pb-5">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Прогресс и навыки</h1>
-            <p className="text-sm text-slate-500 mt-1">
-              Отдельная динамика по каждому из 6 языковых навыков.
-            </p>
+            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
+              // TELEMETRY · 6-SKILL MATRIX
+            </div>
+            <h1 className="font-editorial text-4xl sm:text-5xl leading-none text-[#171717] mt-1">
+              Прогресс и <span className="italic">навыки</span>
+            </h1>
           </div>
           <Link
             href="/placement"
-            className="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-slate-700 hover:bg-stone-50"
+            className="px-4 py-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] self-start"
           >
-            Обновить диагностику
+            Обновить диагностику →
           </Link>
         </div>
 
         {data && (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#171717] bg-white divide-x divide-y sm:divide-y-0 divide-[#171717]">
               <MetricCard
-                label="Текущий уровень"
+                label="ТЕКУЩИЙ УРОВЕНЬ"
                 value={`CEFR ${data.profile.overallCefr}`}
+                accent
               />
               <MetricCard
-                label="Пройдено уроков"
+                label="ПРОЙДЕНО УРОКОВ"
                 value={`${data.stats.completedLessons} / ${data.stats.totalLessons}`}
               />
               <MetricCard
-                label="Слов в словаре FSRS"
+                label="СЛОВ В FSRS"
                 value={String(data.stats.totalVocabCount)}
               />
               <MetricCard
-                label="Разговорных сессий (7 дн.)"
+                label="РАЗГОВОР (7 ДН.)"
                 value={String(data.stats.recentSpeakingCount)}
               />
             </div>
 
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4">
-              <h2 className="text-sm font-semibold text-slate-900">
-                Профиль по 6 навыкам
-              </h2>
-              <div className="space-y-4">
+            <div className="border border-[#171717] bg-white">
+              <div className="border-b border-[#171717] bg-[#F1EFE9] px-5 py-3 font-mono-tech text-[11px] uppercase tracking-widest font-semibold">
+                ДЕТАЛИЗАЦИЯ ПО 6 НАВЫКАМ
+              </div>
+              <div className="p-6 space-y-5">
                 {data.skills.map((s) => (
                   <div key={s.skill} className="space-y-1.5">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-slate-800">
+                      <span className="font-semibold text-[#171717]">
                         {SKILL_NAMES[s.skill] || s.skill}
                       </span>
-                      <span className="text-xs font-semibold text-slate-700">
-                        {s.status === "ASSESSED" ? s.cefrLevel : "Не оценён"}
+                      <span
+                        className={`font-mono-tech text-xs font-semibold px-2 py-0.5 ${
+                          s.status === "ASSESSED"
+                            ? "bg-[#171717] text-[#E5EB3C]"
+                            : "bg-[#E7A8C6] text-[#80254A]"
+                        }`}
+                      >
+                        {s.status === "ASSESSED" ? s.cefrLevel : "НЕ ОЦЕНЁН"}
                       </span>
                     </div>
-                    <div className="h-2 w-full bg-stone-100 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full border border-[#171717] bg-[#F1EFE9]">
                       <div
-                        className={`h-full rounded-full ${
-                          s.status === "ASSESSED" ? "bg-slate-900" : "bg-stone-300"
+                        className={`h-full ${
+                          s.status === "ASSESSED" ? "bg-[#1937E8]" : "bg-[#E7A8C6]"
                         }`}
                         style={{
                           width:
@@ -135,7 +137,7 @@ export default function ProgressPage() {
                       />
                     </div>
                     {s.notes && (
-                      <p className="text-xs text-slate-500">{s.notes}</p>
+                      <p className="text-xs text-[#52504B]">{s.notes}</p>
                     )}
                   </div>
                 ))}
@@ -148,11 +150,25 @@ export default function ProgressPage() {
   );
 }
 
-function MetricCard({ label, value }: { label: string; value: string }) {
+function MetricCard({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent?: boolean;
+}) {
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl p-4">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="text-xl font-semibold text-slate-900 mt-1">{value}</div>
+    <div className={`p-5 ${accent ? "bg-[#1937E8] text-[#F1EFE9]" : ""}`}>
+      <div
+        className={`font-mono-tech text-[10px] uppercase tracking-widest ${
+          accent ? "text-[#E5EB3C]" : "text-[#52504B]"
+        }`}
+      >
+        {label}
+      </div>
+      <div className="font-editorial text-3xl leading-none mt-2">{value}</div>
     </div>
   );
 }

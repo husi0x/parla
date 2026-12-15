@@ -109,7 +109,7 @@ export default function DashboardPage() {
       language={profile.language}
       cefr={profile.overallCefr}
     >
-      <div className="space-y-5">
+      <div className="space-y-7">
         {/* Compact Header + Daily Progress Indicator */}
         <PageHeader
           eyebrow={`${profile.language === "ES" ? "Испанский" : "Английский"} · уровень ${profile.overallCefr}`}
@@ -145,7 +145,7 @@ export default function DashboardPage() {
         {/* Prominent but Compact Next Lesson Hero */}
         {nextLesson && (
           <div className="border border-[#171717] bg-[#1937E8] text-[#F1EFE9] hard-offset-sm flex overflow-hidden">
-            <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+            <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[10px] uppercase tracking-widest">
                   <span className="bg-[#E5EB3C] text-[#171717] px-1.5 py-0.5 font-semibold">
@@ -183,7 +183,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="hidden sm:block w-36 md:w-44 shrink-0 border-l border-[#171717] bg-[#F1EFE9]">
+            <div className="hidden sm:block w-40 md:w-48 shrink-0 border-l border-[#171717] bg-[#F1EFE9]">
               <img
                 src="/art/archive-fragment-yellow.webp"
                 alt="Editorial sculpture"
@@ -197,7 +197,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#171717] bg-[#171717]/15 gap-px">
           <Link
             href="/vocabulary"
-            className="bg-white p-4 hover:bg-[#E5EB3C]/30 transition-colors flex flex-col justify-between gap-2.5"
+            className="bg-white p-5 hover:bg-[#E5EB3C]/30 transition-colors flex flex-col justify-between gap-3.5"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
@@ -225,7 +225,7 @@ export default function DashboardPage() {
 
           <Link
             href="/speaking"
-            className="bg-white p-4 hover:bg-[#E7A8C6]/30 transition-colors flex flex-col justify-between gap-2.5"
+            className="bg-white p-5 hover:bg-[#E7A8C6]/30 transition-colors flex flex-col justify-between gap-3.5"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#80254A] font-semibold">
@@ -247,7 +247,7 @@ export default function DashboardPage() {
 
           <Link
             href="/listening"
-            className="bg-white p-4 hover:bg-[#1937E8]/10 transition-colors flex flex-col justify-between gap-2.5"
+            className="bg-white p-5 hover:bg-[#1937E8]/10 transition-colors flex flex-col justify-between gap-3.5"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
@@ -283,7 +283,7 @@ export default function DashboardPage() {
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-6 bg-[#171717]/15 gap-px">
             {skills.map((s) => (
-              <div key={s.skill} className="bg-white px-3 py-2.5">
+              <div key={s.skill} className="bg-white px-4 py-3.5">
                 <div className="font-mono-tech text-[9px] uppercase tracking-wider text-[#52504B] truncate">
                   {SKILL_NAMES[s.skill] || s.skill}
                 </div>

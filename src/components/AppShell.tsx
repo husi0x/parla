@@ -52,7 +52,7 @@ export function AppShell({
     <div className="min-h-screen flex flex-col bg-[#F1EFE9] text-[#171717] w-full max-w-full">
       {/* Centered Editorial Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717] w-full">
-        <div className="max-w-[820px] mx-auto px-3 sm:px-4 h-12 flex items-center justify-between gap-2 min-w-0">
+        <div className="max-w-[920px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 min-w-0">
           {/* Brand + Language Pill */}
           <Link href="/dashboard" className="flex items-center gap-2 shrink-0 min-w-0">
             <span className="font-editorial italic text-2xl sm:text-[26px] leading-none text-[#1937E8]">
@@ -66,7 +66,7 @@ export function AppShell({
           </Link>
 
           {/* Desktop Centered Nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Основная навигация">
+          <nav className="hidden md:flex items-center gap-1.5" aria-label="Основная навигация">
             {PRIMARY_NAV.map((item) => {
               const active =
                 pathname === item.href ||
@@ -75,7 +75,7 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
+                  className={`px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
                     active
                       ? "bg-[#E5EB3C] text-[#171717] border border-[#171717] font-semibold"
                       : "text-[#171717] border border-transparent hover:border-[#171717]/30 hover:bg-white"
@@ -126,8 +126,8 @@ export function AppShell({
       </header>
 
       {/* Single Centered Editorial Column */}
-      <main className="flex-1 pb-20 md:pb-12 w-full min-w-0">
-        <div className="max-w-[820px] mx-auto px-3 sm:px-4 py-5 sm:py-7 min-w-0">
+      <main className="flex-1 pb-24 md:pb-16 w-full min-w-0">
+        <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-7 sm:py-10 min-w-0">
           {children}
         </div>
       </main>

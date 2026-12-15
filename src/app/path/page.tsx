@@ -88,19 +88,19 @@ export default function LearningPathPage() {
 
   return (
     <AppShell language={language} cefr={overallCefr}>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Compact Course Intro Bar */}
         <div className="border border-[#171717] bg-white flex overflow-hidden">
-          <div className="flex-1 p-5 flex flex-col justify-between gap-3 min-w-0">
-            <div>
+          <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
+            <div className="space-y-1.5">
               <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
                 {language === "ES" ? "Испанский" : "Английский"} · уровень {overallCefr} · пройдено {completedTotal} из {lessons.length}
               </div>
-              <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+              <h1 className="font-editorial text-4xl sm:text-[42px] leading-none text-[#171717]">
                 Программа <span className="italic">A0–C1</span>
               </h1>
             </div>
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {CEFR_ORDER.map((lvl) => {
                 const open = Boolean(expandedLevels[lvl]);
                 return (
@@ -108,7 +108,7 @@ export default function LearningPathPage() {
                     key={lvl}
                     type="button"
                     onClick={() => toggleLevel(lvl)}
-                    className={`px-2 py-0.5 border border-[#171717] font-mono-tech text-[11px] font-semibold cursor-pointer transition-colors ${
+                    className={`px-2.5 py-1 border border-[#171717] font-mono-tech text-[11px] font-semibold cursor-pointer transition-colors ${
                       open
                         ? "bg-[#171717] text-[#E5EB3C]"
                         : lvl === overallCefr
@@ -122,7 +122,7 @@ export default function LearningPathPage() {
               })}
             </div>
           </div>
-          <div className="hidden sm:block w-28 md:w-32 shrink-0 border-l border-[#171717] bg-[#E7A8C6]/35">
+          <div className="hidden sm:block w-36 md:w-44 shrink-0 border-l border-[#171717] bg-[#E7A8C6]/35">
             <img
               src="/art/sculpture-dialogue-pink.webp"
               alt="Sculpture print"
@@ -136,8 +136,8 @@ export default function LearningPathPage() {
             ЗАГРУЖАЕМ ПРОГРАММУ...
           </div>
         ) : (
-          /* Collapsible Vertical Learning Feed */
-          <div className="border border-[#171717] bg-white divide-y divide-[#171717]">
+          /* Collapsible Vertical Learning Feed with clean spacing between levels */
+          <div className="space-y-3">
             {CEFR_ORDER.map((level) => {
               const levelLessons = lessons.filter((l) => l.cefrLevel === level);
               if (levelLessons.length === 0) return null;
@@ -151,21 +151,21 @@ export default function LearningPathPage() {
               );
 
               return (
-                <section key={level}>
+                <section key={level} className="border border-[#171717] bg-white">
                   {/* Level Accordion Header */}
                   <button
                     type="button"
                     onClick={() => toggleLevel(level)}
                     aria-expanded={isOpen}
-                    className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                    className={`w-full px-5 py-4 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
                       hasActive
                         ? "bg-[#E5EB3C]/35 hover:bg-[#E5EB3C]/55"
-                        : "bg-[#F1EFE9]/80 hover:bg-[#F1EFE9]"
+                        : "bg-[#F1EFE9]/75 hover:bg-[#F1EFE9]"
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <span
-                        className={`font-mono-tech text-xs font-semibold px-2 py-0.5 shrink-0 ${
+                        className={`font-mono-tech text-xs font-semibold px-2.5 py-1 shrink-0 ${
                           hasActive
                             ? "bg-[#1937E8] text-[#F1EFE9]"
                             : "bg-[#171717] text-[#E5EB3C]"
@@ -173,24 +173,24 @@ export default function LearningPathPage() {
                       >
                         {level}
                       </span>
-                      <div className="min-w-0">
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-editorial text-2xl leading-none text-[#171717]">
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="font-editorial text-2xl sm:text-[26px] leading-none text-[#171717]">
                             {meta.title.replace(`${level} · `, "")}
                           </span>
                           {hasActive && (
-                            <span className="font-mono-tech text-[9px] uppercase tracking-widest text-[#1937E8] font-semibold">
+                            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
                               ТЕКУЩИЙ
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[#52504B] truncate mt-0.5">
+                        <p className="text-xs text-[#52504B] truncate">
                           {meta.subtitleRu}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0 font-mono-tech text-[11px] text-[#52504B] tabular-nums">
+                    <div className="flex items-center gap-3.5 shrink-0 font-mono-tech text-xs text-[#52504B] tabular-nums">
                       <span>
                         {doneInLevel}/{levelLessons.length}
                       </span>
@@ -200,7 +200,7 @@ export default function LearningPathPage() {
                     </div>
                   </button>
 
-                  {/* Compact Vertical Lesson Rows */}
+                  {/* Comfortable Vertical Lesson Rows */}
                   {isOpen && (
                     <div className="border-t border-[#171717] divide-y divide-[#171717]/15">
                       {levelLessons.map((lesson) => {
@@ -211,7 +211,7 @@ export default function LearningPathPage() {
                         return (
                           <div
                             key={lesson.code}
-                            className={`px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                            className={`px-5 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
                               isCurrent
                                 ? "bg-[#E5EB3C]/20 border-l-4 border-l-[#1937E8]"
                                 : isNext
@@ -221,18 +221,18 @@ export default function LearningPathPage() {
                                 : "bg-white hover:bg-[#F1EFE9]/40"
                             }`}
                           >
-                            <div className="min-w-0 space-y-0.5 flex-1">
+                            <div className="min-w-0 space-y-1.5 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-mono-tech text-[10px] text-[#52504B]">
                                   {lesson.code}
                                 </span>
                                 {isCurrent && (
-                                  <span className="font-mono-tech text-[9px] uppercase tracking-widest px-1.5 py-0.5 bg-[#1937E8] text-[#F1EFE9] font-semibold">
+                                  <span className="font-mono-tech text-[10px] uppercase tracking-widest px-1.5 py-0.5 bg-[#1937E8] text-[#F1EFE9] font-semibold">
                                     СЕЙЧАС
                                   </span>
                                 )}
                                 {isNext && !isCurrent && (
-                                  <span className="font-mono-tech text-[9px] uppercase tracking-widest px-1.5 py-0.5 bg-[#E5EB3C] text-[#171717] border border-[#171717]/40 font-semibold">
+                                  <span className="font-mono-tech text-[10px] uppercase tracking-widest px-1.5 py-0.5 bg-[#E5EB3C] text-[#171717] border border-[#171717]/40 font-semibold">
                                     ДАЛЕЕ
                                   </span>
                                 )}
@@ -242,27 +242,27 @@ export default function LearningPathPage() {
                                 />
                               </div>
 
-                              <div className="font-semibold text-sm text-[#171717] leading-snug">
+                              <div className="font-semibold text-[15px] text-[#171717] leading-snug">
                                 {lesson.title}
                               </div>
-                              <div className="text-xs text-[#52504B] truncate">
+                              <div className="text-xs text-[#52504B] leading-relaxed">
                                 {lesson.grammarTopic}
                               </div>
                             </div>
 
-                            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                              <span className="font-mono-tech text-[11px] text-[#52504B] tabular-nums">
-                                ~{lesson.estimatedMinutes}м
+                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                              <span className="font-mono-tech text-xs text-[#52504B] tabular-nums">
+                                ~{lesson.estimatedMinutes} мин
                               </span>
 
                               {locked ? (
-                                <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase text-[#52504B] px-2.5 py-1.5 border border-[#171717]/25">
+                                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase text-[#52504B] px-3 py-2 border border-[#171717]/25">
                                   <IconLock size={12} /> Закрыт
                                 </span>
                               ) : (
                                 <Link
                                   href={`/lessons/${lesson.code}`}
-                                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#171717] font-mono-tech text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                                  className={`inline-flex items-center gap-1.5 px-4 py-2 border border-[#171717] font-mono-tech text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                                     isCurrent
                                       ? "bg-[#1937E8] text-[#F1EFE9] hover:bg-[#E5EB3C] hover:text-[#171717]"
                                       : "bg-white text-[#171717] hover:bg-[#E5EB3C]"

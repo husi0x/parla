@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lingo2-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lingo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lingo_dev_password}
+      POSTGRES_DB: lingo2
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - lingo2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lingo -d lingo2"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  lingo2_pgdata:

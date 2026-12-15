@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Language {
+  EN
+  ES
+}
+
+enum CefrLevel {
+  A0
+  A1
+  A2
+  B1
+  B2
+  C1
+}
+
+enum SkillType {
+  GRAMMAR
+  VOCABULARY
+  READING
+  LISTENING
+  WRITING
+  SPEAKING
+}
+
+enum SkillStatus {
+  ASSESSED
+  UNASSESSED
+}
+
+enum LessonStatus {
+  LOCKED
+  AVAILABLE
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+enum PlacementStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum SpeakingMode {
+  DIALOGUE
+  SHADOWING
+  LISTENING
+}
+
+model User {
+  id           String                @id @default(cuid())
+  email        String                @unique
+  name         String
+  passwordHash String
+  role         String                @default("USER")
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  sessions     Session[]
+  profiles     UserLanguageProfile[]
+  invites      InviteCode[]          @relation("CreatedInvites")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model InviteCode {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  label       String?
+  maxUses     Int       @default(1)
+  usedCount   Int       @default(0)
+  expiresAt   DateTime?
+  createdById String?
+  createdBy   User?     @relation("CreatedInvites", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+}
+
+model UserLanguageProfile {
+  id                 String               @id @default(cuid())
+  userId             String
+  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language           Language
+  isActive           Boolean              @default(false)
+  overallCefr        CefrLevel            @default(A1)
+  placementCompleted Boolean              @default(false)
+  dailyGoalMinutes   Int                  @default(20)
+  preferredVoiceRate Float                @default(1.0)
+  interests          String               @default("")
+  learningGoals      String               @default("")
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  skillAssessments   SkillAssessment[]
+  placementSessions  PlacementSession[]
+  lessonProgress     UserLessonProgress[]
+  generatedLessons   GeneratedLesson[]
+  exerciseAttempts   ExerciseAttempt[]
+  vocabItems         VocabItem[]
+  errorLogs          ErrorLog[]
+  tutorMemories      TutorMemory[]
+  speakingSessions   SpeakingSession[]
+
+  @@unique([userId, language])
+  @@index([userId])
+}
+
+model SkillAssessment {
+  id         String              @id @default(cuid())
+  profileId  String
+  profile    UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  skill      SkillType
+  cefrLevel  CefrLevel           @default(A1)
+  score      Float               @default(0)
+  status     SkillStatus         @default(UNASSESSED)
+  notes      String?
+  assessedAt DateTime            @default(now())
+
+  @@unique([profileId, skill])
+  @@index([profileId])
+}
+
+model PlacementSession {
+  id          String              @id @default(cuid())
+  profileId   String
+  profile     UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  status      PlacementStatus     @default(IN_PROGRESS)
+  stateJson   Json
+  resultJson  Json?
+  createdAt   DateTime            @default(now())
+  completedAt DateTime?
+
+  @@index([profileId])
+}
+
+model UserLessonProgress {
+  id          String              @id @default(cuid())
+  profileId   String
+  profile     UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  lessonCode  String
+  status      LessonStatus        @default(LOCKED)
+  bestScore   Float               @default(0)
+  lastScore   Float               @default(0)
+  attempts    Int                 @default(0)
+  completedAt DateTime?
+  updatedAt   DateTime            @updatedAt
+
+  @@unique([profileId, lessonCode])
+  @@index([profileId])
+}
+
+model GeneratedLesson {
+  id             String              @id @default(cuid())
+  profileId      String
+  profile        UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  lessonCode     String
+  version        Int                 @default(1)
+  payloadJson    Json
+  contextSummary String?
+  createdAt      DateTime            @default(now())
+
+  @@index([profileId, lessonCode])
+}
+
+model ExerciseAttempt {
+  id            String              @id @default(cuid())
+  profileId     String
+  profile       UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  lessonCode    String
+  exerciseId    String
+  exerciseType  String
+  userAnswer    String
+  isCorrect     Boolean
+  score         Float               @default(0)
+  feedbackRu    String
+  errorCategory String?
+  createdAt     DateTime            @default(now())
+
+  @@index([profileId, lessonCode])
+}
+
+model VocabItem {
+  id                   String              @id @default(cuid())
+  profileId            String
+  profile              UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  term                 String
+  translationRu        String
+  exampleSentence      String              @default("")
+  exampleTranslationRu String              @default("")
+  partOfSpeech         String              @default("phrase")
+  isCollocation        Boolean             @default(false)
+  sourceLessonCode     String?
+  fsrsStateJson        Json
+  dueAt                DateTime            @default(now())
+  stability            Float               @default(0)
+  difficulty           Float               @default(0)
+  reps                 Int                 @default(0)
+  lapses               Int                 @default(0)
+  state                Int                 @default(0)
+  lastReviewAt         DateTime?
+  createdAt            DateTime            @default(now())
+  reviewLogs           VocabReviewLog[]
+
+  @@unique([profileId, term])
+  @@index([profileId, dueAt])
+}
+
+model VocabReviewLog {
+  id          String    @id @default(cuid())
+  vocabItemId String
+  vocabItem   VocabItem @relation(fields: [vocabItemId], references: [id], onDelete: Cascade)
+  rating      Int
+  state       Int
+  dueAt       DateTime
+  stability   Float
+  difficulty  Float
+  reviewedAt  DateTime  @default(now())
+
+  @@index([vocabItemId])
+}
+
+model ErrorLog {
+  id            String              @id @default(cuid())
+  profileId     String
+  profile       UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  category      String
+  grammarTopic  String
+  userInput     String
+  expectedInput String
+  explanationRu String
+  lessonCode    String?
+  resolvedCount Int                 @default(0)
+  createdAt     DateTime            @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model TutorMemory {
+  id        String              @id @default(cuid())
+  profileId String
+  profile   UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  key       String
+  category  String              @default("observation")
+  content   String
+  updatedAt DateTime            @updatedAt
+
+  @@unique([profileId, key])
+  @@index([profileId])
+}
+
+model SpeakingSession {
+  id             String              @id @default(cuid())
+  profileId      String
+  profile        UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  mode           SpeakingMode
+  scenarioTitle  String
+  transcriptJson Json
+  feedbackJson   Json?
+  durationSec    Int                 @default(0)
+  createdAt      DateTime            @default(now())
+
+  @@index([profileId, createdAt])
+}

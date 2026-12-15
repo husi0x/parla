@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Plus } from "lucide-react";
+import { IconPlus } from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 
 interface Invite {
@@ -221,7 +221,7 @@ export default function SettingsPage() {
               onClick={createInvite}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-[11px] font-semibold uppercase tracking-wider hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" /> Новый код
+              <IconPlus size={14} /> Новый код
             </button>
           </div>
 

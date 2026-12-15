@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, RefreshCw, Volume2 } from "lucide-react";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconAudio,
+  IconRefresh,
+} from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { GrammarBreakdown } from "@/components/GrammarBreakdown";
 import { ExerciseRenderer } from "@/components/exercises/ExerciseRenderer";
+import { LessonWarmupDeck } from "@/components/LessonWarmupDeck";
 import { RetroWindow } from "@/components/RetroWindow";
 import type { AnswerEvaluation, GeneratedLessonPayload } from "@/lib/ai/schemas";
 import type { LessonSpec } from "@/lib/curriculum/types";
@@ -29,10 +35,17 @@ export default function LessonPage() {
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [regenerating, setRegenerating] = useState(false);
+  const [showWarmup, setShowWarmup] = useState(true);
 
   async function loadLesson(regenerate = false) {
-    if (regenerate) setRegenerating(true);
-    else setLoading(true);
+    if (regenerate) {
+      setRegenerating(true);
+      setShowWarmup(true);
+    } else {
+      setLoading(true);
+      setShowWarmup(true);
+    }
+    const startedAt = Date.now();
     try {
       const res = await fetch(
         `/api/lessons/${code}${regenerate ? "?regenerate=1" : ""}`
@@ -48,6 +61,10 @@ export default function LessonPage() {
       setExIndex(0);
       setScores([]);
       setCompletionInfo(null);
+      // If lesson loaded instantly from cache (< 700ms), open directly without blocking
+      if (Date.now() - startedAt < 700) {
+        setShowWarmup(false);
+      }
     } finally {
       setLoading(false);
       setRegenerating(false);
@@ -102,7 +119,8 @@ export default function LessonPage() {
     setPhase("summary");
   }
 
-  const language = spec?.language ?? "EN";
+  const language = spec?.language ?? (code?.startsWith("ES-") ? "ES" : "EN");
+  const isWaitingForLesson = loading || regenerating || !lesson || !spec || showWarmup;
 
   return (
     <AppShell language={language} cefr={spec?.cefrLevel}>
@@ -112,31 +130,28 @@ export default function LessonPage() {
             href="/path"
             className="inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#171717] hover:text-[#1937E8]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <IconArrowLeft size={14} />
             К программе
           </Link>
-          {lesson && (
+          {lesson && !isWaitingForLesson && (
             <button
               type="button"
               disabled={regenerating}
               onClick={() => loadLesson(true)}
               className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#52504B] hover:text-[#1937E8] cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${regenerating ? "animate-spin" : ""}`} />
+              <IconRefresh size={14} className={regenerating ? "animate-spin" : ""} />
               {regenerating ? "ОБНОВЛЯЕМ..." : "СВЕЖИЙ ВАРИАНТ"}
             </button>
           )}
         </div>
 
-        {loading || !lesson || !spec ? (
-          <div className="border border-[#171717] bg-white p-10 text-center space-y-2">
-            <div className="font-mono-tech text-xs uppercase tracking-widest text-[#1937E8] font-semibold">
-              ГОТОВИМ ПЕРСОНАЛЬНЫЙ УРОК...
-            </div>
-            <p className="text-xs text-[#52504B]">
-              Адаптируем формулы, примеры и упражнения под ваш профиль и историю ошибок.
-            </p>
-          </div>
+        {isWaitingForLesson ? (
+          <LessonWarmupDeck
+            language={language}
+            lessonReady={!loading && !regenerating && Boolean(lesson && spec)}
+            onOpenLesson={() => setShowWarmup(false)}
+          />
         ) : phase === "theory" ? (
           <div className="space-y-6">
             {/* Lesson Masthead */}
@@ -173,13 +188,13 @@ export default function LessonPage() {
               <div className="border-b border-[#171717] px-5 py-3 bg-[#F1EFE9] font-mono-tech text-[11px] font-semibold uppercase tracking-widest">
                 02 // ЖИВЫЕ ПРИМЕРЫ ИЗ РЕЧИ
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#171717]/20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 bg-[#171717]/15 gap-px">
                 {lesson.examples.map((ex, i) => (
                   <div
                     key={i}
-                    className="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-[#171717]/15 last:border-b-0"
+                    className="flex items-start justify-between gap-3 p-4 sm:p-5 bg-white"
                   >
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <div className="text-[15px] font-medium text-[#171717] leading-snug">
                         {ex.target}
                       </div>
@@ -193,10 +208,10 @@ export default function LessonPage() {
                     <button
                       type="button"
                       onClick={() => speakText(ex.target, language, 0.95)}
-                      className="p-1.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0 transition-colors"
+                      className="p-2 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0 transition-colors"
                       title="Прослушать"
                     >
-                      <Volume2 className="w-3.5 h-3.5" />
+                      <IconAudio size={14} />
                     </button>
                   </div>
                 ))}
@@ -213,12 +228,9 @@ export default function LessonPage() {
                   АВТО-ДОБАВЛЕНО В FSRS
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#171717]/20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 bg-[#171717]/15 gap-px">
                 {lesson.vocabulary.map((v, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 sm:p-5 space-y-1.5 border-b border-[#171717]/15"
-                  >
+                  <div key={idx} className="p-4 sm:p-5 space-y-1.5 bg-white">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-[15px] text-[#171717]">
                         {v.term}
@@ -226,10 +238,10 @@ export default function LessonPage() {
                       <button
                         type="button"
                         onClick={() => speakText(v.term, language, 0.95)}
-                        className="p-1.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
+                        className="p-1.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0 transition-colors"
                         title="Озвучить"
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
+                        <IconAudio size={14} />
                       </button>
                     </div>
                     <div className="text-sm text-[#52504B]">{v.translationRu}</div>
@@ -249,7 +261,7 @@ export default function LessonPage() {
               className="w-full inline-flex items-center justify-center gap-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] py-4 font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-[#E5EB3C] hover:text-[#171717] transition-colors cursor-pointer"
             >
               ПЕРЕЙТИ К ПРАКТИКЕ ({lesson.exercises.length} ЗАДАНИЙ)
-              <ArrowRight className="w-4 h-4" />
+              <IconArrowRight size={15} />
             </button>
           </div>
         ) : phase === "practice" ? (

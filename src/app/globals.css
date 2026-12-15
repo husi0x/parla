@@ -31,6 +31,14 @@
     background-color: var(--acid);
     color: var(--ink);
   }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
 }
 
 .font-editorial {

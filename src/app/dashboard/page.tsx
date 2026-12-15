@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Headphones, Library, Mic } from "lucide-react";
+import {
+  IconArrowRight,
+  IconHeadphones,
+  IconMic,
+  IconVocab,
+} from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { RetroWindow } from "@/components/RetroWindow";
 
@@ -154,7 +159,7 @@ export default function DashboardPage() {
                   className="inline-flex items-center gap-2 px-6 py-3 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset-sm hover:bg-[#F1EFE9] transition-colors"
                 >
                   Начать урок
-                  <ArrowRight className="w-4 h-4" />
+                  <IconArrowRight size={15} />
                 </Link>
                 <Link
                   href="/path"
@@ -197,7 +202,7 @@ export default function DashboardPage() {
             </div>
             <div>
               <div className="flex items-center gap-2 font-editorial text-2xl text-[#171717]">
-                <Library className="w-4 h-4 text-[#1937E8]" />
+                <IconVocab size={16} className="text-[#1937E8]" />
                 <span>Повторение</span>
               </div>
               <p className="text-xs text-[#52504B] mt-1">
@@ -220,7 +225,7 @@ export default function DashboardPage() {
             </div>
             <div>
               <div className="flex items-center gap-2 font-editorial text-2xl text-[#171717]">
-                <Mic className="w-4 h-4 text-[#80254A]" />
+                <IconMic size={16} className="text-[#80254A]" />
                 <span>Разговор и Shadowing</span>
               </div>
               <p className="text-xs text-[#52504B] mt-1">
@@ -243,7 +248,7 @@ export default function DashboardPage() {
             </div>
             <div>
               <div className="flex items-center gap-2 font-editorial text-2xl text-[#171717]">
-                <Headphones className="w-4 h-4 text-[#1937E8]" />
+                <IconHeadphones size={16} className="text-[#1937E8]" />
                 <span>Аудирование</span>
               </div>
               <p className="text-xs text-[#52504B] mt-1">
@@ -267,9 +272,9 @@ export default function DashboardPage() {
                 ПОДРОБНЕЕ →
               </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#171717]/20">
+            <div className="grid grid-cols-2 sm:grid-cols-3 bg-[#171717]/15 gap-px">
               {skills.map((s) => (
-                <div key={s.skill} className="p-4 space-y-1">
+                <div key={s.skill} className="p-4 space-y-1 bg-white">
                   <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#52504B]">
                     {SKILL_NAMES[s.skill] || s.skill}
                   </div>

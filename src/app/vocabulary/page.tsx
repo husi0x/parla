@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Plus, Volume2 } from "lucide-react";
+import { IconAudio, IconPlus } from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { speakText } from "@/lib/speech-client";
 
@@ -169,7 +169,7 @@ export default function VocabularyPage() {
                       className="p-2 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
                       title="Озвучить"
                     >
-                      <Volume2 className="w-4 h-4" />
+                      <IconAudio size={15} />
                     </button>
                   </div>
                   {currentCard.isCollocation && (
@@ -265,15 +265,15 @@ export default function VocabularyPage() {
                 type="submit"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
               >
-                <Plus className="w-4 h-4" /> Добавить
+                <IconPlus size={14} /> Добавить
               </button>
             </form>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 border border-[#171717] bg-white divide-y md:divide-y-0 divide-[#171717]/20">
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-[#171717] bg-[#171717]/15 gap-px">
               {(tab === "collocations" ? collocations : allItems).map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 border-b border-r border-[#171717]/15 space-y-1"
+                  className="p-4 bg-white space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-sm text-[#171717]">

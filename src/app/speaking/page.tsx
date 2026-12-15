@@ -2,7 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Mic, MicOff, Play, Send, Square, Volume2 } from "lucide-react";
+import {
+  IconAudio,
+  IconMic,
+  IconMicOff,
+  IconPlay,
+  IconSend,
+  IconStop,
+} from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { RetroWindow } from "@/components/RetroWindow";
 import {
@@ -281,7 +288,7 @@ export default function SpeakingPage() {
                               className="p-1 border border-[#171717] bg-white text-[#171717] hover:bg-[#E5EB3C] shrink-0 cursor-pointer"
                               title="Озвучить"
                             >
-                              <Volume2 className="w-3.5 h-3.5" />
+                              <IconAudio size={14} />
                             </button>
                           )}
                         </div>
@@ -343,9 +350,9 @@ export default function SpeakingPage() {
                       title="Голосовой ввод"
                     >
                       {recordingStt ? (
-                        <MicOff className="w-4 h-4" />
+                        <IconMicOff size={16} />
                       ) : (
-                        <Mic className="w-4 h-4" />
+                        <IconMic size={16} />
                       )}
                     </button>
                   )}
@@ -365,7 +372,7 @@ export default function SpeakingPage() {
                     onClick={sendTurn}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer"
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    <IconSend size={14} />
                     {sending ? "..." : "Отправить"}
                   </button>
                 </div>
@@ -425,7 +432,7 @@ export default function SpeakingPage() {
                   onClick={() => speakText(currentShadowPhrase, language, shadowRate)}
                   className="inline-flex items-center gap-2 px-5 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
                 >
-                  <Play className="w-4 h-4" />
+                  <IconPlay size={14} />
                   1. Слушать эталон
                 </button>
 
@@ -440,11 +447,11 @@ export default function SpeakingPage() {
                 >
                   {recordingAudio ? (
                     <>
-                      <Square className="w-4 h-4" /> Остановить запись
+                      <IconStop size={14} /> Остановить запись
                     </>
                   ) : (
                     <>
-                      <Mic className="w-4 h-4" /> 2. Записать голос
+                      <IconMic size={14} /> 2. Записать голос
                     </>
                   )}
                 </button>

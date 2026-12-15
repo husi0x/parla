@@ -1,6 +1,12 @@
 "use client";
 
-import { AlertTriangle, Check, Info, Volume2, X } from "lucide-react";
+import {
+  IconAlert,
+  IconAudio,
+  IconCheck,
+  IconClose,
+  IconInfo,
+} from "./icons/ParlaIcons";
 import { speakText } from "@/lib/speech-client";
 
 interface GrammarBlock {
@@ -171,7 +177,7 @@ export function GrammarBreakdown({
                         className="p-1.5 border border-[#171717] bg-white hover:bg-[#1937E8] hover:text-[#F1EFE9] shrink-0 cursor-pointer transition-colors"
                         title="Прослушать пример"
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
+                        <IconAudio size={14} />
                       </button>
                     </div>
                   )}
@@ -205,7 +211,7 @@ export function GrammarBreakdown({
           {legacy && legacy.notes.length > 0 && (
             <div className="border-l-4 border-[#1937E8] bg-[#F1EFE9]/70 p-4 space-y-2">
               <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider font-semibold text-[#1937E8]">
-                <Info className="w-3.5 h-3.5 shrink-0" />
+                <IconInfo size={14} />
                 НА ЧТО ОБРАТИТЬ ВНИМАНИЕ
               </div>
               <ul className="space-y-1.5 text-xs text-[#171717] leading-relaxed">
@@ -225,18 +231,18 @@ export function GrammarBreakdown({
       {mistakesList.length > 0 && (
         <div className="border border-[#171717] bg-white">
           <div className="border-b border-[#171717] px-5 py-2.5 bg-[#E7A8C6]/35 flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#80254A]">
-            <AlertTriangle className="w-3.5 h-3.5" />
+            <IconAlert size={14} />
             ТИПИЧНЫЕ ОШИБКИ — КАК НЕ ПУТАТЬСЯ
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#171717]/20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#171717]/15 gap-px">
             {mistakesList.map((m, i) => (
-              <div key={i} className="p-4 space-y-1.5">
+              <div key={i} className="p-4 space-y-1.5 bg-white">
                 <div className="flex items-center gap-1.5 text-xs text-[#80254A] line-through">
-                  <X className="w-3.5 h-3.5 shrink-0" />
+                  <IconClose size={13} />
                   <span>{m.wrong}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-[#1937E8]">
-                  <Check className="w-3.5 h-3.5 shrink-0" />
+                  <IconCheck size={14} />
                   <span>{m.right}</span>
                 </div>
                 {m.noteRu && (

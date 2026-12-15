@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Check, Volume2, X } from "lucide-react";
+import { IconAudio, IconCheck, IconClose } from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { speakText, stopSpeaking } from "@/lib/speech-client";
 
@@ -174,7 +174,7 @@ export default function ListeningPage() {
                   onClick={() => speakText(activeDrill.transcript, language, rate)}
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
                 >
-                  <Volume2 className="w-4 h-4" />
+                  <IconAudio size={15} />
                   Слушать фрагмент
                 </button>
                 <button
@@ -244,9 +244,9 @@ export default function ListeningPage() {
                   {checked && (
                     <div className="flex items-start gap-2 text-xs text-[#171717] bg-[#F1EFE9] p-3">
                       {answers[q.id] === q.correctAnswer ? (
-                        <Check className="w-4 h-4 text-[#1937E8] shrink-0" />
+                        <IconCheck size={15} className="text-[#1937E8]" />
                       ) : (
-                        <X className="w-4 h-4 text-[#80254A] shrink-0" />
+                        <IconClose size={15} className="text-[#80254A]" />
                       )}
                       <span>{q.explanationRu}</span>
                     </div>

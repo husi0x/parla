@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Mic, MicOff, Volume2, X } from "lucide-react";
+import {
+  IconAudio,
+  IconCheck,
+  IconClose,
+  IconMic,
+  IconMicOff,
+} from "@/components/icons/ParlaIcons";
 import type { AnswerEvaluation, ExerciseItem } from "@/lib/ai/schemas";
 import {
   isSpeechRecognitionSupported,
@@ -137,7 +143,7 @@ export function ExerciseRenderer({
                   className="p-1.5 border border-[#171717] bg-white hover:bg-[#1937E8] hover:text-[#F1EFE9] shrink-0 cursor-pointer"
                   title="Прослушать реплику"
                 >
-                  <Volume2 className="w-3.5 h-3.5" />
+                  <IconAudio size={14} />
                 </button>
               </div>
             ))}
@@ -153,7 +159,7 @@ export function ExerciseRenderer({
                 onClick={() => speakText(exercise.audioText!, language, 1.0)}
                 className="inline-flex items-center gap-2 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer transition-colors"
               >
-                <Volume2 className="w-4 h-4" />
+                <IconAudio size={15} />
                 Озвучить (1.0x)
               </button>
               <button
@@ -262,11 +268,11 @@ export function ExerciseRenderer({
               >
                 {isRecording ? (
                   <>
-                    <MicOff className="w-4 h-4" /> Остановить запись
+                    <IconMicOff size={15} /> Остановить запись
                   </>
                 ) : (
                   <>
-                    <Mic className="w-4 h-4" /> Произнести в микрофон
+                    <IconMic size={15} /> Произнести в микрофон
                   </>
                 )}
               </button>
@@ -318,9 +324,9 @@ export function ExerciseRenderer({
           >
             <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider">
               {evaluation.isCorrect ? (
-                <Check className="w-4 h-4 text-[#1937E8]" />
+                <IconCheck size={15} className="text-[#1937E8]" />
               ) : (
-                <X className="w-4 h-4 text-[#80254A]" />
+                <IconClose size={15} className="text-[#80254A]" />
               )}
               <span>{evaluation.isCorrect ? "ВЕРНО" : "РАЗБОР ОШИБКИ"}</span>
             </div>

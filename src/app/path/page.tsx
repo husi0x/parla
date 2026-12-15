@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Check, Lock, Play, SkipForward } from "lucide-react";
+import {
+  IconCheck,
+  IconLock,
+  IconPlay,
+  IconSkip,
+} from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { CEFR_META, CEFR_ORDER } from "@/lib/curriculum/types";
 import type { CefrLevel } from "@prisma/client";
@@ -158,7 +163,7 @@ export default function LearningPathPage() {
                             </span>
                             {locked ? (
                               <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#52504B]">
-                                <Lock className="w-3.5 h-3.5" />
+                                <IconLock size={14} />
                                 ЗАКРЫТ
                               </span>
                             ) : (
@@ -166,7 +171,7 @@ export default function LearningPathPage() {
                                 href={`/lessons/${lesson.code}`}
                                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-[11px] font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] transition-colors"
                               >
-                                <Play className="w-3 h-3" />
+                                <IconPlay size={12} />
                                 {lesson.status === "COMPLETED"
                                   ? "ПОВТОРИТЬ"
                                   : lesson.status === "IN_PROGRESS"
@@ -199,7 +204,7 @@ function StatusBadge({
   if (status === "COMPLETED") {
     return (
       <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] font-semibold px-2 py-0.5 bg-[#171717] text-[#E5EB3C]">
-        <Check className="w-3 h-3" />
+        <IconCheck size={12} />
         {Math.round(bestScore * 100)}%
       </span>
     );
@@ -207,7 +212,7 @@ function StatusBadge({
   if (status === "SKIPPED") {
     return (
       <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] px-2 py-0.5 border border-[#171717]/30 bg-[#F1EFE9] text-[#52504B]">
-        <SkipForward className="w-3 h-3" />
+        <IconSkip size={12} />
         НИЖЕ СТАРТА
       </span>
     );

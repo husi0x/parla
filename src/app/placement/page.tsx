@@ -2,7 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Mic, MicOff, RotateCcw, Volume2 } from "lucide-react";
+import {
+  IconArrowRight,
+  IconAudio,
+  IconMic,
+  IconMicOff,
+  IconRefresh,
+} from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
 import { RetroWindow } from "@/components/RetroWindow";
 import {
@@ -176,7 +182,7 @@ export default function PlacementPage() {
               onClick={() => loadPlacement(true)}
               className="inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#52504B] hover:text-[#1937E8] cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <IconRefresh size={14} />
               Заново
             </button>
           )}
@@ -210,11 +216,11 @@ export default function PlacementPage() {
               </div>
             </RetroWindow>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#171717] bg-white divide-y sm:divide-y-0 divide-[#171717]/20">
+            <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#171717] bg-[#171717]/15 gap-px">
               {result.skills.map((s) => (
                 <div
                   key={s.skill}
-                  className="p-4 border-b border-r border-[#171717]/15 space-y-1.5"
+                  className="p-4 bg-white space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono-tech text-xs uppercase tracking-wider font-semibold">
@@ -240,7 +246,7 @@ export default function PlacementPage() {
               className="w-full inline-flex items-center justify-center gap-2 border border-[#171717] bg-[#E5EB3C] text-[#171717] py-4 font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-[#1937E8] hover:text-[#F1EFE9] transition-colors cursor-pointer"
             >
               ПЕРЕЙТИ К ПЕРСОНАЛЬНОМУ ПЛАНУ
-              <ArrowRight className="w-4 h-4" />
+              <IconArrowRight size={15} />
             </button>
           </div>
         ) : question ? (
@@ -294,7 +300,7 @@ export default function PlacementPage() {
                       onClick={() => speakText(question.audioText!, language, 1.0)}
                       className="inline-flex items-center gap-2 px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] cursor-pointer"
                     >
-                      <Volume2 className="w-4 h-4" />
+                      <IconAudio size={15} />
                       Прослушать (1.0x)
                     </button>
                     <button
@@ -346,11 +352,11 @@ export default function PlacementPage() {
                       >
                         {isRecording ? (
                           <>
-                            <MicOff className="w-4 h-4" /> Остановить запись
+                            <IconMicOff size={15} /> Остановить запись
                           </>
                         ) : (
                           <>
-                            <Mic className="w-4 h-4" /> Ответить голосом
+                            <IconMic size={15} /> Ответить голосом
                           </>
                         )}
                       </button>
@@ -411,7 +417,7 @@ export default function PlacementPage() {
                     className="inline-flex items-center gap-2 px-6 py-3 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer transition-colors"
                   >
                     {submitting ? "ПРОВЕРЯЕМ..." : "ДАЛЕЕ"}
-                    <ArrowRight className="w-4 h-4" />
+                    <IconArrowRight size={15} />
                   </button>
                 </div>
               </div>

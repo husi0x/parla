@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { IconArrowRight } from "@/components/icons/ParlaIcons";
 import { getCurrentUser } from "@/lib/auth";
 import { RetroWindow } from "@/components/RetroWindow";
 
@@ -74,7 +74,7 @@ export default async function LandingPage() {
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#E5EB3C] text-[#171717] border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-[#F1EFE9] transition-colors"
               >
                 Начать с диагностики
-                <ArrowRight className="w-4 h-4" />
+                <IconArrowRight size={15} />
               </Link>
               <Link
                 href="/login"

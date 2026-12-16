@@ -2,6 +2,21 @@
 
 let player: HTMLAudioElement | undefined;
 let pending: AbortController | undefined;
+const clientAudioCache = new Map<string, { dataUrl: string; defaultRate: number }>();
+
+function playDataUrl(
+  audio: HTMLAudioElement,
+  dataUrl: string,
+  speed: number,
+  onDone: (fallback: boolean) => void
+) {
+  audio.src = dataUrl;
+  audio.defaultPlaybackRate = audio.playbackRate = Math.max(0.6, Math.min(1.4, speed));
+  audio.preservesPitch = true;
+  audio.onended = () => onDone(false);
+  audio.onerror = () => onDone(true);
+  void audio.play().catch(() => onDone(true));
+}
 
 export function speakText(
   text: string,
@@ -10,43 +25,75 @@ export function speakText(
   onEnd?: () => void
 ) {
   if (typeof window === "undefined") return;
+  const clean = text.trim();
+  if (!clean) return;
+
   stopSpeaking();
-  const audio = player ??= new Audio();
+  const audio = (player ??= new Audio());
+
+  const cacheKey = `${language}:${clean}`;
+  const cached = clientAudioCache.get(cacheKey);
+  if (cached) {
+    const controller = new AbortController();
+    pending = controller;
+    const finish = (fallback: boolean) => {
+      if (pending !== controller) return;
+      stopSpeaking();
+      if (fallback) speakLocal(clean, language, rate ?? cached.defaultRate, onEnd);
+      else onEnd?.();
+    };
+    playDataUrl(audio, cached.dataUrl, rate ?? cached.defaultRate, finish);
+    return;
+  }
+
   // Unlock the same element during the original tap in iOS WebViews.
-  audio.src = "data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==";
+  audio.src =
+    "data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==";
   void audio.play().catch(() => {});
+
   const controller = new AbortController();
   pending = controller;
   const finish = (fallback: boolean) => {
     if (pending !== controller) return;
     stopSpeaking();
-    if (fallback) speakLocal(text, language, rate, onEnd);
+    if (fallback) speakLocal(clean, language, rate, onEnd);
     else onEnd?.();
   };
+
   void fetch("/api/speech", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, language }),
+    body: JSON.stringify({ text: clean, language }),
     signal: controller.signal,
-  }).then(async response => {
-    if (!response.ok) throw new Error("TTS unavailable");
-    const blob = await response.blob();
-    // WebKit can reject an otherwise valid MP3 behind a blob URL.
-    const source = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(blob);
+  })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`TTS HTTP ${response.status}`);
+      const blob = await response.blob();
+      // WebKit can reject an otherwise valid MP3 behind a blob URL.
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+      if (controller.signal.aborted) return;
+
+      const defaultRate = Number(response.headers.get("x-voice-rate")) || 1;
+      if (clientAudioCache.size >= 80) {
+        const oldestKey = clientAudioCache.keys().next().value;
+        if (oldestKey) clientAudioCache.delete(oldestKey);
+      }
+      clientAudioCache.set(cacheKey, { dataUrl, defaultRate });
+
+      playDataUrl(audio, dataUrl, rate ?? defaultRate, finish);
+    })
+    .catch((err) => {
+      // Do NOT fall back to robotic speechSynthesis if user simply cancelled/clicked another phrase
+      if (controller.signal.aborted || (err instanceof Error && err.name === "AbortError")) {
+        return;
+      }
+      finish(true);
     });
-    if (controller.signal.aborted) return;
-    audio.src = source;
-    const speed = rate ?? (Number(response.headers.get("x-voice-rate")) || 1);
-    audio.defaultPlaybackRate = audio.playbackRate = Math.max(.6, Math.min(1.4, speed));
-    audio.preservesPitch = true;
-    audio.onended = () => finish(false);
-    audio.onerror = () => finish(true);
-    await audio.play();
-  }).catch(() => finish(true));
 }
 
 function speakLocal(
@@ -143,7 +190,9 @@ export function startVoiceRecognition(params: {
   };
   const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
   if (!Ctor) {
-    params.onError?.("Браузер не поддерживает голосовой ввод (Web Speech API). Используйте Chrome/Edge/Safari.");
+    params.onError?.(
+      "Браузер не поддерживает голосовой ввод (Web Speech API). Используйте Chrome/Edge/Safari."
+    );
     return null;
   }
 

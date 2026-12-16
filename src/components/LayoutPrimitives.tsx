@@ -51,7 +51,7 @@ export function CollapsiblePanel({
         className="w-full px-4 py-2.5 flex items-center justify-between gap-2 bg-[#F1EFE9]/80 hover:bg-[#E5EB3C]/35 transition-colors cursor-pointer text-left"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#171717] truncate">
+          <span className="font-mono-tech text-[11px] uppercase tracking-widest font-semibold text-[#171717] sm:truncate">
             {title}
           </span>
           {badge && (

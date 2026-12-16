@@ -196,6 +196,9 @@ export default function PlacementPage() {
           /* Expressive Result Achievement Screen */
           <div className="space-y-6">
             <RetroWindow title="PLACEMENT_RESULT // CEFR PROFILE" tag="COMPLETE" accent="cobalt">
+              <div className="sm:hidden h-20 overflow-hidden border-b border-[#171717]">
+                <img src="/art/sculpture-dialogue-pink.webp" alt="" className="w-full h-full object-cover object-[center_39%] scale-[2.4]" />
+              </div>
               <div className="p-6 sm:p-8 bg-white space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#171717]/20 pb-4">
                   <div>

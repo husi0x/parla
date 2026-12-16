@@ -51,7 +51,7 @@ export function AppShell({
   return (
     <div className="min-h-screen flex flex-col bg-[#F1EFE9] text-[#171717] w-full max-w-full">
       {/* Centered Editorial Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717] w-full">
+      <header className="sticky top-0 z-40 bg-[#F1EFE9] pt-[env(safe-area-inset-top)] border-b border-[#171717] w-full">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 min-w-0">
           {/* Brand + Language Pill */}
           <Link href="/dashboard" className="inline-flex items-center gap-2.5 shrink-0 min-w-0">
@@ -93,7 +93,7 @@ export function AppShell({
               href="/progress"
               title="Прогресс и навыки"
               aria-label="Прогресс"
-              className={`inline-flex items-center justify-center h-8 w-8 border transition-colors ${
+              className={`inline-flex items-center justify-center size-11 md:size-8 border transition-colors ${
                 pathname === "/progress"
                   ? "border-[#171717] bg-[#1937E8] text-[#F1EFE9]"
                   : "border-[#171717]/40 bg-white text-[#171717] hover:border-[#171717]"
@@ -105,7 +105,7 @@ export function AppShell({
               href="/settings"
               title={userName ? `Настройки (${userName})` : "Настройки"}
               aria-label="Настройки"
-              className={`inline-flex items-center justify-center h-8 w-8 border transition-colors ${
+              className={`inline-flex items-center justify-center size-11 md:size-8 border transition-colors ${
                 pathname === "/settings"
                   ? "border-[#171717] bg-[#1937E8] text-[#F1EFE9]"
                   : "border-[#171717]/40 bg-white text-[#171717] hover:border-[#171717]"
@@ -117,7 +117,7 @@ export function AppShell({
               onClick={handleLogout}
               title="Выйти"
               aria-label="Выйти"
-              className="inline-flex items-center justify-center h-8 w-8 border border-[#171717]/40 bg-white text-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] hover:border-[#171717] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center size-11 md:size-8 border border-[#171717]/40 bg-white text-[#171717] hover:bg-[#171717] hover:text-[#F1EFE9] hover:border-[#171717] transition-colors cursor-pointer"
             >
               <IconLogout size={14} />
             </button>
@@ -126,8 +126,8 @@ export function AppShell({
       </header>
 
       {/* Single Centered Editorial Column */}
-      <main className="flex-1 pb-24 md:pb-16 w-full min-w-0">
-        <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-7 sm:py-10 min-w-0">
+      <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-16 w-full min-w-0">
+        <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-5 sm:py-10 min-w-0">
           {children}
         </div>
       </main>
@@ -145,6 +145,7 @@ export function AppShell({
           return (
             <Link
               key={item.href}
+              aria-current={active ? "page" : undefined}
               href={item.href}
               className={`flex flex-col items-center justify-center gap-1 h-14 text-[10px] font-mono-tech leading-none uppercase tracking-tight min-w-0 ${
                 active
@@ -152,7 +153,7 @@ export function AppShell({
                   : "text-[#52504B]"
               }`}
             >
-              <Icon size={15} />
+              <Icon size={18} />
               <span className="truncate max-w-full px-1">{item.shortLabel}</span>
             </Link>
           );

@@ -30,7 +30,7 @@ export function RetroWindow({
             <span className="w-2.5 h-2.5 border border-current inline-block" />
             <span className="w-2.5 h-2.5 border border-current inline-block bg-current" />
           </span>
-          <span className="font-mono-tech text-[11px] uppercase tracking-wider truncate">
+          <span className="font-mono-tech text-[11px] uppercase tracking-wider sm:truncate">
             {title}
           </span>
         </div>

@@ -14,7 +14,7 @@ export default async function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1EFE9] text-[#171717]">
+    <div className="entry-screen min-h-screen bg-[#F1EFE9] text-[#171717]">
       {/* Top Swiss Editorial Masthead */}
       <header className="border-b border-[#171717] bg-[#F1EFE9] sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">

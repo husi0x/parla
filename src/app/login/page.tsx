@@ -37,7 +37,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1EFE9] grid grid-cols-1 lg:grid-cols-12">
+    <div className="entry-screen min-h-screen bg-[#F1EFE9] grid grid-cols-1 lg:grid-cols-12">
       {/* Left Expressive Editorial Poster */}
       <div className="hidden lg:flex lg:col-span-6 bg-[#1937E8] text-[#F1EFE9] border-r border-[#171717] p-12 flex-col justify-between bg-halftone-cobalt">
         <div className="flex items-center justify-between font-mono-tech text-xs uppercase tracking-widest">
@@ -67,18 +67,18 @@ export default function LoginPage() {
 
       {/* Right Login Window */}
       <div className="lg:col-span-6 flex items-center justify-center p-5 sm:p-10">
-        <div className="w-full max-w-md space-y-6">
-          <div className="lg:hidden flex items-baseline justify-between border-b border-[#171717] pb-3">
-            <Link href="/" className="font-editorial italic text-3xl text-[#1937E8]">
-              Parla
-            </Link>
-            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#52504B]">
-              ВХОД В СИСТЕМУ
+        <div className="w-full max-w-md">
+          <Link href="/" className="lg:hidden flex h-24 border border-[#171717] mb-4 bg-[#1937E8] text-[#F1EFE9]">
+            <span className="flex flex-col justify-between p-3 flex-1">
+              <span className="font-editorial italic text-4xl leading-none">Parla</span>
+              <span className="font-mono-tech text-[10px] tracking-widest">01 / ВХОД</span>
             </span>
-          </div>
-
+            <span className="w-1/2 overflow-hidden border-l border-[#171717]">
+              <img src="/art/hero-bust-cobalt.webp" alt="" className="w-full h-full object-cover object-[center_30%]" />
+            </span>
+          </Link>
           <RetroWindow title="Вход в Parla" accent="acid">
-            <div className="p-6 sm:p-8 space-y-6 bg-white">
+            <div className="p-4 sm:p-8 space-y-6 bg-white">
               <div>
                 <h1 className="font-editorial text-4xl leading-none text-[#171717]">
                   Вход

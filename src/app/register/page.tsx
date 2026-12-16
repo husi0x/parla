@@ -48,7 +48,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1EFE9] grid grid-cols-1 lg:grid-cols-12">
+    <div className="entry-screen min-h-screen bg-[#F1EFE9] grid grid-cols-1 lg:grid-cols-12">
       {/* Left Expressive Onboarding Column */}
       <div className="hidden lg:flex lg:col-span-5 bg-[#E7A8C6]/45 border-r border-[#171717] p-10 flex-col justify-between bg-halftone-paper">
         <div className="flex items-center justify-between">
@@ -86,8 +86,17 @@ export default function RegisterPage() {
       {/* Right Form + Expressive Language Selection */}
       <div className="lg:col-span-7 flex items-center justify-center p-5 sm:p-10">
         <div className="w-full max-w-lg">
+          <Link href="/" className="lg:hidden flex h-24 border border-[#171717] mb-4 bg-[#E7A8C6] text-[#80254A]">
+            <span className="flex flex-col justify-between p-3 flex-1">
+              <span className="font-editorial italic text-4xl leading-none">Parla</span>
+              <span className="font-mono-tech text-[10px] tracking-widest">02 / РЕГИСТРАЦИЯ</span>
+            </span>
+            <span className="w-1/2 overflow-hidden border-l border-[#171717]">
+              <img src="/art/sculpture-dialogue-pink.webp" alt="" className="w-full h-full object-cover scale-[2.4] object-[center_14%]" />
+            </span>
+          </Link>
           <RetroWindow title="Регистрация" tag="Шаг 1" accent="cobalt">
-            <form onSubmit={onSubmit} className="p-6 sm:p-8 space-y-5 bg-white">
+            <form onSubmit={onSubmit} className="p-4 sm:p-8 space-y-5 bg-white">
               <div>
                 <h1 className="font-editorial text-4xl leading-none text-[#171717]">
                   Регистрация по приглашению
@@ -106,13 +115,13 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setLanguage("EN")}
-                    className={`text-left p-4 border border-[#171717] transition-colors cursor-pointer ${
+                    className={`min-w-0 text-left p-2.5 sm:p-4 border border-[#171717] transition-colors cursor-pointer ${
                       language === "EN"
                         ? "bg-[#1937E8] text-[#F1EFE9] hard-offset-sm"
                         : "bg-[#F1EFE9]/50 text-[#171717] hover:bg-[#F1EFE9]"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest mb-1">
+                    <div className="flex items-center justify-between flex-wrap gap-1 font-mono-tech text-[10px] uppercase sm:tracking-widest mb-1">
                       <span>TRACK_EN</span>
                       {language === "EN" && (
                         <span className="bg-[#E5EB3C] text-[#171717] px-1.5 py-0.5 font-semibold">
@@ -129,13 +138,13 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setLanguage("ES")}
-                    className={`text-left p-4 border border-[#171717] transition-colors cursor-pointer ${
+                    className={`min-w-0 text-left p-2.5 sm:p-4 border border-[#171717] transition-colors cursor-pointer ${
                       language === "ES"
                         ? "bg-[#80254A] text-[#F1EFE9] hard-offset-sm"
                         : "bg-[#F1EFE9]/50 text-[#171717] hover:bg-[#F1EFE9]"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest mb-1">
+                    <div className="flex items-center justify-between flex-wrap gap-1 font-mono-tech text-[10px] uppercase sm:tracking-widest mb-1">
                       <span>TRACK_ES</span>
                       {language === "ES" && (
                         <span className="bg-[#E5EB3C] text-[#171717] px-1.5 py-0.5 font-semibold">

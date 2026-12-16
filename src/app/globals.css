@@ -106,3 +106,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (width < 40rem) {
+  body {
+    overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea {
+    font-size: 16px;
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  button, a.inline-flex, select {
+    min-height: 44px;
+    max-width: 100%;
+  }
+
+  .entry-screen {
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  }
+
+  html {
+    scroll-padding-block: calc(4rem + env(safe-area-inset-top)) calc(5rem + env(safe-area-inset-bottom));
+  }
+}

@@ -144,8 +144,8 @@ export default function DashboardPage() {
 
         {/* Prominent but Compact Next Lesson Hero */}
         {nextLesson && (
-          <div className="border border-[#171717] bg-[#1937E8] text-[#F1EFE9] hard-offset-sm flex overflow-hidden">
-            <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
+          <div className="border border-[#171717] bg-[#1937E8] text-[#F1EFE9] hard-offset-sm flex flex-col-reverse sm:flex-row overflow-hidden">
+            <div className="sm:flex-1 p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 min-w-0">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[10px] leading-none uppercase tracking-widest">
                   <span className="inline-flex items-center h-5 px-2 bg-[#E5EB3C] text-[#171717] border border-[#171717] font-semibold">
@@ -154,7 +154,7 @@ export default function DashboardPage() {
                   <span className="inline-flex items-center h-5 px-2 border border-[#F1EFE9]/45">
                     {nextLesson.code}
                   </span>
-                  <span className="opacity-85 truncate">
+                  <span className="opacity-85 leading-snug sm:truncate">
                     {nextLesson.unitTitle} · ~{nextLesson.estimatedMinutes} мин
                   </span>
                 </div>
@@ -166,28 +166,28 @@ export default function DashboardPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href={`/lessons/${nextLesson.code}`}
-                  className="inline-flex items-center justify-center gap-2 h-10 px-5 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#F1EFE9] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none h-11 sm:h-10 px-3 sm:px-4 border border-[#171717] bg-[#E5EB3C] text-[#171717] font-mono-tech text-xs leading-none font-semibold uppercase tracking-wider hover:bg-[#F1EFE9] transition-colors whitespace-nowrap"
                 >
                   <span>Начать урок</span>
                   <IconArrowRight size={14} />
                 </Link>
                 <Link
                   href="/path"
-                  className="inline-flex items-center justify-center h-10 px-4 border border-[#F1EFE9]/50 font-mono-tech text-[11px] leading-none uppercase tracking-wider hover:bg-[#F1EFE9] hover:text-[#171717] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center flex-1 sm:flex-none h-11 sm:h-10 px-3 sm:px-4 border border-[#F1EFE9]/50 font-mono-tech text-[11px] leading-none uppercase tracking-wider hover:bg-[#F1EFE9] hover:text-[#171717] transition-colors whitespace-nowrap"
                 >
                   Программа →
                 </Link>
               </div>
             </div>
 
-            <div className="hidden sm:block w-40 md:w-48 shrink-0 border-l border-[#171717] bg-[#F1EFE9]">
+            <div className="relative h-24 sm:h-auto sm:w-40 md:w-48 shrink-0 overflow-hidden border-b sm:border-b-0 sm:border-l border-[#171717] bg-[#F1EFE9]">
               <img
                 src="/art/archive-fragment-yellow.webp"
-                alt="Editorial sculpture"
-                className="w-full h-full object-cover block"
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover object-[center_39%] sm:object-center"
               />
             </div>
           </div>

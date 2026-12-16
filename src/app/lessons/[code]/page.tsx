@@ -133,7 +133,7 @@ export default function LessonFocusPage() {
     /* Distraction-Free Lesson Focus Mode: NO main sidebar */
     <div className="min-h-screen bg-[#F1EFE9] text-[#171717] flex flex-col">
       {/* Compact Sticky Focus Bar */}
-      <header className="sticky top-0 z-30 bg-[#F1EFE9]/95 backdrop-blur-xs border-b border-[#171717]">
+      <header className="sticky top-0 z-30 bg-[#F1EFE9] pt-[env(safe-area-inset-top)] border-b border-[#171717]">
         <div className="max-w-[640px] mx-auto px-4 h-12 flex items-center justify-between gap-3">
           <Link
             href="/path"
@@ -314,6 +314,9 @@ export default function LessonFocusPage() {
             tag={completionInfo?.passed ? "PASSED" : "REVIEW"}
             accent={completionInfo?.passed ? "acid" : "pink"}
           >
+            <div className="sm:hidden h-20 overflow-hidden border-b border-[#171717]">
+              <img src="/art/sculpture-dialogue-pink.webp" alt="" className="w-full h-full object-cover object-[center_39%] scale-[2.4]" />
+            </div>
             <div className="p-7 sm:p-9 text-center space-y-5 bg-white">
               <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#1937E8] font-semibold">
                 {spec.code} · CEFR {spec.cefrLevel}

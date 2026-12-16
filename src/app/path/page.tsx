@@ -90,8 +90,8 @@ export default function LearningPathPage() {
     <AppShell language={language} cefr={overallCefr}>
       <div className="space-y-8">
         {/* Compact Course Intro Bar */}
-        <div className="border border-[#171717] bg-white flex overflow-hidden">
-          <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
+        <div className="border border-[#171717] bg-white flex flex-col-reverse sm:flex-row overflow-hidden">
+          <div className="sm:flex-1 p-4 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
             <div className="space-y-1.5">
               <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
                 {language === "ES" ? "Испанский" : "Английский"} · уровень {overallCefr} · пройдено {completedTotal} из {lessons.length}
@@ -108,7 +108,7 @@ export default function LearningPathPage() {
                     key={lvl}
                     type="button"
                     onClick={() => toggleLevel(lvl)}
-                    className={`inline-flex items-center justify-center h-8 w-10 border border-[#171717] font-mono-tech text-[11px] leading-none font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center justify-center h-11 w-11 sm:h-8 sm:w-10 border border-[#171717] font-mono-tech text-[11px] leading-none font-semibold cursor-pointer transition-colors ${
                       open
                         ? "bg-[#171717] text-[#E5EB3C]"
                         : lvl === overallCefr
@@ -122,11 +122,11 @@ export default function LearningPathPage() {
               })}
             </div>
           </div>
-          <div className="hidden sm:block w-36 md:w-44 shrink-0 border-l border-[#171717] bg-[#E7A8C6]/35 overflow-hidden">
+          <div className="relative h-24 sm:h-auto sm:w-36 md:w-44 shrink-0 overflow-hidden border-b sm:border-b-0 sm:border-l border-[#171717] bg-[#E7A8C6]/35">
             <img
               src="/art/sculpture-dialogue-pink.webp"
-              alt="Sculpture print"
-              className="w-full h-full object-cover scale-[1.35] block"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover object-[center_38%] scale-[2.4] sm:object-center sm:scale-[1.35]"
             />
           </div>
         </div>

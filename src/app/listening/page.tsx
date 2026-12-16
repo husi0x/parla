@@ -106,7 +106,7 @@ export default function ListeningPage() {
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="Тема аудио-отрывка (кино, стартапы, путешествия)..."
+            placeholder="Тема клипа, например кино"
             className="flex-1 min-w-0 w-full border border-[#171717] bg-[#F1EFE9]/50 px-3 py-2 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#1937E8]"
           />
           <button

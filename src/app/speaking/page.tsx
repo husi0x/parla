@@ -58,7 +58,10 @@ export default function SpeakingPage() {
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
 
+  const [voiceSupported, setVoiceSupported] = useState(false);
+
   useEffect(() => {
+    setVoiceSupported(isSpeechRecognitionSupported());
     fetch("/api/speaking")
       .then(async (res) => {
         if (res.status === 401) {
@@ -338,11 +341,11 @@ export default function SpeakingPage() {
 
               <div className="border-t border-[#171717] p-3 sm:p-4 bg-[#F1EFE9] space-y-2.5">
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                  {isSpeechRecognitionSupported() && (
+                  {voiceSupported && (
                     <button
                       type="button"
                       onClick={toggleVoiceInput}
-                      className={`inline-flex items-center justify-center h-10 w-10 border border-[#171717] shrink-0 cursor-pointer ${
+                      className={`inline-flex items-center justify-center size-11 sm:size-10 border border-[#171717] shrink-0 cursor-pointer ${
                         recordingStt
                           ? "bg-[#80254A] text-[#F1EFE9]"
                           : "bg-[#E5EB3C] text-[#171717] hover:bg-[#1937E8] hover:text-[#F1EFE9]"
@@ -364,7 +367,7 @@ export default function SpeakingPage() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter") sendTurn();
                     }}
-                    placeholder="Говорите или напишите реплику..."
+                    placeholder="Ваша реплика…"
                     className="flex-1 min-w-0 w-full border border-[#171717] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1937E8]"
                   />
                   <button
@@ -372,7 +375,7 @@ export default function SpeakingPage() {
                     disabled={!input.trim() || sending}
                     onClick={sendTurn}
                     aria-label="Отправить"
-                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-4 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer shrink-0"
+                    className="min-w-11 inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-4 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs font-semibold uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] disabled:opacity-40 cursor-pointer shrink-0"
                   >
                     <IconSend size={14} />
                     <span className="hidden sm:inline">

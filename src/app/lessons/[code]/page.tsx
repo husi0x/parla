@@ -9,6 +9,7 @@ import {
   IconAudio,
   IconRefresh,
 } from "@/components/icons/ParlaIcons";
+import { ClickableText } from "@/components/ClickableText";
 import { GrammarBreakdown } from "@/components/GrammarBreakdown";
 import { ExerciseRenderer } from "@/components/exercises/ExerciseRenderer";
 import { LessonWarmupDeck } from "@/components/LessonWarmupDeck";
@@ -238,7 +239,7 @@ export default function LessonFocusPage() {
                   >
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-sm font-medium text-[#171717] leading-snug">
-                        {ex.target}
+                        <ClickableText text={ex.target} language={language} />
                       </div>
                       <div className="text-xs text-[#52504B]">
                         {ex.translationRu}

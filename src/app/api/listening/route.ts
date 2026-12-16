@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { generateStructuredJson } from "@/lib/ai/client";
 import { upsertVocabItems } from "@/lib/fsrs";
@@ -207,6 +208,13 @@ Return strict JSON matching:
   });
 
   if (!drill) {
+    await prisma.userLanguageProfile
+      .update({
+        where: { id: profile.id },
+        data: { listeningMinutes: { increment: 2 } },
+      })
+      .catch(() => {});
+
     return NextResponse.json({
       drill: BUILTIN_DRILLS[profile.language][0],
       fallback: true,
@@ -223,7 +231,30 @@ Return strict JSON matching:
     }))
   );
 
+  await prisma.userLanguageProfile
+    .update({
+      where: { id: profile.id },
+      data: { listeningMinutes: { increment: 2 } },
+    })
+    .catch(() => {});
+
   prefetchSpeech(profile.language, [drill.transcript]);
 
   return NextResponse.json({ drill });
+}
+
+export async function PATCH() {
+  const user = await getCurrentUser();
+  if (!user || !user.activeProfile) {
+    return NextResponse.json({ error: "Необходима авторизация" }, { status: 401 });
+  }
+
+  await prisma.userLanguageProfile
+    .update({
+      where: { id: user.activeProfile.id },
+      data: { listeningMinutes: { increment: 2 } },
+    })
+    .catch(() => {});
+
+  return NextResponse.json({ ok: true });
 }

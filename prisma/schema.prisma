@@ -100,6 +100,11 @@ model UserLanguageProfile {
   placementCompleted Boolean              @default(false)
   dailyGoalMinutes   Int                  @default(20)
   preferredVoiceRate Float                @default(1.0)
+  preferredVoice     String               @default("auto")
+  telegramChatId     String?
+  dailyReminderHour  Int?
+  listeningMinutes   Int                  @default(0)
+  speakingMinutes    Int                  @default(0)
   interests          String               @default("")
   learningGoals      String               @default("")
   createdAt          DateTime             @default(now())
@@ -114,6 +119,8 @@ model UserLanguageProfile {
   errorLogs          ErrorLog[]
   tutorMemories      TutorMemory[]
   speakingSessions   SpeakingSession[]
+  customMediaItems   CustomMediaItem[]
+  storySessions      StorySession[]
 
   @@unique([userId, language])
   @@index([userId])
@@ -211,6 +218,7 @@ model VocabItem {
   reps                 Int                 @default(0)
   lapses               Int                 @default(0)
   state                Int                 @default(0)
+  activeUses           Int                 @default(0)
   lastReviewAt         DateTime?
   createdAt            DateTime            @default(now())
   reviewLogs           VocabReviewLog[]
@@ -272,6 +280,34 @@ model SpeakingSession {
   feedbackJson   Json?
   durationSec    Int                 @default(0)
   createdAt      DateTime            @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model CustomMediaItem {
+  id            String              @id @default(cuid())
+  profileId     String
+  profile       UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  sourceType    String              @default("TEXT")
+  sourceUrl     String?
+  title         String
+  contentText   String
+  sentencesJson Json
+  questionsJson Json
+  createdAt     DateTime            @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model StorySession {
+  id              String              @id @default(cuid())
+  profileId       String
+  profile         UserLanguageProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title           String
+  targetTermsJson Json
+  storyText       String
+  translationRu   String
+  createdAt       DateTime            @default(now())
 
   @@index([profileId, createdAt])
 }

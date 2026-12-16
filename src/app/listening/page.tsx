@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IconAudio, IconCheck, IconClose } from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
+import { ClickableText } from "@/components/ClickableText";
 import { speakText, stopSpeaking } from "@/lib/speech-client";
 
 interface ListeningDrill {
@@ -198,7 +199,10 @@ export default function ListeningPage() {
               {showTranscript && (
                 <div className="border-l-4 border-[#1937E8] bg-[#F1EFE9]/70 p-4 space-y-2.5 text-sm">
                   <p className="text-[#171717] leading-relaxed">
-                    {activeDrill.transcript}
+                    <ClickableText
+                      text={activeDrill.transcript}
+                      language={language}
+                    />
                   </p>
                   <p className="text-xs text-[#52504B] border-t border-[#171717]/15 pt-2">
                     {activeDrill.transcriptTranslationRu}

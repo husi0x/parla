@@ -14,6 +14,15 @@ import {
   IconVocab,
 } from "./icons/ParlaIcons";
 
+const DESKTOP_NAV = [
+  { href: "/dashboard", label: "Сегодня" },
+  { href: "/path", label: "Программа" },
+  { href: "/speaking", label: "Разговор" },
+  { href: "/listening", label: "Аудирование" },
+  { href: "/media", label: "Медиа" },
+  { href: "/vocabulary", label: "Словарь" },
+];
+
 const PRIMARY_NAV = [
   { href: "/dashboard", label: "Сегодня", shortLabel: "Сегодня", icon: IconToday },
   { href: "/path", label: "Программа", shortLabel: "Курс", icon: IconPath },
@@ -67,15 +76,16 @@ export function AppShell({
 
           {/* Desktop Centered Nav — uniform h-8 items */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Основная навигация">
-            {PRIMARY_NAV.map((item) => {
+            {DESKTOP_NAV.map((item) => {
               const active =
                 pathname === item.href ||
-                (item.href === "/path" && pathname.startsWith("/lessons"));
+                (item.href === "/path" && pathname.startsWith("/lessons")) ||
+                (item.href === "/media" && pathname.startsWith("/media"));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center justify-center h-8 px-3 font-mono-tech text-[11px] leading-none uppercase tracking-wider border transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center h-8 px-2.5 font-mono-tech text-[11px] leading-none uppercase tracking-wider border transition-colors whitespace-nowrap ${
                     active
                       ? "bg-[#E5EB3C] text-[#171717] border-[#171717] font-semibold"
                       : "text-[#171717] border-transparent hover:border-[#171717]/30 hover:bg-white"

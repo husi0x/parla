@@ -1,9 +1,11 @@
 import { getCurrentUser } from "@/lib/auth";
+import { resolveVoiceForLanguage } from "@/lib/voices";
 import { z } from "zod";
 
 const input = z.object({
   text: z.string().trim().min(1).max(3000),
   language: z.enum(["EN", "ES"]),
+  voice: z.string().trim().max(64).optional(),
 });
 
 let activeRequests = 0;
@@ -26,9 +28,17 @@ export async function POST(request: Request) {
       request.signal,
       AbortSignal.timeout(20000),
     ]);
+    const resolvedVoice = resolveVoiceForLanguage(
+      parsed.data.language,
+      parsed.data.voice ?? user.activeProfile.preferredVoice
+    );
     const response = await fetch(url, {
       method: "POST",
-      body: JSON.stringify(parsed.data),
+      body: JSON.stringify({
+        text: parsed.data.text,
+        language: parsed.data.language,
+        voice: resolvedVoice,
+      }),
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
       signal,

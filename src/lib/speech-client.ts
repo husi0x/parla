@@ -18,11 +18,16 @@ function playDataUrl(
   void audio.play().catch(() => onDone(true));
 }
 
+export function clearSpeechClientCache() {
+  clientAudioCache.clear();
+}
+
 export function speakText(
   text: string,
   language: "EN" | "ES",
   rate?: number,
-  onEnd?: () => void
+  onEnd?: () => void,
+  voice?: string
 ) {
   if (typeof window === "undefined") return;
   const clean = text.trim();
@@ -31,7 +36,7 @@ export function speakText(
   stopSpeaking();
   const audio = (player ??= new Audio());
 
-  const cacheKey = `${language}:${clean}`;
+  const cacheKey = `${language}:${voice ?? "default"}:${clean}`;
   const cached = clientAudioCache.get(cacheKey);
   if (cached) {
     const controller = new AbortController();
@@ -63,7 +68,7 @@ export function speakText(
   void fetch("/api/speech", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text: clean, language }),
+    body: JSON.stringify({ text: clean, language, ...(voice ? { voice } : {}) }),
     signal: controller.signal,
   })
     .then(async (response) => {

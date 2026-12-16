@@ -1,4 +1,8 @@
-export function prefetchSpeech(language: "EN" | "ES", texts: Array<string | undefined | null>) {
+export function prefetchSpeech(
+  language: "EN" | "ES",
+  texts: Array<string | undefined | null>,
+  voice?: string | null
+) {
   const speakUrl = process.env.PARLA_TTS_URL;
   if (!speakUrl) return;
 
@@ -16,7 +20,11 @@ export function prefetchSpeech(language: "EN" | "ES", texts: Array<string | unde
   void fetch(prefetchUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ language, texts: clean }),
+    body: JSON.stringify({
+      language,
+      texts: clean,
+      ...(voice && voice !== "auto" ? { voice } : {}),
+    }),
     signal: AbortSignal.timeout(2000),
   }).catch(() => {});
 }

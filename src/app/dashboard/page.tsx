@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   IconArrowRight,
+  IconAudio,
   IconHeadphones,
   IconMic,
+  IconPlay,
   IconVocab,
 } from "@/components/icons/ParlaIcons";
 import { AppShell } from "@/components/AppShell";
@@ -211,6 +213,49 @@ export default function DashboardPage() {
             </Link>
           ))}
         </nav>
+
+        {/* Secondary Quick-Action Row */}
+        <div className="grid sm:grid-cols-2 border border-[#171717] bg-[#171717] gap-px">
+          <Link
+            href="/media"
+            className="group flex items-center justify-between gap-3 px-4 py-3 bg-white hover:bg-[#F1EFE9] transition-colors"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="grid size-8 shrink-0 place-items-center border border-[#171717] bg-[#F1EFE9] text-[#171717]">
+                <IconPlay size={14} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-[#171717] leading-tight">
+                  Медиатека
+                </div>
+                <div className="text-xs text-[#52504B] truncate">
+                  Свои статьи и YouTube
+                </div>
+              </div>
+            </div>
+            <IconArrowRight size={14} className="shrink-0 text-[#171717]" />
+          </Link>
+
+          <Link
+            href="/vocabulary?tab=stories"
+            className="group flex items-center justify-between gap-3 px-4 py-3 bg-white hover:bg-[#F1EFE9] transition-colors"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="grid size-8 shrink-0 place-items-center border border-[#171717] bg-[#E5EB3C] text-[#171717]">
+                <IconAudio size={14} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-[#171717] leading-tight">
+                  Мини-история
+                </div>
+                <div className="text-xs text-[#52504B] truncate">
+                  Аудирование из слабых слов FSRS
+                </div>
+              </div>
+            </div>
+            <IconArrowRight size={14} className="shrink-0 text-[#171717]" />
+          </Link>
+        </div>
 
         {/* Compact 6-Skill Strip */}
         <div className="border border-[#171717] bg-white">

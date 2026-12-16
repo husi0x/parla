@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ClickableText } from "@/components/ClickableText";
 import {
   IconAudio,
   IconCheck,
@@ -155,7 +156,7 @@ export function ExerciseRenderer({
         {/* Reading Context */}
         {exercise.contextText && (
           <div className="border-l-4 border-[#171717] bg-[#F1EFE9]/60 p-4 text-[15px] text-[#171717] leading-relaxed">
-            {exercise.contextText}
+            <ClickableText text={exercise.contextText} language={language} />
           </div>
         )}
 
@@ -210,7 +211,7 @@ export function ExerciseRenderer({
             </div>
             {showTranscript && (
               <div className="text-sm text-[#171717] bg-[#F1EFE9]/70 border border-[#171717]/25 p-3">
-                {exercise.audioText}
+                <ClickableText text={exercise.audioText} language={language} />
               </div>
             )}
           </div>

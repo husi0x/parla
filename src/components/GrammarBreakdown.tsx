@@ -173,7 +173,7 @@ export function GrammarBreakdown({
                       </div>
                       <button
                         type="button"
-                        onClick={() => speakText(block.example!, language, 0.95)}
+                        onClick={() => speakText(block.example!, language)}
                         className="p-1.5 border border-[#171717] bg-white hover:bg-[#1937E8] hover:text-[#F1EFE9] shrink-0 cursor-pointer transition-colors"
                         title="Прослушать пример"
                       >

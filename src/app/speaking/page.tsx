@@ -151,7 +151,7 @@ export default function SpeakingPage() {
             errors: turn.errors,
           },
         ]);
-        speakText(turn.reply, language, 0.95);
+        speakText(turn.reply, language);
       }
       setUsedVoice(false);
     } finally {
@@ -287,7 +287,7 @@ export default function SpeakingPage() {
                           {m.role === "assistant" && (
                             <button
                               type="button"
-                              onClick={() => speakText(m.text, language, 0.95)}
+                              onClick={() => speakText(m.text, language)}
                               className="p-1 border border-[#171717] bg-white text-[#171717] hover:bg-[#E5EB3C] shrink-0 cursor-pointer"
                               title="Озвучить"
                             >

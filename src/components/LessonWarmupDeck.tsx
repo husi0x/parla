@@ -357,7 +357,7 @@ export function LessonWarmupDeck({
               {direction === "target_to_ru" && (
                 <button
                   type="button"
-                  onClick={() => speakText(current.term, language, 0.95)}
+                  onClick={() => speakText(current.term, language)}
                   className="p-2.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0 transition-colors"
                   title="Озвучить фразу"
                 >
@@ -424,7 +424,7 @@ export function LessonWarmupDeck({
                       <button
                         type="button"
                         onClick={() =>
-                          speakText(current.exampleSentence!, language, 0.95)
+                          speakText(current.exampleSentence!, language)
                         }
                         className="p-1 border border-[#171717]/40 hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0"
                         title="Озвучить пример"

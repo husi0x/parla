@@ -1,6 +1,55 @@
 "use client";
 
+let player: HTMLAudioElement | undefined;
+let pending: AbortController | undefined;
+
 export function speakText(
+  text: string,
+  language: "EN" | "ES",
+  rate?: number,
+  onEnd?: () => void
+) {
+  if (typeof window === "undefined") return;
+  stopSpeaking();
+  const audio = player ??= new Audio();
+  // Unlock the same element during the original tap in iOS WebViews.
+  audio.src = "data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==";
+  void audio.play().catch(() => {});
+  const controller = new AbortController();
+  pending = controller;
+  const finish = (fallback: boolean) => {
+    if (pending !== controller) return;
+    stopSpeaking();
+    if (fallback) speakLocal(text, language, rate, onEnd);
+    else onEnd?.();
+  };
+  void fetch("/api/speech", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, language }),
+    signal: controller.signal,
+  }).then(async response => {
+    if (!response.ok) throw new Error("TTS unavailable");
+    const blob = await response.blob();
+    // WebKit can reject an otherwise valid MP3 behind a blob URL.
+    const source = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+    if (controller.signal.aborted) return;
+    audio.src = source;
+    const speed = rate ?? (Number(response.headers.get("x-voice-rate")) || 1);
+    audio.defaultPlaybackRate = audio.playbackRate = Math.max(.6, Math.min(1.4, speed));
+    audio.preservesPitch = true;
+    audio.onended = () => finish(false);
+    audio.onerror = () => finish(true);
+    await audio.play();
+  }).catch(() => finish(true));
+}
+
+function speakLocal(
   text: string,
   language: "EN" | "ES",
   rate = 1.0,
@@ -38,6 +87,14 @@ export function speakText(
 }
 
 export function stopSpeaking() {
+  pending?.abort();
+  pending = undefined;
+  if (player) {
+    player.onended = player.onerror = null;
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  }
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }

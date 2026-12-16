@@ -38,6 +38,7 @@ interface MemoryRecord {
 
 export default function VocabularyPage() {
   const router = useRouter();
+  const [language, setLanguage] = useState<"EN" | "ES">("EN");
   const [tab, setTab] = useState<"review" | "all" | "collocations" | "errors" | "memory">("review");
   const [dueItems, setDueItems] = useState<VocabRecord[]>([]);
   const [allItems, setAllItems] = useState<VocabRecord[]>([]);
@@ -60,6 +61,7 @@ export default function VocabularyPage() {
         return;
       }
       const d = await res.json();
+      setLanguage(d.language);
       setDueItems(d.dueItems || []);
       setAllItems(d.allItems || []);
       setCollocations(d.collocations || []);
@@ -165,7 +167,7 @@ export default function VocabularyPage() {
                     </h2>
                     <button
                       type="button"
-                      onClick={() => speakText(currentCard.term, "EN", 0.95)}
+                      onClick={() => speakText(currentCard.term, language)}
                       className="p-2 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer"
                       title="Озвучить"
                     >

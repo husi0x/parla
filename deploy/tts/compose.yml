@@ -1,0 +1,24 @@
+services:
+  parla-tts:
+    image: parla-tts:edge-v1
+    container_name: parla-tts
+    restart: unless-stopped
+    volumes:
+      - parla_tts_cache:/cache
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8000/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  parla-app:
+    depends_on:
+      parla-tts:
+        condition: service_healthy
+    environment:
+      PARLA_TTS_URL: http://parla-tts:8000/speak
+
+volumes:
+  parla_tts_cache:

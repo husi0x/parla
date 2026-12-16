@@ -246,7 +246,7 @@ export default function LessonFocusPage() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => speakText(ex.target, language, 0.95)}
+                      onClick={() => speakText(ex.target, language)}
                       className="p-1.5 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0 transition-colors"
                       title="Прослушать"
                     >
@@ -276,7 +276,7 @@ export default function LessonFocusPage() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => speakText(v.term, language, 0.95)}
+                        onClick={() => speakText(v.term, language)}
                         className="p-1 border border-[#171717] bg-[#F1EFE9] hover:bg-[#1937E8] hover:text-[#F1EFE9] cursor-pointer shrink-0"
                         title="Озвучить"
                       >

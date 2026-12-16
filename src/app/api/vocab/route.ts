@@ -36,6 +36,7 @@ export async function GET() {
   }));
 
   return NextResponse.json({
+    language: user.activeProfile.language,
     dueItems: enriched.filter((i) => i.isDue),
     allItems: enriched,
     collocations: enriched.filter((i) => i.isCollocation),

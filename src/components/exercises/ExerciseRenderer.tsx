@@ -170,7 +170,7 @@ export function ExerciseRenderer({
                 <span>{line}</span>
                 <button
                   type="button"
-                  onClick={() => speakText(line, language, 0.95)}
+                  onClick={() => speakText(line, language)}
                   className="p-1.5 border border-[#171717] bg-white hover:bg-[#1937E8] hover:text-[#F1EFE9] shrink-0 cursor-pointer"
                   title="Прослушать реплику"
                 >

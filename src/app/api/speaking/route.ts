@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { generateStructuredJson } from "@/lib/ai/client";
 import { upsertVocabItems } from "@/lib/fsrs";
+import { prefetchSpeech } from "@/lib/tts-prefetch";
 
 const SPEAKING_SCENARIOS = {
   EN: [
@@ -94,9 +95,17 @@ export async function GET() {
     take: 10,
   });
 
+  const scenarios = SPEAKING_SCENARIOS[profile.language];
+  if (scenarios[0]) {
+    prefetchSpeech(profile.language, [
+      scenarios[0].openingLine,
+      ...scenarios[0].shadowingPhrases,
+    ]);
+  }
+
   return NextResponse.json({
     language: profile.language,
-    scenarios: SPEAKING_SCENARIOS[profile.language],
+    scenarios,
     recentSessions: sessions,
   });
 }
@@ -248,6 +257,8 @@ Learner's latest message: ${userText}`,
       }))
     );
   }
+
+  prefetchSpeech(profile.language, [turn.reply]);
 
   return NextResponse.json({ turn });
 }

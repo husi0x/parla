@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getLessonSpec, unlockNextLessons } from "@/lib/curriculum";
 import { getOrGenerateLesson } from "@/lib/ai/lesson-engine";
+import { prefetchSpeech } from "@/lib/tts-prefetch";
 
 export async function GET(
   req: Request,
@@ -38,6 +39,12 @@ export async function GET(
   });
 
   const { lesson, fromCache } = await getOrGenerateLesson(profile.id, code, regenerate);
+
+  prefetchSpeech(spec.language, [
+    ...lesson.examples.map((e) => e.target),
+    ...lesson.vocabulary.map((v) => v.term),
+    ...lesson.exercises.map((ex) => ex.audioText),
+  ]);
 
   return NextResponse.json({
     spec,

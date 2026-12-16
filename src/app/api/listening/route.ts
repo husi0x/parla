@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { generateStructuredJson } from "@/lib/ai/client";
 import { upsertVocabItems } from "@/lib/fsrs";
+import { prefetchSpeech } from "@/lib/tts-prefetch";
 
 const ListeningDrillSchema = z.object({
   id: z.string(),
@@ -155,10 +156,16 @@ export async function GET() {
     return NextResponse.json({ error: "Необходима авторизация" }, { status: 401 });
   }
 
+  const drills = BUILTIN_DRILLS[user.activeProfile.language];
+  prefetchSpeech(
+    user.activeProfile.language,
+    drills.map((d) => d.transcript)
+  );
+
   return NextResponse.json({
     language: user.activeProfile.language,
     overallCefr: user.activeProfile.overallCefr,
-    drills: BUILTIN_DRILLS[user.activeProfile.language],
+    drills,
   });
 }
 
@@ -215,6 +222,8 @@ Return strict JSON matching:
       isCollocation: k.term.includes(" "),
     }))
   );
+
+  prefetchSpeech(profile.language, [drill.transcript]);
 
   return NextResponse.json({ drill });
 }

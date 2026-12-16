@@ -98,11 +98,11 @@ export default function RegisterPage() {
           <RetroWindow title="Регистрация" tag="Шаг 1" accent="cobalt">
             <form onSubmit={onSubmit} className="p-4 sm:p-8 space-y-5 bg-white">
               <div>
-                <h1 className="font-editorial text-4xl leading-none text-[#171717]">
-                  Регистрация по приглашению
+                <h1 className="section-title">
+                  Регистрация
                 </h1>
                 <p className="text-sm text-[#52504B] mt-2">
-                  После создания профиля сразу откроется адаптивная диагностика.
+                  Для входа нужен код приглашения. После регистрации начнётся диагностика.
                 </p>
               </div>
 

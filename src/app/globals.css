@@ -133,3 +133,26 @@
     scroll-padding-block: calc(4rem + env(safe-area-inset-top)) calc(5rem + env(safe-area-inset-bottom));
   }
 }
+
+.section-title {
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(2rem, 8.8vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+@media (width < 64rem) {
+  nav[aria-label="Мобильная навигация"] {
+    padding-bottom: max(env(safe-area-inset-bottom), var(--tg-content-safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:active, a.inline-flex:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+}

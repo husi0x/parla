@@ -109,7 +109,7 @@ export default function DashboardPage() {
       language={profile.language}
       cefr={profile.overallCefr}
     >
-      <div className="space-y-7">
+      <div className="space-y-5 sm:space-y-7">
         {/* Compact Header + Daily Progress Indicator */}
         <PageHeader
           eyebrow={`${profile.language === "ES" ? "Испанский" : "Английский"} · уровень ${profile.overallCefr}`}
@@ -158,10 +158,10 @@ export default function DashboardPage() {
                     {nextLesson.unitTitle} · ~{nextLesson.estimatedMinutes} мин
                   </span>
                 </div>
-                <h2 className="font-editorial text-2xl sm:text-3xl leading-[1.08]">
+                <h2 className="font-editorial text-[1.85rem] sm:text-4xl leading-[1.06] text-balance">
                   {nextLesson.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#F1EFE9]/85 leading-relaxed line-clamp-2 max-w-xl">
+                <p className="text-sm text-[#F1EFE9]/90 leading-snug max-w-xl">
                   {nextLesson.objective}
                 </p>
               </div>
@@ -183,7 +183,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="relative h-24 sm:h-auto sm:w-40 md:w-48 shrink-0 overflow-hidden border-b sm:border-b-0 sm:border-l border-[#171717] bg-[#F1EFE9]">
+            <div className="relative h-28 sm:h-auto sm:w-40 md:w-48 shrink-0 overflow-hidden border-b sm:border-b-0 sm:border-l border-[#171717] bg-[#F1EFE9]">
               <img
                 src="/art/archive-fragment-yellow.webp"
                 alt=""
@@ -193,80 +193,24 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Three Compact Daily Practice Blocks */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#171717] bg-[#171717]/15 gap-px">
-          <Link
-            href="/vocabulary"
-            className="bg-white p-5 hover:bg-[#E5EB3C]/30 transition-colors flex flex-col justify-between gap-3.5"
-          >
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
-                <IconVocab size={13} /> FSRS
+        <nav aria-label="Практика" className="grid sm:grid-cols-3 border border-[#171717] bg-[#171717] gap-px">
+          {[
+            { href: "/vocabulary", Icon: IconVocab, title: "Повторение слов", detail: `В словаре: ${stats.totalVocabCount}`, value: `${stats.dueVocabCount} карт.`, tone: "bg-[#E5EB3C]" },
+            { href: "/speaking", Icon: IconMic, title: "Разговор", detail: "Диалог и повтор за диктором", value: `${stats.recentSpeakingCount} / 7д`, tone: "bg-[#E7A8C6]" },
+            { href: "/listening", Icon: IconHeadphones, title: "Аудирование", detail: "Живая речь и связки", value: "0.75–1.15×", tone: "bg-[#1937E8] text-white" },
+          ].map(({ href, Icon, title, detail, value, tone }) => (
+            <Link key={href} href={href} className="group grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr] items-center gap-3 p-3 sm:p-5 bg-white hover:bg-[#F1EFE9] transition-colors">
+              <span className={`grid size-10 place-items-center border border-[#171717] ${tone}`}><Icon size={20} /></span>
+              <span className="sm:row-start-2 sm:col-span-2">
+                <strong className="block text-sm sm:text-base font-semibold">{title}</strong>
+                <span className="block text-xs text-[#52504B]">{detail}</span>
               </span>
-              <span
-                className={`font-mono-tech text-[10px] px-1.5 py-0.5 font-semibold border border-[#171717] tabular-nums ${
-                  stats.dueVocabCount > 0
-                    ? "bg-[#E5EB3C] text-[#171717]"
-                    : "bg-[#F1EFE9] text-[#52504B]"
-                }`}
-              >
-                {stats.dueVocabCount} карт.
+              <span className="font-mono-tech text-[10px] sm:text-xs flex items-center justify-end gap-2 sm:col-start-2 sm:row-start-1">
+                {value} <IconArrowRight size={14} />
               </span>
-            </div>
-            <div>
-              <div className="font-semibold text-sm text-[#171717]">
-                Повторение слов
-              </div>
-              <div className="text-[11px] text-[#52504B] mt-0.5">
-                Всего в словаре: {stats.totalVocabCount}
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/speaking"
-            className="bg-white p-5 hover:bg-[#E7A8C6]/30 transition-colors flex flex-col justify-between gap-3.5"
-          >
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#80254A] font-semibold">
-                <IconMic size={13} /> VOICE
-              </span>
-              <span className="font-mono-tech text-[10px] text-[#52504B] tabular-nums">
-                {stats.recentSpeakingCount} / 7д
-              </span>
-            </div>
-            <div>
-              <div className="font-semibold text-sm text-[#171717]">
-                Разговор и Shadowing
-              </div>
-              <div className="text-[11px] text-[#52504B] mt-0.5">
-                Диалог с ИИ и запись речи
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/listening"
-            className="bg-white p-5 hover:bg-[#1937E8]/10 transition-colors flex flex-col justify-between gap-3.5"
-          >
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
-                <IconHeadphones size={13} /> AUDIO
-              </span>
-              <span className="font-mono-tech text-[10px] text-[#52504B]">
-                0.75–1.15x
-              </span>
-            </div>
-            <div>
-              <div className="font-semibold text-sm text-[#171717]">
-                Аудирование
-              </div>
-              <div className="text-[11px] text-[#52504B] mt-0.5">
-                Живая речь и связки
-              </div>
-            </div>
-          </Link>
-        </div>
+            </Link>
+          ))}
+        </nav>
 
         {/* Compact 6-Skill Strip */}
         <div className="border border-[#171717] bg-white">

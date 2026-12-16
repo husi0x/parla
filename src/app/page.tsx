@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { IconArrowRight } from "@/components/icons/ParlaIcons";
 import { getCurrentUser } from "@/lib/auth";
-import { RetroWindow } from "@/components/RetroWindow";
 
 export default async function LandingPage() {
   const user = await getCurrentUser();
@@ -19,7 +18,7 @@ export default async function LandingPage() {
       <header className="border-b border-[#171717] bg-[#F1EFE9] sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-baseline gap-3">
-            <span className="font-editorial italic text-3xl leading-none tracking-tight">
+            <span className="font-editorial italic text-[38px] leading-none tracking-tight text-[#1937E8]">
               Parla
             </span>
             <span className="hidden sm:inline font-mono-tech text-[11px] uppercase tracking-widest text-[#52504B]">
@@ -29,15 +28,15 @@ export default async function LandingPage() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/login"
-              className="px-4 py-2 border border-[#171717] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#171717] hover:text-[#F1EFE9] transition-colors"
+              className="inline-flex items-center px-3 sm:px-4 py-2 border border-[#171717] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#171717] hover:text-[#F1EFE9] transition-colors"
             >
               Войти
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] transition-colors"
+              className="inline-flex items-center px-3 sm:px-4 py-2 border border-[#171717] bg-[#1937E8] text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#E5EB3C] hover:text-[#171717] transition-colors"
             >
-              По приглашению →
+              Регистрация →
             </Link>
           </div>
         </div>
@@ -46,65 +45,32 @@ export default async function LandingPage() {
       {/* Expressive Hero Poster */}
       <section className="border-b border-[#171717] bg-[#1937E8] text-[#F1EFE9] relative overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Typography Column */}
-          <div className="lg:col-span-7 px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r border-[#F1EFE9]/25">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 bg-[#E5EB3C] text-[#171717] px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-semibold">
-                <span>PARLA_OS 2.0</span>
-                <span>•</span>
-                <span>SELF-HOSTED EDITION</span>
-              </div>
-
-              <h1 className="font-editorial text-5xl sm:text-7xl lg:text-[84px] leading-[0.94] tracking-tight">
-                Speak like you{" "}
-                <span className="italic text-[#E5EB3C]">already think.</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#F1EFE9]/90 max-w-xl leading-relaxed">
-                Персональная образовательная система для изучения английского и
-                испанского. Не чат-бот и не игра в серии — а строгая программа
-                CEFR A0–C1, честная диагностика 6 навыков, разговорная практика и
-                память FSRS.
-              </p>
+          <div className="lg:col-span-7 px-5 sm:px-10 py-7 sm:py-14 lg:py-20 flex flex-col justify-center items-start">
+            <div className="font-mono-tech text-[11px] tracking-widest uppercase flex items-center gap-3">
+              <span className="size-2 bg-[#E5EB3C]" /> English + Español
+              <span className="opacity-70">/</span> A0–C1
             </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#E5EB3C] text-[#171717] border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-[#F1EFE9] transition-colors"
-              >
-                Начать с диагностики
-                <IconArrowRight size={15} />
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#F1EFE9]/70 text-[#F1EFE9] font-mono-tech text-xs uppercase tracking-wider hover:bg-[#F1EFE9] hover:text-[#171717] transition-colors"
-              >
-                У меня есть аккаунт
-              </Link>
-            </div>
+            <h1 lang="en" className="font-editorial text-[clamp(3.75rem,16.5vw,6rem)] lg:text-[clamp(5rem,8vw,6.6rem)] leading-[.94] tracking-tight my-5 sm:my-8">
+              Speak like you<br />
+              <span className="italic text-[#E5EB3C]">already think.</span>
+            </h1>
+            <p className="text-[15px] sm:text-lg max-w-md leading-relaxed text-balance">
+              Определи свой уровень, пройди первый урок и попробуй новые фразы в диалоге с ИИ.
+            </p>
+            <Link href="/register" className="mt-6 sm:mt-9 w-full sm:w-auto inline-flex items-center justify-between gap-6 px-5 py-4 bg-[#E5EB3C] text-[#171717] border border-[#171717] font-mono-tech text-xs font-semibold uppercase tracking-wider hard-offset hover:bg-white transition-colors">
+              Начать с диагностики <IconArrowRight size={18} />
+            </Link>
           </div>
-
-          {/* Right Editorial Sculpture Print */}
-          <div className="lg:col-span-5 bg-halftone-cobalt p-6 sm:p-10 flex items-center justify-center">
-            <RetroWindow
-              title="PARLA_ARCHIVE // FIG_01.RISO"
-              tag="EN + ES"
-              accent="acid"
-              className="w-full max-w-sm"
-            >
-              <div className="relative bg-[#F1EFE9] overflow-hidden">
-                <img
-                  src="/art/hero-bust-cobalt.webp"
-                  alt="Classical marble bust in cobalt and acid yellow halftone print"
-                  className="w-full h-auto block object-cover"
-                />
-                <div className="border-t border-[#171717] bg-[#F1EFE9] px-3 py-2 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest text-[#171717]">
-                  <span>SPEAKING · LISTENING</span>
-                  <span className="text-[#1937E8] font-semibold">ACTIVE RECALL</span>
-                </div>
-              </div>
-            </RetroWindow>
+          <div className="order-first lg:order-last lg:col-span-5 grid grid-cols-[1fr_36px] sm:grid-cols-[1fr_48px] border-b lg:border-b-0 lg:border-l border-[#171717] bg-[#F1EFE9]">
+            <div className="relative overflow-hidden h-[clamp(11rem,28svh,17rem)] sm:h-80 lg:h-full">
+              <img src="/art/hero-bust-cobalt.webp" alt="" fetchPriority="high"
+                className="absolute inset-0 w-full h-full object-cover object-[50%_25%] scale-[1.13] lg:object-center lg:scale-100" />
+              <span aria-hidden="true" className="absolute top-3 left-3 text-[#1937E8] text-2xl leading-none">✳</span>
+            </div>
+            <div aria-hidden="true" className="flex flex-col items-center justify-between py-3 bg-[#E5EB3C] text-[#171717] border-l border-[#171717] font-mono-tech text-[11px] tracking-widest">
+              <span className="[writing-mode:vertical-rl]">PARLA / VOL. 01</span>
+              <span className="w-5 h-9 bg-[repeating-linear-gradient(0deg,#171717_0_2px,transparent_2px_5px)]" />
+            </div>
           </div>
         </div>
       </section>
@@ -115,13 +81,13 @@ export default async function LandingPage() {
           {[
             {
               num: "01",
-              title: "Честная диагностика",
-              desc: "Адаптивный тест отдельно оценивает Grammar, Vocabulary, Reading, Listening, Writing и Speaking. Разговорная речь никогда не оценивается по тексту.",
+              title: "Диагностика",
+              desc: "Узнай, что уже получается в чтении, письме, грамматике, лексике, аудировании и речи.",
             },
             {
               num: "02",
               title: "Программа A0–C1",
-              desc: "Последовательная структура уровней, юнитов и уроков с учебными целями, пререквизитами и порогом прохождения.",
+              desc: "В каждой теме есть цель, примеры и практика. По итогам урока ты увидишь, что стоит повторить.",
             },
             {
               num: "03",
@@ -134,7 +100,7 @@ export default async function LandingPage() {
               desc: "Алгоритм ts-fsrs автоматически подбирает интервалы повторения слов, устойчивых выражений и ваших личных ошибок.",
             },
           ].map((item) => (
-            <div key={item.num} className="p-6 sm:p-8 space-y-3">
+            <div key={item.num} className="px-5 py-6 sm:p-8 space-y-2">
               <div className="font-mono-tech text-xs text-[#1937E8] font-semibold">
                 [{item.num}]
               </div>

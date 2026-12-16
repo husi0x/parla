@@ -212,8 +212,8 @@ export default function SpeakingPage() {
             <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#80254A] font-semibold">
               {language === "ES" ? "Испанский" : "Английский"} · устная практика
             </div>
-            <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
-              Разговор и <span className="italic">shadowing</span>
+            <h1 className="section-title mt-1.5">
+              Разговор
             </h1>
           </div>
           <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto border border-[#171717] bg-white divide-x divide-[#171717] shrink-0">

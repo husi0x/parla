@@ -88,7 +88,7 @@ export default function LearningPathPage() {
 
   return (
     <AppShell language={language} cefr={overallCefr}>
-      <div className="space-y-8">
+      <div className="space-y-5 sm:space-y-8">
         {/* Compact Course Intro Bar */}
         <div className="border border-[#171717] bg-white flex flex-col-reverse sm:flex-row overflow-hidden">
           <div className="sm:flex-1 p-4 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
@@ -96,11 +96,11 @@ export default function LearningPathPage() {
               <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
                 {language === "ES" ? "Испанский" : "Английский"} · уровень {overallCefr} · пройдено {completedTotal} из {lessons.length}
               </div>
-              <h1 className="font-editorial text-4xl sm:text-[42px] leading-none text-[#171717]">
+              <h1 className="section-title">
                 Программа <span className="italic">A0–C1</span>
               </h1>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-6 sm:flex sm:flex-wrap gap-1.5">
               {CEFR_ORDER.map((lvl) => {
                 const open = Boolean(expandedLevels[lvl]);
                 return (
@@ -108,7 +108,7 @@ export default function LearningPathPage() {
                     key={lvl}
                     type="button"
                     onClick={() => toggleLevel(lvl)}
-                    className={`inline-flex items-center justify-center h-11 w-11 sm:h-8 sm:w-10 border border-[#171717] font-mono-tech text-[11px] leading-none font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center justify-center h-11 w-full sm:h-8 sm:w-10 border border-[#171717] font-mono-tech text-[11px] leading-none font-semibold cursor-pointer transition-colors ${
                       open
                         ? "bg-[#171717] text-[#E5EB3C]"
                         : lvl === overallCefr
@@ -174,7 +174,7 @@ export default function LearningPathPage() {
                         {level}
                       </span>
                       <div className="min-w-0 space-y-0.5">
-                        <div className="flex items-baseline gap-2.5">
+                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                           <span className="font-editorial text-2xl sm:text-[26px] leading-none text-[#171717]">
                             {meta.title.replace(`${level} · `, "")}
                           </span>
@@ -184,7 +184,7 @@ export default function LearningPathPage() {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#52504B] truncate">
+                        <p className="text-xs text-[#52504B] leading-snug">
                           {meta.subtitleRu}
                         </p>
                       </div>

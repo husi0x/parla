@@ -52,10 +52,10 @@ export function AppShell({
     <div className="min-h-screen flex flex-col bg-[#F1EFE9] text-[#171717] w-full max-w-full">
       {/* Centered Editorial Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#F1EFE9] pt-[env(safe-area-inset-top)] border-b border-[#171717] w-full">
-        <div className="max-w-[920px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 min-w-0">
+        <div className="max-w-[920px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 min-w-0">
           {/* Brand + Language Pill */}
           <Link href="/dashboard" className="inline-flex items-center gap-2.5 shrink-0 min-w-0">
-            <span className="font-editorial italic text-[28px] leading-none text-[#1937E8]">
+            <span className="font-editorial italic text-[34px] leading-none text-[#1937E8]">
               Parla
             </span>
             {language && (
@@ -66,7 +66,7 @@ export function AppShell({
           </Link>
 
           {/* Desktop Centered Nav — uniform h-8 items */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Основная навигация">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Основная навигация">
             {PRIMARY_NAV.map((item) => {
               const active =
                 pathname === item.href ||
@@ -126,7 +126,7 @@ export function AppShell({
       </header>
 
       {/* Single Centered Editorial Column */}
-      <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-16 w-full min-w-0">
+      <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-16 w-full min-w-0">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-5 sm:py-10 min-w-0">
           {children}
         </div>
@@ -135,7 +135,7 @@ export function AppShell({
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Мобильная навигация"
-        className="md:hidden fixed bottom-0 left-0 right-0 w-full z-40 bg-[#F1EFE9] border-t border-[#171717] grid grid-cols-5 divide-x divide-[#171717]/20 pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed bottom-0 left-0 right-0 w-full z-40 bg-[#F1EFE9] border-t border-[#171717] grid grid-cols-5 divide-x divide-[#171717]/20 pb-[env(safe-area-inset-bottom)]"
       >
         {PRIMARY_NAV.map((item) => {
           const Icon = item.icon;
@@ -147,13 +147,13 @@ export function AppShell({
               key={item.href}
               aria-current={active ? "page" : undefined}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-1 h-14 text-[10px] font-mono-tech leading-none uppercase tracking-tight min-w-0 ${
+              className={`flex flex-col items-center justify-center gap-1 h-[60px] text-[10px] font-mono-tech leading-none uppercase tracking-tight min-w-0 ${
                 active
-                  ? "bg-[#E5EB3C] text-[#171717] font-semibold"
+                  ? "bg-[#1937E8] text-white font-semibold"
                   : "text-[#52504B]"
               }`}
             >
-              <Icon size={18} />
+              <Icon size={20} />
               <span className="truncate max-w-full px-1">{item.shortLabel}</span>
             </Link>
           );

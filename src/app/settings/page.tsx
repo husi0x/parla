@@ -95,7 +95,7 @@ export default function SettingsPage() {
           <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1937E8] font-semibold">
             Профиль и приглашения
           </div>
-          <h1 className="font-editorial text-3xl sm:text-4xl leading-none text-[#171717] mt-1">
+          <h1 className="section-title mt-1.5">
             Настройки
           </h1>
         </div>
